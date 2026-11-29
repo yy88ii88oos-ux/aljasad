@@ -744,6 +744,7 @@ const BOOKREV={"sci-plants":["مراجعة الفصل الأول ونموذج ا
 
 const BOOKIMG={};const _pg=(pre,a,b)=>Array.from({length:b-a+1},(_,i)=>[`book/${pre}-${a+i}.jpg`,a+i]);
 BOOKIMG["sci-energy1"]=BOOKIMG["sci-energy2"]=_pg("sci",174,181);
+BOOKIMG["soc-ghazawat"]=_pg("soc",120,131);
 const bookImgs=id=>{const g=BOOKIMG[id];if(!g)return "";return `<details class="pages"><summary>صفحات كتاب الطالب (${g.length} صفحات) — اضغط للعرض</summary>${g.map(([src,n])=>`<figure><img src="${src}" alt="صفحة ${n}" loading="lazy"><figcaption>ص ${n}</figcaption></figure>`).join("")}</details>`};
 const bookChip=id=>{const b=BOOK[id];if(!b)return "";return `<div class="book"><span class="bk-p">كتاب الطالب · ص ${b[1]}</span><span>${esc(b[0])}</span>${(b[2]||[]).map(x=>`<span class="bk-x">${esc(x[0])} · ص ${x[1]}</span>`).join("")}</div>`};
 const bookRev=ids=>{const r=ids.filter(i=>BOOKREV[i]).map(i=>BOOKREV[i]);return r.length?`<div class="book">${r.map(x=>`<span class="bk-p">${esc(x[0])} · ص ${x[1]}</span>`).join("")}</div>`:""};
