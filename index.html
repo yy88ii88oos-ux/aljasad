@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>فصلي عن بُعد</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap">
+<style>
+/* Layout: يومية معلّم — شريط أسابيع زمني على اليمين، المادتان متجاورتان في كل أسبوع، ومسرح عرض بملء الشاشة للحصة عن بعد */
+:root{
+  --bg:#F2F5F9; --surface:#FFFFFF; --ink:#132033; --muted:#566377; --line:#D6DEE8;
+  --sci:#0D7A6B; --sci-soft:#DCF0EB; --art:#9C3566; --art-soft:#F5E0EA;
+  --gold:#B97C0B; --gold-soft:#FBF0D9; --ok:#1E8A4C; --bad:#C2362F;
+  --stage:#0F1A27; --stage-ink:#F1F5FA; --stage-card:#192838;
+  --f-head:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --f-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D131B; --surface:#151F2B; --ink:#E5ECF4; --muted:#9AA8B9; --line:#26364A;
+  --sci:#3FC3AE; --sci-soft:#12322D; --art:#E784B3; --art-soft:#3A1C2C;
+  --gold:#E6B14A; --gold-soft:#33280F; --ok:#4CC37E; --bad:#F0716A;
+  --stage:#070C12; --stage-ink:#F1F5FA; --stage-card:#132131; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D131B; --surface:#151F2B; --ink:#E5ECF4; --muted:#9AA8B9; --line:#26364A;
+  --sci:#3FC3AE; --sci-soft:#12322D; --art:#E784B3; --art-soft:#3A1C2C;
+  --gold:#E6B14A; --gold-soft:#33280F; --ok:#4CC37E; --bad:#F0716A;
+  --stage:#070C12; --stage-ink:#F1F5FA; --stage-card:#132131; color-scheme:dark}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
+#app{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 60px;max-width:1180px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.35;text-wrap:balance;margin:0}
+a{color:inherit}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sci{--c:var(--sci);--cs:var(--sci-soft)} .art{--c:var(--art);--cs:var(--art-soft)}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.top h1{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:700}
+.top .meta{color:var(--muted);font-size:.93rem}
+.top .meta b{color:var(--ink);font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 22px}
+.nav a{text-decoration:none;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:500;font-size:.95rem}
+.nav a[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* this week */
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:28px}
+.now-head{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.now-head h2{font-size:1.35rem}
+.now-head span{color:var(--muted);font-size:.92rem}
+.now-card{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.now-card .sub{font-size:.82rem;font-weight:600;color:var(--c);letter-spacing:.02em}
+.now-card h3{font-size:1.2rem}
+.now-card .unit{color:var(--muted);font-size:.9rem}
+.now-card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--c,var(--ink));background:var(--c,var(--ink));color:var(--surface);padding:7px 14px;border-radius:8px;font-weight:600;font-size:.93rem;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--c,var(--ink))}
+.holiday-banner{grid-column:1/-1;background:var(--gold-soft);border:1px solid var(--gold);border-radius:10px;padding:14px 18px}
+
+/* weeks */
+.weeks{display:flex;flex-direction:column;gap:10px}
+.week{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.wk-label{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-variant-numeric:tabular-nums}
+.wk-label b{font-family:var(--f-head);font-size:1.05rem}
+.wk-label small{color:var(--muted);font-size:.72rem;line-height:1.5}
+.week.current .wk-label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.week.current .wk-label small{color:var(--bg);opacity:.8}
+.week.past{opacity:.72}
+.cell{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.cell .tag{font-size:.74rem;font-weight:700;color:var(--c)}
+.item{display:flex;align-items:flex-start;gap:8px;text-decoration:none;padding:6px 8px;border-radius:7px;background:var(--cs);line-height:1.5}
+.item:hover{outline:1px solid var(--c)}
+.item .k{font-size:.72rem;font-weight:700;color:var(--c);white-space:nowrap;padding-top:2px}
+.item .t{font-weight:500;font-size:.94rem}
+.item.rev{background:transparent;border:1px dashed var(--c)}
+.week.break .cell,.week.exam .cell{grid-column:2/4;background:var(--gold-soft);border-color:var(--gold)}
+.week.break .wk-label,.week.exam .wk-label{border-color:var(--gold)}
+.note-pill{font-size:.78rem;background:var(--gold-soft);border:1px solid var(--gold);border-radius:6px;padding:2px 8px;align-self:flex-start}
+.colhead{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(0,1fr);gap:10px;font-family:var(--f-head);font-weight:600;font-size:.95rem;padding:0 2px}
+.colhead span:nth-child(2){color:var(--sci)} .colhead span:nth-child(3){color:var(--art)}
+
+/* subject index */
+.units{display:flex;flex-direction:column;gap:22px}
+.unit-block h3{font-size:1.1rem;color:var(--c);margin-bottom:8px}
+.lesson-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.lesson-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;text-decoration:none;display:flex;flex-direction:column;gap:4px}
+.lesson-card:hover{border-color:var(--c)}
+.lesson-card small{color:var(--muted)}
+
+/* lesson page */
+.crumb{font-size:.9rem;color:var(--muted);margin-bottom:6px}
+.crumb a{color:var(--c)}
+.lhead{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;border-bottom:3px solid var(--c);padding-bottom:14px;margin-bottom:22px}
+.lhead h2{font-size:clamp(1.5rem,4vw,2.1rem)}
+.lhead .unit{color:var(--c);font-weight:600}
+.sec{margin-bottom:26px;max-width:860px}
+.sec>h3{font-size:1.15rem;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.sec>h3::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--c);flex:none}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.box+.box{margin-top:10px}
+.box h4{font-size:1.05rem;margin-bottom:6px}
+ul.obj{margin:0;padding-inline-start:22px}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.vocab div{background:var(--cs);border-radius:8px;padding:10px 12px;line-height:1.55}
+.vocab b{display:block;font-family:var(--f-head);color:var(--c)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px}
+.side{position:sticky;top:12px;align-self:start;display:flex;flex-direction:column;gap:10px}
+.side .box{font-size:.92rem}
+.toc a{display:block;text-decoration:none;padding:3px 0;color:var(--muted)}
+.toc a:hover{color:var(--c)}
+
+/* slide content (shared page + stage) */
+.sb p{margin:0 0 10px}
+.sb ul,.sb ol{margin:0 0 10px;padding-inline-start:24px}
+.sb li{margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);line-height:1.6}
+.tile b{display:block;font-family:var(--f-head);color:var(--c);margin-bottom:2px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 12px}
+.flow span{background:var(--cs);border:1px solid var(--c);border-radius:6px;padding:4px 10px;font-weight:600}
+.flow i{font-style:normal;color:var(--c);font-weight:700}
+.tbl-wrap{overflow-x:auto;margin-bottom:10px}
+table.tbl{border-collapse:collapse;width:100%;min-width:420px;font-size:.95em}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 10px;text-align:right;vertical-align:top}
+.tbl th{background:var(--cs);font-family:var(--f-head);font-weight:600}
+.hint{border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:8px 12px;border-radius:6px;margin:6px 0 10px}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:4px;margin:8px 0 12px}
+.pyr div{background:var(--c);color:var(--surface);border-radius:4px;padding:3px 8px;text-align:center;font-weight:600;font-size:.92em}
+.fig{display:flex;justify-content:center;margin:6px 0 12px}
+.fig svg{max-width:100%;height:auto}
+.fig svg{direction:ltr} svg text{font-family:var(--f-body);fill:var(--ink);font-size:13px}
+.s-line{stroke:var(--ink);stroke-width:2;fill:none}
+.s-c{stroke:var(--c);stroke-width:2.5;fill:none}
+.f-c{fill:var(--c)} .f-cs{fill:var(--cs)} .f-ink{fill:var(--ink)} .f-bg{fill:var(--bg)} .f-gold{fill:var(--gold)} .f-line{fill:var(--line)}
+.wheel{width:150px;height:150px;border-radius:50%;background:conic-gradient(#e53935,#fb8c00,#fdd835,#7cb342,#43a047,#00897b,#1e88e5,#3949ab,#8e24aa,#d81b60,#e53935);margin:0 auto 10px;border:4px solid var(--surface);box-shadow:0 0 0 1px var(--line)}
+.rep{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.rep .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.rep .row b{width:110px;font-family:var(--f-head);font-size:.9em}
+.rep .strip{display:flex;gap:2px;background:var(--cs);padding:4px;border-radius:6px;overflow:hidden}
+.rep svg{width:30px;height:30px}
+.rep .strip2{display:flex;flex-direction:column;gap:2px;background:var(--cs);padding:4px;border-radius:6px}
+.rep .strip2>div{display:flex;gap:2px}
+
+/* quiz */
+.q{margin-bottom:14px}
+.q .qt{font-weight:600;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px}
+.opt{text-align:right;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 12px;line-height:1.5}
+.opt:hover{border-color:var(--c)}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.score{font-weight:700;color:var(--c)}
+
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.clock{font-family:var(--f-head);font-size:3rem;font-variant-numeric:tabular-nums;text-align:center;letter-spacing:.04em}
+.row-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:.9rem}
+textarea,input[type=text]{width:100%;font-family:inherit;font-size:.95rem;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)}
+.picked{font-family:var(--f-head);font-size:1.8rem;text-align:center;min-height:2.4em;display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem;display:flex;flex-direction:column;gap:4px}
+
+/* stage (presentation) */
+.stage{position:fixed;inset:0;background:var(--stage);color:var(--stage-ink);z-index:50;display:flex;flex-direction:column;
+  --bg:var(--stage-card);--surface:var(--stage-card);--ink:var(--stage-ink);--line:#2F4560;--muted:#A9B8CA}
+.stage.sci{--c:#4FD1BB;--cs:#16403A} .stage.art{--c:#EE93BE;--cs:#46223A}
+.stage-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));font-size:.9rem;color:var(--muted)}
+.stage-main{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:10px max(16px,env(safe-area-inset-left,0px))}
+.slide{width:100%;max-width:1040px;font-size:clamp(1rem,1.9vw,1.45rem);line-height:1.8}
+.slide h2{font-size:clamp(1.5rem,3.4vw,2.6rem);color:var(--c);margin-bottom:18px}
+.slide .kicker{font-size:.8em;color:var(--muted);margin-bottom:6px;font-weight:600}
+.slide.title-slide{text-align:center}
+.slide.title-slide h2{font-size:clamp(2rem,5vw,3.6rem);color:var(--stage-ink)}
+.slide .sb .tile{background:#0F1E2D}
+.stage-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 10px);border-top:1px solid #23364C}
+.sbtn{background:#1D3045;color:var(--stage-ink);border:1px solid #2F4560;border-radius:8px;padding:7px 14px;font-size:.92rem}
+.sbtn.main{background:var(--c);color:#0B1520;border-color:var(--c);font-weight:700}
+.prog{height:4px;background:#1D3045}
+.prog div{height:100%;background:var(--c);transition:width .25s}
+.mini-clock{font-family:var(--f-head);font-variant-numeric:tabular-nums;min-width:4.2em;text-align:center}
+.stage .picked{font-size:1.4rem;min-height:1.6em}
+.picker-pop{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);left:50%;transform:translateX(-50%);background:#14273A;border:1px solid var(--c);border-radius:12px;padding:16px 24px;min-width:240px;text-align:center}
+
+@media (max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;order:-1}
+  .now{grid-template-columns:minmax(0,1fr)}
+  .week,.colhead{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .wk-label{grid-column:1/-1;flex-direction:row;gap:10px;justify-content:flex-start;text-align:right;padding:6px 10px}
+  .colhead span:first-child{display:none}
+  .week.break .cell,.week.exam .cell{grid-column:1/-1}
+}
+@media (max-width:460px){.week,.colhead{grid-template-columns:minmax(0,1fr)}.colhead{display:none}.cell .tag{display:block}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div id="app" dir="rtl" lang="ar"></div>
+<div id="stage" class="stage" dir="rtl" lang="ar" hidden></div>
+
+<script>
+document.documentElement.lang="ar";document.documentElement.dir="rtl";
+const SCHOOL={school:"مدرسة القيروان",grade:"الصف الخامس الابتدائي",term:"الفصل الدراسي الأول",year:"1448هـ (2026 - 2027م)",teacher:"سند عمر حقوي",principal:"عبدالرحمن الزهراني"};
+
+/* ---------- small SVG figures ---------- */
+const FIG={
+earth:`<div class="fig"><svg viewBox="0 0 340 220" width="340" role="img" aria-label="طبقات الأرض"><circle cx="110" cy="110" r="96" class="f-gold" style="opacity:.55"/><circle cx="110" cy="110" r="96" fill="none" style="stroke:var(--ink);stroke-width:5"/><circle cx="110" cy="110" r="56" class="f-c" style="opacity:.55"/><circle cx="110" cy="110" r="28" class="f-c"/>
+<line x1="185" y1="44" x2="232" y2="30" class="s-line"/><text x="238" y="35">القشرة (رقيقة صلبة)</text>
+<line x1="180" y1="90" x2="232" y2="82" class="s-line"/><text x="238" y="87">الستار (الوشاح)</text>
+<line x1="150" y1="130" x2="232" y2="134" class="s-line"/><text x="238" y="139">اللب الخارجي (سائل)</text>
+<line x1="118" y1="112" x2="232" y2="186" class="s-line"/><text x="238" y="191">اللب الداخلي (صلب)</text></svg></div>`,
+water:`<div class="fig"><svg viewBox="0 0 360 210" width="380" role="img" aria-label="دورة الماء"><rect x="0" y="160" width="200" height="50" class="f-c" style="opacity:.45"/><path d="M200 210 L200 150 L260 110 L320 150 L360 140 L360 210Z" class="f-line"/>
+<circle cx="40" cy="36" r="20" class="f-gold"/><ellipse cx="210" cy="40" rx="60" ry="20" class="f-line"/><ellipse cx="250" cy="34" rx="40" ry="16" class="f-line"/>
+<path d="M90 150 C90 100 120 70 160 52" class="s-c" marker-end="url(#ah)"/><text x="64" y="112">تبخر</text>
+<text x="190" y="44">تكاثف</text>
+<path d="M270 62 L285 100 M285 62 L300 100 M300 62 L315 100" class="s-c"/><text x="318" y="92">هطول</text>
+<path d="M300 165 C260 175 230 178 205 178" class="s-c" marker-end="url(#ah)"/><text x="232" y="198">جريان</text>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" class="f-c"/></marker></defs></svg></div>`,
+persp:`<div class="fig"><svg viewBox="0 0 320 190" width="380" role="img" aria-label="المنظور ونقطة التلاشي"><line x1="0" y1="70" x2="320" y2="70" class="s-line" style="stroke-dasharray:6 4"/><text x="8" y="62">خط الأفق</text>
+<circle cx="160" cy="70" r="5" class="f-gold"/><text x="170" y="60">نقطة التلاشي</text>
+<line x1="60" y1="190" x2="160" y2="70" class="s-c"/><line x1="260" y1="190" x2="160" y2="70" class="s-c"/>
+<line x1="40" y1="186" x2="40" y2="100" class="s-line" style="stroke-width:5"/><line x1="82" y1="140" x2="82" y2="96" class="s-line" style="stroke-width:3.5"/><line x1="112" y1="112" x2="112" y2="86" class="s-line" style="stroke-width:2.5"/><line x1="134" y1="94" x2="134" y2="79" class="s-line" style="stroke-width:1.5"/>
+<text x="196" y="160">القريب كبير</text><text x="196" y="182">والبعيد صغير</text></svg></div>`,
+contour:`<div class="fig"><svg viewBox="0 0 320 180" width="360" role="img" aria-label="خطوط الكنتور"><g class="s-c"><ellipse cx="150" cy="95" rx="135" ry="70"/><ellipse cx="172" cy="92" rx="105" ry="55"/><ellipse cx="192" cy="90" rx="76" ry="40"/><ellipse cx="208" cy="88" rx="50" ry="27"/><ellipse cx="218" cy="87" rx="24" ry="13"/></g>
+<circle cx="220" cy="87" r="3" class="f-ink"/><text x="232" y="20">خطوط متقاربة = منحدر شديد</text><text x="10" y="176">خطوط متباعدة = منحدر لطيف</text></svg></div>`,
+mosque:`<div class="fig"><svg viewBox="0 0 320 200" width="340" role="img" aria-label="مسجد بقبة ومئذنتين"><line x1="10" y1="186" x2="310" y2="186" class="s-line"/>
+<rect x="90" y="112" width="140" height="74" class="f-cs" style="stroke:var(--ink);stroke-width:2"/>
+<path d="M108 112 A52 52 0 0 1 212 112Z" class="f-c" style="stroke:var(--ink);stroke-width:2"/><line x1="160" y1="60" x2="160" y2="44" class="s-line"/><circle cx="160" cy="40" r="5" class="f-gold"/>
+<rect x="40" y="52" width="22" height="134" class="f-cs" style="stroke:var(--ink);stroke-width:2"/><rect x="34" y="90" width="34" height="7" class="f-ink"/><path d="M40 52 L51 26 L62 52Z" class="f-c"/>
+<rect x="258" y="52" width="22" height="134" class="f-cs" style="stroke:var(--ink);stroke-width:2"/><rect x="252" y="90" width="34" height="7" class="f-ink"/><path d="M258 52 L269 26 L280 52Z" class="f-c"/>
+<path d="M145 186 L145 158 A15 15 0 0 1 175 158 L175 186Z" class="f-ink"/><path d="M105 150 L105 134 A8 8 0 0 1 121 134 L121 150Z" class="f-ink"/><path d="M199 150 L199 134 A8 8 0 0 1 215 134 L215 150Z" class="f-ink"/>
+<text x="248" y="18">مئذنة</text><text x="182" y="76">قبة</text><text x="128" y="200" style="font-size:11px">عقد (قوس)</text></svg></div>`,
+leaf:`<div class="fig"><svg viewBox="0 0 330 190" width="360" role="img" aria-label="من ورقة طبيعية إلى وحدة مجردة"><path d="M75 15 C130 50 135 130 80 178 C30 140 20 60 75 15Z" class="f-cs" style="stroke:var(--ink);stroke-width:2"/><path d="M75 15 C80 70 82 130 80 178" class="s-line"/><path d="M78 60 L104 48 M79 90 L112 80 M80 120 L110 116 M78 70 L52 56 M79 100 L46 92 M80 135 L52 136" class="s-line" style="stroke-width:1.4"/>
+<text x="150" y="98" style="font-size:24px">←</text>
+<path d="M255 15 L300 95 L255 178 L210 95Z" class="f-c"/><path d="M255 45 L282 95 L255 148 L228 95Z" class="f-bg"/><circle cx="255" cy="95" r="12" class="f-gold"/><path d="M255 15 L255 45 M255 148 L255 178" class="s-line"/>
+<text x="40" y="188" style="font-size:12px">ورقة طبيعية</text><text x="222" y="188" style="font-size:12px">وحدة مجرّدة متماثلة</text></svg></div>`,
+};
+const M1=`<svg viewBox="0 0 40 40"><path d="M8 34 C8 14 22 6 34 6 C26 12 22 20 22 34Z" class="f-c"/><circle cx="14" cy="30" r="3" class="f-gold"/></svg>`;
+const M2=`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="7" class="f-gold"/><circle cx="20" cy="7" r="5" class="f-c"/><circle cx="20" cy="33" r="5" class="f-c"/><circle cx="7" cy="20" r="5" class="f-c"/><circle cx="33" cy="20" r="5" class="f-c"/></svg>`;
+const MF=M1.replace('<svg ','<svg style="transform:scaleX(-1)" ');
+const rep=(a)=>a.map(x=>x).join("");
+FIG.repeat=`<div class="rep">
+<div class="row"><b>التكرار العادي</b><div class="strip">${rep([M1,M1,M1,M1,M1,M1])}</div></div>
+<div class="row"><b>التكرار المتبادل</b><div class="strip">${rep([M1,M2,M1,M2,M1,M2])}</div></div>
+<div class="row"><b>التكرار المتعاكس</b><div class="strip">${rep([M1,MF,M1,MF,M1,MF])}</div></div>
+<div class="row"><b>نصف الإسقاط</b><div class="strip2"><div>${rep([M1,M1,M1,M1,M1])}</div><div style="padding-inline-start:16px">${rep([M1,M1,M1,M1,M1])}</div></div></div></div>`;
+
+/* ---------- lessons ---------- */
+const L={
+/* ================= العلوم ================= */
+"sci-scientist":{s:"sci",unit:"التهيئة: اعمل كالعلماء",t:"الطريقة العلمية والمهارات العلمية",
+obj:["أتعرّف خطوات الطريقة العلمية وأرتبها.","أميّز مهارات العلم الأساسية وأستخدمها.","أحدّد المتغيرات في تجربة بسيطة.","أصمّم تجربة بسيطة لاختبار فرضية."],
+warm:"وضعنا نبتتين متشابهتين: الأولى قرب النافذة والثانية في خزانة مظلمة. بعد أسبوع ذبلت الثانية. لماذا في رأيك؟ وكيف نتأكد أن إجابتنا صحيحة؟",
+slides:[
+{h:"ما العلم؟",b:`<p>العلم طريقة منظَّمة لفهم العالم من حولنا، تعتمد على <b>الملاحظة</b> و<b>التجربة</b> وجمع الأدلة.</p><p>العالِم لا يكتفي بالتخمين؛ بل يختبر أفكاره ويتأكد منها، ثم يشارك نتائجه مع الآخرين.</p><div class="hint">كل واحد منكم يستطيع أن يفكر كالعالِم: يلاحظ، ويسأل، ويجرّب.</div>`},
+{h:"خطوات الطريقة العلمية",b:`<div class="flow"><span>ألاحظ وأسأل</span><i>←</i><span>أكوّن فرضية</span><i>←</i><span>أختبر الفرضية بتجربة</span><i>←</i><span>أسجّل البيانات وأنظّمها</span><i>←</i><span>أستخلص النتائج</span><i>←</i><span>أتواصل وأعرض</span></div><p>إذا لم تؤيد النتائجُ الفرضيةَ، يعدّلها العالِم ويختبرها من جديد. هذا ليس فشلاً؛ بل جزء من العلم.</p>`},
+{h:"الفرضية",b:`<p>الفرضية <b>إجابة متوقَّعة قابلة للاختبار</b> عن سؤال علمي، وتُكتب غالباً بصيغة: <b>إذا ... فإنّ ...</b></p><div class="tile"><b>مثال</b>إذا تعرّض النبات لضوء الشمس فإنه ينمو أفضل من نبات يوضع في الظلام.</div><p style="margin-top:10px">الفرضية الجيدة: واضحة، ويمكن قياس نتائجها بتجربة.</p>`},
+{h:"المتغيرات في التجربة",b:`<div class="grid3"><div class="tile"><b>المتغير المستقل</b>العامل الذي أغيّره بنفسي. (كمية الضوء)</div><div class="tile"><b>المتغير التابع</b>ما أقيسه أو ألاحظه نتيجةً للتغيير. (طول النبات)</div><div class="tile"><b>المتغيرات الثابتة</b>كل ما أبقيه كما هو لتكون التجربة عادلة. (نوع النبات، كمية الماء، التربة)</div></div><div class="hint">في التجربة العادلة نغيّر متغيراً واحداً فقط.</div>`},
+{h:"مهارات العلم",b:`<div class="grid3"><div class="tile"><b>ألاحظ</b>أستخدم حواسي لجمع المعلومات.</div><div class="tile"><b>أقيس</b>أستخدم الأدوات لتحديد الطول والكتلة والحجم والزمن.</div><div class="tile"><b>أصنّف</b>أجمع الأشياء حسب صفاتها المشتركة.</div><div class="tile"><b>أتوقّع</b>أذكر ما سيحدث بناءً على خبرة سابقة.</div><div class="tile"><b>أستنتج</b>أكوّن فكرة من الملاحظات والبيانات.</div><div class="tile"><b>أكوّن نموذجاً</b>أصنع شكلاً يمثّل شيئاً حقيقياً.</div><div class="tile"><b>أفسّر البيانات</b>أقرأ الجداول والرسوم وأفهمها.</div><div class="tile"><b>أتواصل</b>أعرض نتائجي كتابةً أو رسماً أو حديثاً.</div></div>`},
+{h:"أدوات العالِم",b:`<div class="tbl-wrap"><table class="tbl"><tr><th>الأداة</th><th>أستخدمها لـ</th></tr><tr><td>العدسة المكبّرة</td><td>رؤية التفاصيل الصغيرة</td></tr><tr><td>المجهر</td><td>رؤية ما لا تراه العين كالخلايا</td></tr><tr><td>الميزان</td><td>قياس الكتلة (بالجرام والكيلوجرام)</td></tr><tr><td>المخبار المدرّج</td><td>قياس حجم السوائل (بالمللتر)</td></tr><tr><td>مقياس الحرارة</td><td>قياس درجة الحرارة (بالسلسيوس °س)</td></tr><tr><td>المسطرة / الشريط المتري</td><td>قياس الطول (بالسنتيمتر والمتر)</td></tr><tr><td>ساعة الإيقاف</td><td>قياس الزمن</td></tr></table></div>`}],
+vocab:[["الفرضية","إجابة متوقعة قابلة للاختبار."],["التجربة","اختبار منظّم للفرضية."],["المتغير المستقل","العامل الذي يغيّره المجرِّب."],["المتغير التابع","ما يُقاس نتيجة التغيير."],["الاستنتاج","فكرة نكوّنها من الملاحظات والبيانات."],["البيانات","المعلومات التي نجمعها في التجربة."]],
+act:{t:"تجربة منزلية: أين يذوب السكر أسرع؟",steps:["أحضر كوبين متماثلين: أحدهما ماء دافئ (بمساعدة ولي الأمر) والآخر ماء بارد، بالكمية نفسها.","اكتب فرضيتك بصيغة: إذا ... فإنّ ...","ضع ملعقة سكر في كل كوب، وحرّك بالطريقة نفسها، وشغّل ساعة الإيقاف.","سجّل زمن الذوبان في جدول، ثم اكتب: ما المتغير المستقل؟ وما التابع؟ وما الثوابت؟","شارك نتيجتك في الحصة القادمة."]},
+quiz:[["الخطوة التي تأتي مباشرة بعد تكوين الفرضية:","اختبار الفرضية بتجربة","عرض النتائج","طرح سؤال جديد","كتابة الاستنتاج"],["العبارة: «إذا زادت كمية الماء فإن النبات ينمو أسرع» تُعد:","فرضية","استنتاجاً","ملاحظة","بيانات"],["في تجربة إذابة السكر في ماء دافئ وبارد، درجة حرارة الماء هي:","المتغير المستقل","المتغير التابع","متغيراً ثابتاً","النتيجة"],["الأداة المناسبة لقياس حجم سائل:","المخبار المدرّج","الميزان","المسطرة","مقياس الحرارة"],["عندما أجمع الحيوانات حسب عدد أرجلها فأنا أستخدم مهارة:","التصنيف","القياس","التوقّع","التواصل"]],
+hw:"اختر ظاهرة في بيتك (مثل: ذوبان مكعب ثلج، جفاف الملابس) واكتب عنها سؤالاً علمياً وفرضيةً، وحدّد المتغير المستقل والتابع.",
+enr:{h:"إثراء: ابن الهيثم رائد المنهج التجريبي",b:"<p>العالِم المسلم الحسن بن الهيثم (عاش قبل نحو ألف عام) يُعدّ من أوائل من اعتمدوا على التجربة لإثبات الأفكار. في كتابه «المناظر» درس الضوء والإبصار، وأثبت بالتجربة أن العين ترى لأن الضوء ينعكس عن الأجسام ويدخل إليها.</p>"}},
+
+"sci-safety":{s:"sci",unit:"التهيئة: اعمل كالعلماء",t:"تعليمات السلامة",
+obj:["أتعرّف قواعد السلامة قبل التجربة وأثناءها وبعدها.","أقرأ رموز السلامة وأفهم معانيها.","أتصرّف بشكل صحيح عند وقوع حادث."],
+warm:"لو انسكب سائل على الطاولة أثناء تجربة، ماذا تفعل أولاً؟",
+slides:[
+{h:"لماذا السلامة؟",b:`<p>التجارب ممتعة، لكن بعض الأدوات والمواد قد تكون حادّة أو ساخنة أو ضارّة. قواعد السلامة تحمينا وتحمي زملاءنا.</p><div class="hint">في البيت: لا تُجرِ أي تجربة إلا بحضور ولي أمرك وموافقته.</div>`},
+{h:"قبل التجربة",b:`<ul><li>أقرأ خطوات التجربة كاملة قبل البدء.</li><li>أستأذن المعلم أو ولي الأمر.</li><li>أرتدي النظارة الواقية والقفازات عند الحاجة.</li><li>أربط الشعر الطويل وأبعد الملابس الفضفاضة.</li><li>أرتّب مكان العمل وأبعد الأطعمة والمشروبات.</li></ul>`},
+{h:"أثناء التجربة",b:`<ul><li>لا أتذوق أي مادة أبداً.</li><li>لا أشمّ المواد مباشرة؛ بل أحرّك الهواء بيدي نحو أنفي (التلويح).</li><li>لا ألمس الأدوات الساخنة، وأستخدم الماسك.</li><li>إذا انكسر زجاج لا ألمسه، وأبلغ المعلم فوراً.</li><li>أتّبع التعليمات ولا أخلط مواد دون إذن.</li></ul>`},
+{h:"بعد التجربة",b:`<ul><li>أنظّف مكان العمل وأعيد الأدوات إلى مكانها.</li><li>أتخلص من المخلفات كما يوجّهني المعلم.</li><li>أغسل يديّ جيداً بالماء والصابون.</li></ul>`},
+{h:"رموز السلامة",b:`<div class="grid3"><div class="tile"><b>حماية العين</b>ارتدِ النظارة الواقية.</div><div class="tile"><b>أدوات حادّة</b>انتبه للمقص والمشرط والدبابيس.</div><div class="tile"><b>حرارة</b>انتبه للأسطح والسوائل الساخنة.</div><div class="tile"><b>زجاج</b>تعامل مع الأدوات الزجاجية بحذر.</div><div class="tile"><b>مواد كيميائية</b>لا تلمس ولا تتذوق ولا تخلط.</div><div class="tile"><b>كهرباء</b>لا تلمس الأسلاك بيدين مبللتين.</div></div>`}],
+vocab:[["النظارة الواقية","أداة تحمي العين من الرذاذ والشظايا."],["التلويح","تحريك الهواء باليد نحو الأنف لشمّ مادة بأمان."],["رمز السلامة","صورة تنبّه إلى خطر محتمل."]],
+act:{t:"نشاط: ابحث عن رموز السلامة في بيتك",steps:["ابحث مع ولي أمرك عن رموز التحذير على عبوات المنظفات أو الأجهزة.","ارسم رمزين منها واكتب معنى كل رمز.","اكتب قاعدة سلامة واحدة يجب أن تلتزم بها أسرتك."]},
+quiz:[["الطريقة الآمنة لشمّ مادة في المختبر:","تحريك الهواء باليد نحو الأنف","تقريب الأنف من الكأس","تذوقها قليلاً","وضعها على اليد"],["إذا انكسرت أداة زجاجية فإنني:","أبلغ المعلم ولا ألمسها","أجمعها بيدي","أتركها وأكمل","أرميها في الحوض"],["أول ما أفعله قبل البدء بالتجربة:","قراءة الخطوات كاملة","خلط المواد","تشغيل اللهب","غسل الأدوات"],["رقم الدفاع المدني في المملكة:","998","997","999","993"]],
+hw:"اصنع ملصقاً صغيراً بعنوان «قواعد السلامة في مختبري المنزلي» يضم أربع قواعد.",
+enr:{h:"إثراء: أرقام الطوارئ",b:"<p>احفظ أرقام الطوارئ في المملكة: <b>997</b> الهلال الأحمر (الإسعاف)، <b>998</b> الدفاع المدني، <b>999</b> الشرطة، و<b>911</b> الرقم الموحّد في عدد من المناطق.</p>"}},
+
+"sci-classify":{s:"sci",unit:"ممالك المخلوقات الحية",t:"تصنيف المخلوقات الحية",
+obj:["أوضّح سبب تصنيف العلماء للمخلوقات الحية.","أرتّب مستويات التصنيف من المملكة إلى النوع.","أذكر ممالك المخلوقات الحية وأهم خصائص كل منها.","أميّز الفقاريات من اللافقاريات.","أستخدم المفتاح الثنائي للتعرّف على المخلوقات."],
+warm:"كيف تُرتَّب الكتب في مكتبة المدرسة أو المنتجات في السوبرماركت؟ ولماذا لا توضع عشوائياً؟",
+slides:[
+{h:"لماذا نصنّف؟",b:`<p>على الأرض ملايين الأنواع من المخلوقات الحية. يصنّفها العلماء في مجموعات حسب <b>صفاتها المشتركة</b> ليسهل دراستها والتعرّف عليها.</p><div class="grid2"><div class="tile"><b>الخلية</b>أصغر وحدة بناء في المخلوق الحي.</div><div class="tile"><b>وحيد الخلية / عديد الخلايا</b>بعض المخلوقات خلية واحدة كالبكتيريا، وأخرى ملايين الخلايا كالإنسان.</div></div>`},
+{h:"مستويات التصنيف",b:`<div class="pyr"><div style="width:96%">المملكة</div><div style="width:84%">الشعبة</div><div style="width:72%">الطائفة</div><div style="width:60%">الرتبة</div><div style="width:48%">الفصيلة</div><div style="width:36%">الجنس</div><div style="width:24%">النوع</div></div><p>كلما نزلنا من المملكة إلى النوع: <b>يقلّ عدد المخلوقات</b> في المجموعة، و<b>تزداد التشابهات</b> بينها.</p>`},
+{h:"التسمية الثنائية",b:`<p>وضع العالِم <b>لينيوس</b> نظاماً يعطي كل نوع اسماً علمياً من جزأين:</p><div class="flow"><span>اسم الجنس</span><i>+</i><span>اسم النوع</span></div><div class="tile"><b>مثال</b>الأسد: <i dir="ltr">Panthera leo</i> &nbsp;—&nbsp; النمر العربي: <i dir="ltr">Panthera pardus nimr</i></div><p style="margin-top:8px">الاسم العلمي واحد في كل دول العالم، فيفهمه العلماء مهما اختلفت لغاتهم.</p>`},
+{h:"ممالك المخلوقات الحية",b:`<div class="tbl-wrap"><table class="tbl"><tr><th>المملكة</th><th>أهم الخصائص</th><th>أمثلة</th></tr><tr><td>البكتيريا</td><td>وحيدة الخلية، بلا نواة حقيقية</td><td>بكتيريا اللبن الرائب</td></tr><tr><td>الطلائعيات</td><td>معظمها وحيدة الخلية ولها نواة</td><td>البراميسيوم، الأميبا، بعض الطحالب</td></tr><tr><td>الفطريات</td><td>لا تصنع غذاءها، تمتصه من غيرها</td><td>عيش الغراب، الخميرة، العفن</td></tr><tr><td>النباتات</td><td>عديدة الخلايا، تصنع غذاءها بنفسها</td><td>النخلة، الطحالب الخضراء الكبيرة، السرخس</td></tr><tr><td>الحيوانات</td><td>عديدة الخلايا، تتغذى على غيرها وتتحرك</td><td>الجمل، النحلة، السمكة</td></tr></table></div><div class="hint">يقسم بعض العلماء البكتيريا إلى مملكتين (البدائية والحقيقية)، فيصبح عدد الممالك ستّاً.</div>`},
+{h:"مملكة الحيوانات",b:`<div class="grid2"><div class="tile"><b>الفقاريات (لها عمود فقري)</b>الأسماك، البرمائيات، الزواحف، الطيور، الثدييات.</div><div class="tile"><b>اللافقاريات (ليس لها عمود فقري)</b>الإسفنجيات، اللاسعات، الديدان، الرخويات، المفصليات، شوكيات الجلد.</div></div><p>أكثر من <b>95٪</b> من أنواع الحيوانات لافقاريات، كالحشرات والعناكب.</p>`},
+{h:"المفتاح الثنائي",b:`<p>أداة للتعرّف على مخلوق مجهول عبر أسئلة لها جوابان فقط (نعم / لا).</p><ol><li>هل له عمود فقري؟ نعم ← اذهب إلى 2 &nbsp;|&nbsp; لا ← لافقاري</li><li>هل جسمه مغطى بالريش؟ نعم ← طائر &nbsp;|&nbsp; لا ← اذهب إلى 3</li><li>هل يُرضع صغاره؟ نعم ← ثديي &nbsp;|&nbsp; لا ← اذهب إلى 4</li><li>هل يتنفس بالخياشيم طوال حياته؟ نعم ← سمكة &nbsp;|&nbsp; لا ← زاحف أو برمائي</li></ol>`}],
+vocab:[["التصنيف","تجميع المخلوقات في مجموعات حسب صفاتها المشتركة."],["المملكة","أكبر مستويات التصنيف."],["النوع","أصغر مستويات التصنيف، أفراده تتزاوج وتنجب أفراداً قادرة على التكاثر."],["الفقاريات","حيوانات لها عمود فقري."],["اللافقاريات","حيوانات ليس لها عمود فقري."],["المفتاح الثنائي","أداة تعرّف بأسئلة لها جوابان."]],
+act:{t:"نشاط: صنّف كالعلماء",steps:["اعرض على الطلاب صور: جمل، حمامة، ضب، سمكة هامور، نحلة، عنكبوت، فطر، نخلة.","يصنّفها الطلاب أولاً إلى ممالك.","ثم يصنّفون الحيوانات إلى فقاريات ولافقاريات.","يكتب كل طالب سؤالاً لمفتاح ثنائي يفرّق بين مخلوقين."]},
+quiz:[["أكبر مستويات التصنيف:","المملكة","النوع","الجنس","الفصيلة"],["الاسم العلمي للمخلوق يتكون من:","اسم الجنس واسم النوع","اسم المملكة واسم الشعبة","اسم الطائفة فقط","اسم الفصيلة واسم الرتبة"],["المخلوقات التي لا تصنع غذاءها وتمتصه من غيرها مثل عيش الغراب تنتمي إلى:","الفطريات","النباتات","البكتيريا","الطلائعيات"],["حيوان من اللافقاريات:","العنكبوت","الضب","الحمامة","الجمل"],["كلما اتجهنا من المملكة نحو النوع فإن عدد المخلوقات في المجموعة:","يقل","يزداد","يبقى ثابتاً","يتضاعف"]],
+hw:"صمّم مفتاحاً ثنائياً من ثلاثة أسئلة للتمييز بين أربعة حيوانات من بيئتك.",
+enr:{h:"إثراء: النمر العربي",b:"<p>النمر العربي من أندر الحيوانات في العالم ومهدّد بالانقراض. تعمل المملكة على حمايته وإكثاره، وخُصّص يوم <b>10 فبراير</b> يوماً للنمر العربي.</p>"}},
+
+"sci-plants":{s:"sci",unit:"ممالك المخلوقات الحية",t:"النباتات",
+obj:["أذكر خصائص مملكة النباتات.","أقارن بين النباتات الوعائية واللاوعائية.","أصف وظائف الجذر والساق والورقة.","أشرح عمليتي البناء الضوئي والتنفس."],
+warm:"النبات لا يأكل مثلنا، فمن أين يحصل على غذائه؟",
+slides:[
+{h:"خصائص النباتات",b:`<ul><li>مخلوقات عديدة الخلايا.</li><li>لخلاياها <b>جدار خلوي</b> يعطيها الصلابة.</li><li>تحتوي <b>بلاستيدات خضراء</b> فيها مادة الكلوروفيل.</li><li>تصنع غذاءها بنفسها، لذلك تسمّى <b>منتِجات</b>.</li></ul>`},
+{h:"وعائية ولاوعائية",b:`<div class="grid2"><div class="tile"><b>النباتات الوعائية</b>لها أوعية (أنابيب) تنقل الماء والغذاء، فتنمو طويلة. مثل: السرخس، الصنوبر، النخلة.</div><div class="tile"><b>النباتات اللاوعائية</b>ليس لها أوعية؛ تنتقل المواد من خلية إلى أخرى ببطء، فتبقى صغيرة وتعيش في الأماكن الرطبة. مثل: الحزازيات.</div></div><div class="grid2"><div class="tile"><b>الخشب</b>أوعية تنقل الماء والأملاح من الجذر إلى الأعلى.</div><div class="tile"><b>اللحاء</b>أوعية تنقل الغذاء من الأوراق إلى أجزاء النبات.</div></div>`},
+{h:"أجزاء النبات ووظائفها",b:`<div class="grid3"><div class="tile"><b>الجذر</b>يثبّت النبات، ويمتص الماء والأملاح، وقد يخزّن الغذاء (كالجزر).</div><div class="tile"><b>الساق</b>تدعم النبات وتحمل الأوراق، وتنقل المواد عبر الخشب واللحاء.</div><div class="tile"><b>الورقة</b>مصنع الغذاء، وفيها <b>الثغور</b>: فتحات صغيرة لتبادل الغازات وخروج بخار الماء.</div></div>`},
+{h:"البناء الضوئي",b:`<p>عملية يصنع فيها النبات غذاءه (السكر) داخل البلاستيدات الخضراء:</p><div class="flow"><span>ماء</span><i>+</i><span>ثاني أكسيد الكربون</span><i>+</i><span>طاقة ضوئية</span><i>←</i><span>سكر</span><i>+</i><span>أكسجين</span></div><div class="hint">الأكسجين الذي نتنفسه يخرج من النباتات أثناء البناء الضوئي.</div>`},
+{h:"التنفس والنتح",b:`<div class="grid2"><div class="tile"><b>التنفس الخلوي</b>تحلّل الخلايا السكر بوجود الأكسجين لتحصل على الطاقة، وينتج ماء وثاني أكسيد الكربون. يحدث ليلاً ونهاراً.</div><div class="tile"><b>النتح</b>خروج بخار الماء من ثغور الأوراق، وهو يساعد على سحب الماء من الجذور إلى أعلى.</div></div>`},
+{h:"النباتات البذرية",b:`<div class="grid2"><div class="tile"><b>معرّاة البذور</b>بذورها مكشوفة داخل مخاريط، مثل: الصنوبر والعرعر (المنتشر في جبال عسير والباحة).</div><div class="tile"><b>مغطّاة البذور</b>نباتات زهرية بذورها داخل ثمار، مثل: النخلة والبرتقال والقمح.</div></div><p>وهناك نباتات لابذرية تتكاثر بالأبواغ مثل السرخسيات والحزازيات.</p>`}],
+vocab:[["البلاستيدات الخضراء","أجزاء في الخلية النباتية يحدث فيها البناء الضوئي."],["الكلوروفيل","مادة خضراء تمتص ضوء الشمس."],["الخشب","أوعية تنقل الماء إلى أعلى."],["اللحاء","أوعية تنقل الغذاء."],["الثغور","فتحات صغيرة في الورقة لتبادل الغازات."],["البناء الضوئي","صنع النبات غذاءه باستخدام ضوء الشمس."]],
+act:{t:"تجربة: الكرفس الملوّن",steps:["ضع عود كرفس في كأس ماء أضيف إليه ملوّن طعام.","اتركه يوماً كاملاً.","لاحظ لون الأوراق، ثم اقطع الساق عرضياً وارسم ما تراه.","فسّر: ما الأوعية التي نقلت الماء الملوّن؟"]},
+quiz:[["العملية التي يصنع بها النبات غذاءه:","البناء الضوئي","التنفس","النتح","الامتصاص"],["الأوعية التي تنقل الماء من الجذر إلى الأوراق:","الخشب","اللحاء","الثغور","البلاستيدات"],["من النباتات اللاوعائية:","الحزازيات","النخلة","الصنوبر","السرخس"],["الغاز الذي يطلقه النبات أثناء البناء الضوئي:","الأكسجين","ثاني أكسيد الكربون","النيتروجين","بخار الماء فقط"],["النبات الذي بذوره داخل مخاريط:","الصنوبر","البرتقال","القمح","النخلة"]],
+hw:"غطِّ ورقة نبات في بيتك بكيس بلاستيكي شفاف لمدة ساعتين في الشمس، وسجّل ما تلاحظه داخل الكيس وفسّره.",
+enr:{h:"إثراء: النخلة السعودية",b:"<p>في المملكة أكثر من 30 مليون نخلة، وهي من أكبر منتجي التمور في العالم. النخلة نبات زهري وعائي، وتُلقَّح يدوياً منذ القدم بنقل حبوب اللقاح من النخلة الذكر (الفحّال) إلى الأنثى.</p>"}},
+
+"sci-repro":{s:"sci",unit:"الآباء والأبناء",t:"التكاثر",
+obj:["أوضّح أهمية التكاثر لاستمرار الحياة.","أصف انقسام الخلايا للنمو والتعويض.","أقارن بين التكاثر الجنسي واللاجنسي.","أذكر طرائق التكاثر اللاجنسي بأمثلة.","أميّز الصفات الموروثة من المكتسبة."],
+warm:"لماذا يشبه بعضكم أباه أو أمه؟ وهل تشبههم في كل شيء؟",
+slides:[
+{h:"لماذا التكاثر؟",b:`<p>التكاثر عملية إنتاج مخلوقات جديدة من النوع نفسه. بدونه ينقرض النوع.</p><div class="tile"><b>انقسام الخلايا</b>تنمو أجسامنا وتُعوَّض الخلايا التالفة بانقسام الخلية إلى خليتين متطابقتين (الانقسام المتساوي). يحمل كل منهما نسخة من المادة الوراثية.</div>`},
+{h:"التكاثر اللاجنسي",b:`<p>يحتاج إلى <b>أب واحد</b>، والأبناء <b>نسخ مطابقة</b> له.</p><div class="grid3"><div class="tile"><b>الانشطار الثنائي</b>تنقسم الخلية إلى اثنتين. (البكتيريا)</div><div class="tile"><b>التبرعم</b>ينمو برعم على الأب ثم ينفصل. (الخميرة، الهيدرا)</div><div class="tile"><b>التجدد</b>جزء مقطوع ينمو مخلوقاً كاملاً. (نجم البحر، البلاناريا)</div><div class="tile"><b>الأبواغ</b>خلايا صغيرة تنمو إلى مخلوق جديد. (الفطريات، السرخس)</div><div class="tile"><b>التكاثر الخضري</b>ينمو نبات جديد من جزء من النبات. (درنة البطاطس، فسائل النخيل)</div></div>`},
+{h:"التكاثر الجنسي",b:`<p>يحتاج إلى <b>أبوين</b>: خلية جنسية ذكرية وخلية جنسية أنثوية.</p><div class="flow"><span>خلية ذكرية</span><i>+</i><span>خلية أنثوية</span><i>←</i><span>الإخصاب</span><i>←</i><span>بيضة مخصبة</span><i>←</i><span>مخلوق جديد</span></div><p>تتكوّن الخلايا الجنسية بالانقسام <b>المنصِّف</b>، ففي كل منها نصف المادة الوراثية. لذلك يحمل الابن صفات من الأبوين، فيشبههما ولا يطابق أياً منهما.</p>`},
+{h:"مقارنة",b:`<div class="tbl-wrap"><table class="tbl"><tr><th></th><th>اللاجنسي</th><th>الجنسي</th></tr><tr><td>عدد الآباء</td><td>واحد</td><td>اثنان</td></tr><tr><td>الأبناء</td><td>مطابقون للأب</td><td>يحملون صفات من الأبوين</td></tr><tr><td>السرعة</td><td>سريع، أبناء كثيرون</td><td>أبطأ غالباً</td></tr><tr><td>التنوع</td><td>قليل</td><td>كبير، يساعد على التكيف</td></tr><tr><td>أمثلة</td><td>البكتيريا، الخميرة</td><td>الإنسان، الطيور، النباتات الزهرية</td></tr></table></div>`},
+{h:"الصفات الموروثة والمكتسبة",b:`<div class="grid2"><div class="tile"><b>صفات موروثة</b>تنتقل من الآباء إلى الأبناء: لون العينين، نوع الشعر، شكل الأذن، فصيلة الدم.</div><div class="tile"><b>صفات مكتسبة</b>نتعلمها أو تتكون بالبيئة: ركوب الدراجة، القراءة، ندبة جرح، اللغة.</div></div><p>تُحمل الصفات الموروثة في <b>الجينات</b> الموجودة على <b>الكروموسومات</b> داخل نواة الخلية.</p>`}],
+vocab:[["التكاثر","إنتاج أفراد جديدة من النوع نفسه."],["التكاثر اللاجنسي","تكاثر من أب واحد ينتج أفراداً مطابقة."],["التكاثر الجنسي","تكاثر يتحد فيه خليتان جنسيتان من أبوين."],["الإخصاب","اتحاد الخلية الذكرية بالأنثوية."],["التبرعم","نمو فرد جديد على جسم الأب ثم انفصاله."],["الجين","جزء من الكروموسوم يحمل صفة وراثية."]],
+act:{t:"نشاط: صفات أسرتي",steps:["اختر ثلاث صفات موروثة (لون العينين، شكل الشعر، شحمة الأذن ملتصقة أو حرّة).","سجّلها لك ولثلاثة من أفراد أسرتك في جدول.","ممّن ورثت كل صفة؟","اكتب صفتين مكتسبتين تعلّمتهما."]},
+quiz:[["التكاثر الذي ينتج أفراداً مطابقة للأب:","اللاجنسي","الجنسي","الإخصاب","المنصّف"],["تتكاثر الخميرة بطريقة:","التبرعم","الأبواغ","التجدد","الانشطار"],["تكاثر النخيل بالفسائل مثال على:","التكاثر الخضري","التكاثر الجنسي","التجدد","الانقسام المنصّف"],["صفة مكتسبة:","ركوب الدراجة","لون العينين","نوع الشعر","فصيلة الدم"],["اتحاد الخلية الذكرية بالخلية الأنثوية يسمى:","الإخصاب","التبرعم","التجدد","الانشطار"]],
+hw:"اكتب مقارنة في جدول بين التكاثر الجنسي واللاجنسي مع مثالين لكل نوع.",
+enr:{h:"إثراء: لماذا يفضّل المزارعون الفسائل؟",b:"<p>إذا زُرعت نواة التمر فقد تنتج نخلة بصفات مختلفة عن أمها. أما الفسيلة فتنتج نخلة مطابقة تماماً للنخلة الأم، فيضمن المزارع جودة التمر نفسه (سكري، خلاص، عجوة...).</p>"}},
+
+"sci-lifecycle":{s:"sci",unit:"الآباء والأبناء",t:"دورات الحياة",
+obj:["أصف مراحل دورة حياة النبات الزهري.","أحدّد أجزاء الزهرة ووظائفها.","أشرح التلقيح والإخصاب وتكوّن البذرة والثمرة.","أقارن بين التحول الكامل والتحول الناقص.","أصف دورة حياة الضفدع."],
+warm:"ما الذي يحدث لبذرة الفول إذا وضعناها في قطن مبلل لعدة أيام؟",
+slides:[
+{h:"ما دورة الحياة؟",b:`<p>جميع المخلوقات الحية تمر بمراحل متتابعة تتكرر جيلاً بعد جيل:</p><div class="flow"><span>بداية الحياة</span><i>←</i><span>النمو</span><i>←</i><span>البلوغ والتكاثر</span><i>←</i><span>الموت</span></div><p>وتختلف المراحل وطولها من مخلوق إلى آخر.</p>`},
+{h:"أجزاء الزهرة",b:`<div class="grid2"><div class="tile"><b>الأسدية (عضو التذكير)</b>تتكوّن من الخيط والمتك، والمتك ينتج حبوب اللقاح.</div><div class="tile"><b>المتاع (عضو التأنيث)</b>يتكوّن من الميسم والقلم والمبيض، والمبيض فيه البويضات.</div><div class="tile"><b>البتلات</b>ملوّنة ورائحتها تجذب الحشرات.</div><div class="tile"><b>السبلات (الكأس)</b>أوراق خضراء تحمي البرعم.</div></div>`},
+{h:"التلقيح والإخصاب",b:`<div class="flow"><span>التلقيح: انتقال حبوب اللقاح إلى الميسم</span><i>←</i><span>الإخصاب داخل المبيض</span><i>←</i><span>البويضة ← بذرة</span><i>←</i><span>المبيض ← ثمرة</span></div><p>ينقل حبوبَ اللقاح: <b>الرياح</b>، <b>الحشرات</b> كالنحل، <b>الطيور</b>، و<b>الإنسان</b> كما في تلقيح النخيل.</p>`},
+{h:"البذرة والإنبات",b:`<div class="grid3"><div class="tile"><b>غلاف البذرة</b>يحمي الجنين.</div><div class="tile"><b>الجنين</b>نبات صغير ينمو.</div><div class="tile"><b>الغذاء المخزّن</b>يغذي الجنين حتى تظهر الأوراق.</div></div><p><b>الإنبات</b> بدء نمو الجنين، ويحتاج إلى: <b>ماء</b>، و<b>هواء</b>، و<b>درجة حرارة مناسبة</b>. وتنتشر البذور بالرياح والماء والحيوانات.</p>`},
+{h:"التحوّل في الحشرات",b:`<div class="grid2"><div class="tile"><b>التحول الكامل (4 مراحل)</b><div class="flow"><span>بيضة</span><i>←</i><span>يرقة</span><i>←</i><span>عذراء</span><i>←</i><span>حشرة كاملة</span></div>الفراشة، النحلة، الخنفساء.</div><div class="tile"><b>التحول الناقص (3 مراحل)</b><div class="flow"><span>بيضة</span><i>←</i><span>حورية</span><i>←</i><span>حشرة كاملة</span></div>الجراد، الصرصور. الحورية تشبه الحشرة الكاملة لكن بلا أجنحة.</div></div>`},
+{h:"دورة حياة الضفدع",b:`<div class="flow"><span>بيضة في الماء</span><i>←</i><span>شرغوف يتنفس بالخياشيم</span><i>←</i><span>ضفدع صغير تنمو له أرجل ورئتان</span><i>←</i><span>ضفدع بالغ</span></div><p>أما الثدييات فتلد صغارها وترضعها، والطيور تضع بيضاً تحتضنه حتى يفقس.</p>`}],
+vocab:[["التلقيح","انتقال حبوب اللقاح من المتك إلى الميسم."],["الإخصاب","اتحاد حبة اللقاح بالبويضة."],["الإنبات","بدء نمو جنين البذرة."],["التحول الكامل","أربع مراحل: بيضة، يرقة، عذراء، حشرة كاملة."],["الحورية","مرحلة في التحول الناقص تشبه الحشرة الكاملة."],["الشرغوف","صغير الضفدع الذي يعيش في الماء."]],
+act:{t:"تجربة: يوميات بذرة",steps:["ضع 3 حبات فول على قطن مبلل في كأس شفاف.","ضع الكأس في مكان دافئ، وأبقِ القطن رطباً.","ارسم البذرة كل يومين لمدة أسبوع، واكتب التاريخ.","حدّد متى ظهر الجذير ومتى ظهرت الأوراق."]},
+quiz:[["الجزء من الزهرة الذي ينتج حبوب اللقاح:","المتك","الميسم","المبيض","البتلة"],["بعد الإخصاب يتحول المبيض إلى:","ثمرة","بذرة","زهرة","ورقة"],["مراحل التحول الكامل بالترتيب:","بيضة، يرقة، عذراء، حشرة كاملة","بيضة، حورية، حشرة كاملة","يرقة، بيضة، عذراء، حشرة","بيضة، عذراء، يرقة، حشرة"],["حشرة تمر بالتحول الناقص:","الجرادة","الفراشة","النحلة","الخنفساء"],["مما يحتاج إليه الإنبات:","الماء والهواء والحرارة المناسبة","الضوء فقط","التربة فقط","السماد فقط"]],
+hw:"ارسم دورة حياة الفراشة أو الضفدع في شكل دائري، واكتب اسم كل مرحلة.",
+enr:{h:"إثراء: الجراد الصحراوي",b:"<p>الجراد الصحراوي يمر بالتحول الناقص. حين تتجمع الحوريات بأعداد كبيرة تتغير ألوانها وسلوكها وتتحول إلى أسراب ضخمة قد تقطع مئات الكيلومترات. لذلك تراقبه المملكة ضمن جهود دولية لحماية المحاصيل.</p>"}},
+
+"sci-relations":{s:"sci",unit:"التفاعلات في الأنظمة البيئية",t:"العلاقات في الأنظمة البيئية",
+obj:["أميّز المكونات الحية وغير الحية في النظام البيئي.","أصنّف المخلوقات إلى منتجات ومستهلكات ومحللات.","أتتبع انتقال الطاقة في السلسلة والشبكة الغذائية.","أفسّر هرم الطاقة.","أصف العلاقات بين المخلوقات: التقايض والتعايش والتطفل والتنافس والافتراس."],
+warm:"لو اختفت جميع النباتات من الصحراء، ماذا يحدث للجربوع؟ وللثعلب الذي يأكله؟",
+slides:[
+{h:"النظام البيئي",b:`<p>النظام البيئي: المخلوقات الحية والأشياء غير الحية في منطقة ما والتفاعل بينها.</p><div class="grid2"><div class="tile"><b>مكونات حية</b>نباتات، حيوانات، فطريات، بكتيريا.</div><div class="tile"><b>مكونات غير حية</b>الماء، الهواء، التربة، الضوء، الحرارة.</div></div><p><b>الجماعة</b>: أفراد من النوع نفسه في مكان واحد. <b>المجتمع</b>: جميع الجماعات في نظام بيئي.</p>`},
+{h:"أدوار المخلوقات",b:`<div class="grid3"><div class="tile"><b>المنتجات</b>تصنع غذاءها بنفسها: النباتات والطحالب.</div><div class="tile"><b>المستهلكات</b>تتغذى على غيرها: <br>عاشبة (الغزال)، لاحمة (الصقر)، قارتة تأكل الاثنين (الإنسان).</div><div class="tile"><b>المحللات</b>تحلّل بقايا المخلوقات الميتة وتعيد المواد للتربة: البكتيريا والفطريات.</div></div>`},
+{h:"السلسلة والشبكة الغذائية",b:`<p><b>السلسلة الغذائية</b> تبين انتقال الطاقة من مخلوق إلى آخر:</p><div class="flow"><span>الشمس</span><i>←</i><span>العشب</span><i>←</i><span>الجرادة</span><i>←</i><span>السحلية</span><i>←</i><span>الصقر</span></div><p><b>الشبكة الغذائية</b>: سلاسل غذائية متداخلة في النظام البيئي؛ لأن معظم الحيوانات تأكل أكثر من نوع من الغذاء.</p>`},
+{h:"هرم الطاقة",b:`<div class="pyr"><div style="width:22%">صقر</div><div style="width:42%">سحالي</div><div style="width:64%">جراد</div><div style="width:90%">أعشاب (منتجات)</div></div><p>ينتقل نحو <b>10٪</b> فقط من الطاقة إلى المستوى التالي، والباقي يُستهلك في الحركة والحرارة. لذلك يقلّ عدد المخلوقات كلما صعدنا في الهرم.</p>`},
+{h:"العلاقات بين المخلوقات",b:`<div class="tbl-wrap"><table class="tbl"><tr><th>العلاقة</th><th>الوصف</th><th>مثال</th></tr><tr><td>التقايض</td><td>الطرفان يستفيدان</td><td>النحلة والزهرة</td></tr><tr><td>التعايش</td><td>طرف يستفيد والآخر لا يتضرر</td><td>طائر يبني عشه على شجرة</td></tr><tr><td>التطفّل</td><td>طرف يستفيد والآخر يتضرر</td><td>القراد على الجمل</td></tr><tr><td>التنافس</td><td>صراع على الغذاء أو الماء أو المكان</td><td>حيوانان يتنافسان على الماء</td></tr><tr><td>الافتراس</td><td>حيوان يصيد حيواناً آخر</td><td>الصقر والأرنب</td></tr></table></div>`}],
+vocab:[["النظام البيئي","المخلوقات الحية وغير الحية في منطقة والتفاعل بينها."],["المنتِج","مخلوق يصنع غذاءه بنفسه."],["المستهلك","مخلوق يتغذى على غيره."],["المحلّل","مخلوق يحلل بقايا المخلوقات الميتة."],["الشبكة الغذائية","سلاسل غذائية متداخلة."],["التقايض","علاقة يستفيد فيها الطرفان."]],
+act:{t:"نشاط: ابنِ شبكتك الغذائية",steps:["اكتب أسماء: شجرة سدر، جربوع، جرادة، ثعبان، بومة، سحلية، بكتيريا.","صل بأسهم من المأكول إلى الآكل لتكوّن شبكة غذائية.","ضع دائرة حول المنتجات ومربعاً حول المحللات.","توقّع: ماذا يحدث للشبكة لو اختفت الجرادة؟"]},
+quiz:[["المخلوقات التي تصنع غذاءها بنفسها:","المنتجات","المستهلكات","المحللات","اللاحمات"],["البكتيريا والفطريات التي تحلل بقايا المخلوقات الميتة تسمى:","المحللات","المنتجات","العاشبات","القارتات"],["النسبة التقريبية للطاقة التي تنتقل إلى المستوى التالي في هرم الطاقة:","10٪","50٪","90٪","100٪"],["علاقة النحلة بالزهرة:","تقايض","تطفل","تعايش","افتراس"],["القراد على جسم الجمل مثال على:","التطفل","التقايض","التعايش","التنافس"]],
+hw:"ارسم سلسلة غذائية من بيئة بحرية (البحر الأحمر) من أربع حلقات، وحدّد المنتج والمستهلكات.",
+enr:{h:"إثراء: محمية عروق بني معارض",b:"<p>محمية في أطراف الربع الخالي مسجّلة في قائمة التراث العالمي لليونسكو (2023). أُعيد إليها المها العربي والغزلان بعد أن كادت تختفي، فعادت إليها الشبكة الغذائية الطبيعية.</p>"}},
+
+"sci-adapt":{s:"sci",unit:"التفاعلات في الأنظمة البيئية",t:"التكيف والبقاء",
+obj:["أعرّف التكيف وأوضح أهميته للبقاء.","أميّز التكيفات التركيبية من السلوكية.","أصف التمويه والمحاكاة.","أعطي أمثلة على تكيفات النباتات والحيوانات في بيئات المملكة."],
+warm:"لماذا يستطيع الجمل أن يمشي في الصحراء أياماً دون ماء، بينما لا يستطيع الحصان ذلك؟",
+slides:[
+{h:"ما التكيف؟",b:`<p>التكيف: <b>صفة</b> في جسم المخلوق أو في <b>سلوكه</b> تساعده على البقاء والتكاثر في بيئته.</p><div class="grid2"><div class="tile"><b>تكيف تركيبي</b>في شكل الجسم وأجزائه: المنقار، الفراء، الأشواك.</div><div class="tile"><b>تكيف سلوكي</b>في طريقة التصرف: الهجرة، السبات، النشاط الليلي.</div></div>`},
+{h:"الجمل: سفينة الصحراء",b:`<div class="grid3"><div class="tile"><b>السنام</b>يخزن الدهون مصدراً للطاقة.</div><div class="tile"><b>الرموش الطويلة</b>تحمي العين من الرمال.</div><div class="tile"><b>الأنف</b>يغلقه أثناء العواصف الرملية.</div><div class="tile"><b>الخفّ العريض</b>يمنعه من الغوص في الرمل.</div><div class="tile"><b>الكلى</b>تقلل فقد الماء.</div><div class="tile"><b>الصبر على العطش</b>يشرب كمية كبيرة دفعة واحدة.</div></div>`},
+{h:"التمويه والمحاكاة",b:`<div class="grid2"><div class="tile"><b>التمويه</b>لون المخلوق أو شكله يشبه بيئته فيختفي عن أعدائه أو فريسته. مثل: لون الغزال الرملي، الحرباء.</div><div class="tile"><b>المحاكاة (التقليد)</b>مخلوق غير ضار يشبه مخلوقاً خطراً فيبتعد عنه المفترس. مثل: ذبابة تشبه النحلة.</div></div>`},
+{h:"تكيفات سلوكية",b:`<div class="grid2"><div class="tile"><b>الهجرة</b>الانتقال إلى مكان آخر بحثاً عن الغذاء أو الدفء. تعبر ملايين الطيور المهاجرة أجواء المملكة سنوياً.</div><div class="tile"><b>السبات</b>خمول وانخفاض في نشاط الجسم لفترة طويلة في البرد (البيات الشتوي) أو الحر الشديد (البيات الصيفي).</div><div class="tile"><b>النشاط الليلي</b>حيوانات الصحراء كالجربوع وثعلب الرمل تنشط ليلاً هرباً من الحرّ.</div><div class="tile"><b>العيش في جماعات</b>كقطعان الغزلان، للحماية من المفترسات.</div></div>`},
+{h:"تكيفات النباتات",b:`<div class="grid2"><div class="tile"><b>الصبّار</b>ساق لحمية تخزن الماء، وأوراق تحولت إلى أشواك تقلل النتح.</div><div class="tile"><b>نباتات الصحراء</b>جذور عميقة أو منتشرة، وأوراق صغيرة شمعية.</div><div class="tile"><b>القرم (المانجروف)</b>ينمو في مياه البحر المالحة على سواحل البحر الأحمر والخليج، وله جذور تخرج فوق الطين لتتنفس.</div><div class="tile"><b>السدر والطلح</b>أشواك تحميه من الحيوانات العاشبة.</div></div>`},
+{h:"عندما تتغير البيئة",b:`<p>إذا تغيّرت البيئة فإن المخلوقات:</p><div class="flow"><span>تتكيف وتبقى</span><i>أو</i><span>تهاجر إلى مكان آخر</span><i>أو</i><span>تقل أعدادها أو تنقرض</span></div>`}],
+vocab:[["التكيف","صفة تساعد المخلوق على البقاء في بيئته."],["التمويه","تشابه لون المخلوق مع بيئته."],["المحاكاة","تشابه مخلوق غير ضار مع مخلوق ضار."],["الهجرة","انتقال الحيوانات موسمياً إلى مكان آخر."],["السبات","خمول طويل للنجاة من الظروف القاسية."]],
+act:{t:"نشاط: صمّم حيواناً متكيفاً",steps:["اختر بيئة: صحراء الربع الخالي، جبال السودة، أو البحر الأحمر.","ارسم حيواناً خيالياً يعيش فيها.","أضف له 3 تكيفات تركيبية و1 سلوكي، واكتب فائدة كل منها.","اعرض تصميمك على زملائك في الحصة."]},
+quiz:[["سنام الجمل يخزّن:","الدهون","الماء","الهواء","الدم"],["الهجرة مثال على التكيف:","السلوكي","التركيبي","التمويهي","الوراثي فقط"],["تحوّل أوراق الصبار إلى أشواك يساعده على:","تقليل فقد الماء","امتصاص الضوء","التكاثر","جذب الحشرات"],["ذبابة غير ضارة تشبه النحلة، هذا يسمى:","المحاكاة","التمويه","السبات","الهجرة"],["نبات يعيش في المياه المالحة على سواحل المملكة:","القرم (المانجروف)","الصبار","الصنوبر","القمح"]],
+hw:"اختر حيواناً من بيئة المملكة (الضب، الوعل، الحبارى...) واكتب ثلاثة من تكيفاته.",
+enr:{h:"إثراء: الضب",b:"<p>الضب يحفر جحوراً عميقة يحتمي بها من الحرارة، ويحصل على معظم الماء من غذائه، وذيله الشوكي سلاح للدفاع. كما يغير لونه فيصبح أفتح في الحر ليعكس أشعة الشمس.</p>"}},
+
+"sci-cycles":{s:"sci",unit:"الدورات والتغيرات في الأنظمة البيئية",t:"الدورات في الأنظمة البيئية",
+obj:["أوضح أن المواد تتنقل في دورات داخل النظام البيئي.","أصف مراحل دورة الماء.","أشرح دورة الأكسجين وثاني أكسيد الكربون.","أصف دورة النيتروجين ودور البكتيريا فيها."],
+warm:"ماء المطر الذي نزل أمس، أين كان قبل شهر؟ وأين سيكون بعد شهر؟",
+slides:[
+{h:"المادة لا تفنى",b:`<p>الأرض لا تحصل على مواد جديدة من الفضاء؛ لذا تُعاد المواد مثل الماء والكربون والنيتروجين وتُستخدم مرة بعد مرة في <b>دورات</b> مستمرة بين المخلوقات الحية والبيئة.</p><div class="hint">الطاقة تتدفق في اتجاه واحد (من الشمس)، أما المادة فتدور.</div>`},
+{h:"دورة الماء",b:`${FIG.water}<div class="grid2"><div class="tile"><b>التبخر</b>حرارة الشمس تحوّل الماء إلى بخار.</div><div class="tile"><b>التكاثف</b>يبرد البخار في الجو فيكوّن الغيوم.</div><div class="tile"><b>الهطول</b>يسقط الماء مطراً أو برداً أو ثلجاً.</div><div class="tile"><b>الجريان والتجمّع</b>يجري إلى الأودية والبحار ويتسرب إلى باطن الأرض. والنباتات تعيد بخار الماء بالنتح.</div></div>`},
+{h:"دورة الأكسجين وثاني أكسيد الكربون",b:`<div class="grid2"><div class="tile"><b>النباتات (البناء الضوئي)</b>تأخذ ثاني أكسيد الكربون وتطلق الأكسجين.</div><div class="tile"><b>الحيوانات والإنسان (التنفس)</b>تأخذ الأكسجين وتطلق ثاني أكسيد الكربون.</div></div><p>ويطلق <b>احتراق الوقود</b> و<b>تحلل</b> المخلوقات الميتة ثاني أكسيد الكربون أيضاً. هكذا يبقى التوازن بين الغازين في الهواء.</p>`},
+{h:"دورة النيتروجين",b:`<p>تحتاج المخلوقات إلى النيتروجين لبناء البروتينات. يشكّل 78٪ من الهواء، لكن النباتات والحيوانات لا تستطيع أخذه من الهواء مباشرة.</p><div class="flow"><span>نيتروجين الهواء</span><i>←</i><span>بكتيريا التربة وعقد جذور البقوليات تثبته</span><i>←</i><span>النبات يمتصه</span><i>←</i><span>الحيوان يأكل النبات</span><i>←</i><span>المحللات تعيده للتربة والهواء</span></div>`},
+{h:"أهمية المحللات",b:`<p>بدون البكتيريا والفطريات تتراكم بقايا المخلوقات الميتة، ولا تعود المواد إلى التربة، فتتوقف الدورات.</p><div class="tile"><b>تطبيق</b>السماد العضوي (الكومبوست): بقايا الطعام والأوراق تحللها المحللات فتصبح غذاءً للتربة.</div>`}],
+vocab:[["التبخر","تحول الماء إلى بخار."],["التكاثف","تحول البخار إلى قطرات ماء."],["الهطول","سقوط الماء من الغيوم."],["دورة النيتروجين","انتقال النيتروجين بين الهواء والتربة والمخلوقات."],["البقوليات","نباتات كالفول والعدس في جذورها عقد بها بكتيريا مثبتة للنيتروجين."]],
+act:{t:"تجربة: دورة ماء في كيس",steps:["ارسم على كيس شفاف مُحكم: شمساً وغيمة وبحراً.","ضع فيه ربع كوب ماء ملوّن بالأزرق وأغلقه.","ألصقه على نافذة مشمسة.","لاحظه بعد ساعات: أين تكثف الماء؟ هل تساقط؟ اشرح ما رأيت."]},
+quiz:[["تحول بخار الماء إلى قطرات في الغيوم يسمى:","التكاثف","التبخر","الهطول","الجريان"],["تطلق النباتات أثناء البناء الضوئي غاز:","الأكسجين","ثاني أكسيد الكربون","النيتروجين","الهيدروجين"],["نسبة النيتروجين في الهواء تقريباً:","78٪","21٪","50٪","1٪"],["المخلوقات التي تثبت نيتروجين الهواء في التربة:","البكتيريا","الحيوانات اللاحمة","الطيور","الأسماك"],["خروج بخار الماء من أوراق النباتات يسمى:","النتح","التكاثف","الهطول","التنفس"]],
+hw:"ارسم دورة الماء بأسلوبك مع كتابة المراحل الأربع، وأضف دور النباتات فيها.",
+enr:{h:"إثراء: الاستمطار في المملكة",b:"<p>تنفذ المملكة برنامجاً لاستمطار السحب: تُرش مواد خاصة داخل الغيوم المناسبة بالطائرات لتساعد قطرات الماء على التجمع والكبر، فيزيد الهطول. وهو تطبيق علمي على مرحلتي التكاثف والهطول.</p>"}},
+
+"sci-changes1":{s:"sci",unit:"الدورات والتغيرات في الأنظمة البيئية",t:"التغيرات في الأنظمة البيئية (1): الأسباب والتعاقب",
+obj:["أذكر أسباباً طبيعية لتغير الأنظمة البيئية.","أعرّف التعاقب البيئي.","أقارن بين التعاقب الأولي والثانوي.","أصف المجتمع المستقر (الذروة)."],
+warm:"أرض احترقت أعشابها بالكامل. هل ستبقى جرداء إلى الأبد؟ ماذا سيحدث لها بعد سنوات؟",
+slides:[
+{h:"الأنظمة البيئية تتغير",b:`<p>لا يبقى النظام البيئي على حاله؛ فهو يتغير ببطء أو بسرعة.</p><div class="grid3"><div class="tile"><b>الجفاف</b>قلة الأمطار تموت معها النباتات وتهاجر الحيوانات.</div><div class="tile"><b>السيول والفيضانات</b>تجرف التربة والمخلوقات.</div><div class="tile"><b>البراكين والحرائق</b>تدمر الغطاء النباتي.</div></div>`},
+{h:"التعاقب البيئي",b:`<p><b>التعاقب البيئي</b>: الاستبدال التدريجي لمجتمع من المخلوقات بمجتمع آخر في منطقة ما خلال زمن طويل.</p><div class="flow"><span>مجتمع رائد</span><i>←</i><span>مجتمعات متتابعة</span><i>←</i><span>مجتمع مستقر (الذروة)</span></div>`},
+{h:"التعاقب الأولي",b:`<p>يحدث في منطقة <b>لا توجد بها تربة</b>، مثل صخور بركانية جديدة.</p><div class="flow"><span>صخور جرداء</span><i>←</i><span>الأشنات (المخلوقات الرائدة) تفتت الصخر</span><i>←</i><span>تربة رقيقة وحزازيات</span><i>←</i><span>أعشاب</span><i>←</i><span>شجيرات وأشجار</span></div><p>يستغرق مئات أو آلاف السنين.</p>`},
+{h:"التعاقب الثانوي",b:`<p>يحدث في منطقة <b>كانت فيها حياة وبقيت تربتها</b>، مثل غابة احترقت أو مزرعة مهجورة.</p><div class="flow"><span>أرض بعد حريق</span><i>←</i><span>أعشاب</span><i>←</i><span>شجيرات</span><i>←</i><span>أشجار</span></div><p>أسرع من التعاقب الأولي لأن التربة موجودة وفيها بذور.</p>`},
+{h:"مقارنة",b:`<div class="tbl-wrap"><table class="tbl"><tr><th></th><th>التعاقب الأولي</th><th>التعاقب الثانوي</th></tr><tr><td>التربة</td><td>غير موجودة</td><td>موجودة</td></tr><tr><td>البداية</td><td>صخور جرداء، حمم بركانية</td><td>بعد حريق أو جفاف أو زراعة مهجورة</td></tr><tr><td>المخلوقات الرائدة</td><td>الأشنات</td><td>الأعشاب</td></tr><tr><td>السرعة</td><td>بطيء جداً</td><td>أسرع</td></tr></table></div>`}],
+vocab:[["التعاقب البيئي","تغير تدريجي في مجتمع المخلوقات عبر الزمن."],["المخلوقات الرائدة","أول المخلوقات التي تعيش في منطقة جديدة."],["الأشنات","مخلوقات من فطر وطحلب تعيش على الصخور."],["المجتمع المستقر (الذروة)","مجتمع ثابت في نهاية التعاقب."]],
+act:{t:"نشاط: رتّب الصور",steps:["اعرض 5 صور لمراحل التعاقب بترتيب عشوائي.","يرتبها الطلاب ويسمّون كل مرحلة.","يحددون: هل هذا تعاقب أولي أم ثانوي؟ ولماذا؟"]},
+quiz:[["التعاقب الذي يبدأ على صخور جرداء بلا تربة:","التعاقب الأولي","التعاقب الثانوي","المجتمع المستقر","الهجرة"],["المخلوقات الرائدة في التعاقب الأولي غالباً:","الأشنات","الأشجار","الشجيرات","الحيوانات اللاحمة"],["التعاقب الثانوي أسرع لأن:","التربة موجودة","الصخور صلبة","لا توجد بذور","الحرارة مرتفعة"],["المجتمع الثابت في نهاية التعاقب يسمى:","الذروة","الرائد","الجماعة","السلسلة"]],
+hw:"اكتب قصة قصيرة (5 أسطر) بعنوان «أرض بعد الحريق» تصف ما يحدث لها خلال 50 سنة.",
+enr:{h:"إثراء: الحرّات في المملكة",b:"<p>في المملكة حرّات بركانية واسعة مثل حرّة رهط وحرّة خيبر. على صخورها السوداء يمكن ملاحظة بدايات التعاقب الأولي: أشنات ملوّنة على الصخور، ثم نباتات صغيرة في الشقوق.</p>"}},
+
+"sci-changes2":{s:"sci",unit:"الدورات والتغيرات في الأنظمة البيئية",t:"التغيرات في الأنظمة البيئية (2): الإنسان والمحافظة",
+obj:["أصف أثر أنشطة الإنسان في الأنظمة البيئية.","أميّز الأنواع المهددة بالانقراض والمنقرضة.","أوضح خطر الأنواع الدخيلة.","أقترح طرقاً للمحافظة على الأنظمة البيئية."],
+warm:"لماذا لا نرى اليوم الأسد العربي أو النعامة العربية في صحرائنا؟",
+slides:[
+{h:"الإنسان يغيّر البيئة",b:`<div class="grid2"><div class="tile"><b>إزالة الغطاء النباتي</b>للبناء أو الاحتطاب، فتفقد الحيوانات موطنها.</div><div class="tile"><b>الصيد الجائر</b>صيد أعداد كبيرة يقلل الأنواع.</div><div class="tile"><b>التلوث</b>للهواء والماء والتربة بالنفايات والمواد الكيميائية.</div><div class="tile"><b>الرعي الجائر</b>يأكل النباتات قبل أن تتكاثر فيتصحّر المكان.</div></div>`},
+{h:"الانقراض",b:`<div class="grid2"><div class="tile"><b>نوع مهدد بالانقراض</b>أعداده قليلة جداً وقد يختفي، مثل: النمر العربي.</div><div class="tile"><b>نوع منقرض</b>اختفى تماماً من الأرض، ولم يبقَ منه فرد حي، مثل: الديناصورات، والنعامة العربية.</div></div><div class="hint">الانقراض نهائي: لا يمكن إعادة نوع منقرض.</div>`},
+{h:"الأنواع الدخيلة",b:`<p>نوع ينقله الإنسان إلى بيئة ليست بيئته الأصلية، فيتكاثر بسرعة لعدم وجود أعداء طبيعيين له، وينافس الأنواع المحلية.</p><div class="tile"><b>مثال</b>شجرة البروسوبس (المسكيت) انتشرت في مناطق عدة وتستهلك كميات كبيرة من المياه الجوفية وتزاحم النباتات المحلية.</div>`},
+{h:"كيف نحافظ على الأنظمة البيئية؟",b:`<ul><li>إنشاء <b>المحميات الطبيعية</b> ومنع الصيد والاحتطاب فيها.</li><li><b>إكثار</b> الأنواع المهددة وإعادة توطينها، كالمها العربي.</li><li><b>التشجير</b> ومكافحة التصحر.</li><li>تقليل النفايات وإعادة التدوير.</li><li>نشر الوعي البيئي.</li></ul>`},
+{h:"مبادرة السعودية الخضراء",b:`<p>تهدف المبادرة إلى زراعة <b>10 مليارات شجرة</b> في المملكة خلال العقود القادمة، وإعادة تأهيل ملايين الهكتارات من الأراضي، وزيادة المساحات المحمية.</p><div class="hint">أنت جزء من الحل: ازرع شجرة، ولا تقطف النباتات البرية، ولا تترك نفاياتك في البر.</div>`}],
+vocab:[["الانقراض","اختفاء نوع من الأرض نهائياً."],["نوع مهدد بالانقراض","نوع أعداده قليلة جداً."],["النوع الدخيل","نوع ينتقل إلى بيئة غير بيئته الأصلية."],["المحمية","منطقة محمية تُصان فيها المخلوقات."],["التصحر","تحول الأرض الخصبة إلى صحراء."]],
+act:{t:"نشاط: سفير البيئة",steps:["يختار كل طالب حيواناً أو نباتاً مهدداً في المملكة.","يصمم بطاقة تعريفية: اسمه، موطنه، سبب تهديده، طريقة حمايته.","يعرضها في دقيقة واحدة في الحصة."]},
+quiz:[["النوع الذي اختفى نهائياً من الأرض يسمى:","منقرضاً","مهدداً","دخيلاً","رائداً"],["من أسباب تهديد المخلوقات بالانقراض:","الصيد الجائر","التشجير","إنشاء المحميات","إعادة التدوير"],["النوع الذي ينقله الإنسان إلى بيئة جديدة:","النوع الدخيل","النوع الرائد","النوع المستقر","النوع المنقرض"],["عدد الأشجار المستهدف زراعتها في مبادرة السعودية الخضراء:","10 مليارات","10 ملايين","1000 شجرة","مليون شجرة"]],
+hw:"اكتب ثلاث أفعال يومية تستطيع أسرتك القيام بها لحماية البيئة.",
+enr:{h:"إثراء: عودة المها العربي",b:"<p>انقرض المها العربي من البرية في سبعينيات القرن الماضي تقريباً، ثم أُكثر في الأسر وأُعيد إطلاقه في محميات المملكة، فانتقل من «منقرض في البرية» إلى «معرّض للخطر». قصة نجاح تبيّن قيمة المحافظة.</p>"}},
+
+"sci-landforms":{s:"sci",unit:"أرضنا المتغيرة",t:"معالم سطح الأرض",
+obj:["أصف طبقات الأرض.","أتعرّف معالم سطح اليابسة بأمثلة من المملكة.","أصف معالم قاع المحيط.","أقرأ الخريطة الطبوغرافية وأفسّر خطوط الكنتور."],
+warm:"لو حفرنا حفرة عميقة جداً في الأرض، ماذا نتوقع أن نجد؟",
+slides:[
+{h:"طبقات الأرض",b:`${FIG.earth}<p>كلما اتجهنا نحو مركز الأرض <b>ترتفع درجة الحرارة والضغط</b>.</p>`},
+{h:"معالم اليابسة",b:`<div class="grid3"><div class="tile"><b>الجبال</b>مرتفعات شاهقة ذات قمم: جبال السروات.</div><div class="tile"><b>الهضاب</b>مرتفعات سطحها مستوٍ: هضبة نجد.</div><div class="tile"><b>السهول</b>أراضٍ منبسطة منخفضة: سهل تهامة.</div><div class="tile"><b>الأودية</b>منخفضات تجري فيها السيول: وادي الرمة.</div><div class="tile"><b>الكثبان الرملية</b>تلال من الرمل تكونها الرياح: الربع الخالي.</div><div class="tile"><b>الشواطئ</b>حدود اليابسة مع البحر: سواحل البحر الأحمر والخليج العربي.</div></div>`},
+{h:"قاع المحيط",b:`<div class="grid2"><div class="tile"><b>الرف القاري</b>امتداد ضحل لليابسة تحت الماء.</div><div class="tile"><b>المنحدر القاري</b>انحدار شديد بعد الرف القاري.</div><div class="tile"><b>السهل السحيق</b>قاع منبسط عميق جداً.</div><div class="tile"><b>الحيود وسط المحيط</b>سلاسل جبلية تحت الماء.</div><div class="tile"><b>الأخاديد</b>أعمق المناطق في المحيطات.</div><div class="tile"><b>الجزر البركانية</b>جبال بركانية ارتفعت فوق سطح الماء.</div></div>`},
+{h:"الخرائط الطبوغرافية",b:`${FIG.contour}<p><b>خط الكنتور</b> يصل بين النقاط المتساوية في الارتفاع. يساعد المسافرين والمهندسين على معرفة شكل الأرض.</p>`},
+{h:"صفائح الأرض",b:`<p>القشرة الأرضية مقسمة إلى قطع كبيرة تسمى <b>الصفائح</b>، تتحرك ببطء شديد (بضعة سنتيمترات في السنة).</p><div class="tile"><b>مثال من بلادنا</b>الصفيحة العربية تبتعد عن الصفيحة الإفريقية، لذلك يتسع البحر الأحمر ببطء.</div>`}],
+vocab:[["القشرة","الطبقة الخارجية الصلبة للأرض."],["الستار (الوشاح)","الطبقة التي تلي القشرة، أكبر طبقات الأرض."],["اللب","مركز الأرض: خارجي سائل وداخلي صلب."],["الهضبة","مرتفع سطحه مستوٍ."],["خط الكنتور","خط يصل بين نقاط متساوية الارتفاع."],["الرف القاري","امتداد ضحل لليابسة تحت البحر."]],
+act:{t:"نشاط: خريطة من الصلصال",steps:["شكّل جبلاً صغيراً من الصلصال، واجعل أحد جانبيه أشد انحداراً.","اقطعه أفقياً إلى ثلاث شرائح بخيط.","ضع كل شريحة على ورقة وارسم حدودها بعضها فوق بعض.","لاحظ: أين تقاربت الخطوط؟"]},
+quiz:[["الطبقة السائلة من طبقات الأرض:","اللب الخارجي","اللب الداخلي","القشرة","الستار العلوي الصلب"],["مرتفع سطحه مستوٍ مثل نجد:","الهضبة","الوادي","السهل","الجبل"],["الخطوط المتقاربة في الخريطة الطبوغرافية تدل على:","منحدر شديد","منحدر لطيف","سهل منبسط","بحر"],["الكثبان الرملية في الربع الخالي تكوّنها:","الرياح","الأنهار","البراكين","الجليد"],["امتداد ضحل لليابسة تحت ماء البحر:","الرف القاري","الأخدود","السهل السحيق","الحيد"]],
+hw:"ارسم خريطة المملكة البسيطة، وحدد عليها: جبلاً، وهضبة، وسهلاً، وصحراء رملية.",
+enr:{h:"إثراء: جبل السودة",b:"<p>يقع جبل السودة في منطقة عسير، وتزيد قمته على 3000 متر فوق سطح البحر، فهو من أعلى قمم المملكة. لذلك يكون جوه بارداً ممطراً، وتنمو فيه غابات العرعر.</p>"}},
+
+"sci-processes":{s:"sci",unit:"أرضنا المتغيرة",t:"العمليات المؤثرة في سطح الأرض",
+obj:["أميّز التجوية الميكانيكية من الكيميائية.","أوضح عوامل التعرية.","أصف الترسيب وما ينتج عنه.","أشرح التغيرات السريعة: الزلازل والبراكين والانهيارات الأرضية.","أقترح طرقاً لحماية التربة."],
+warm:"لماذا تبدو الجبال القديمة مستديرة القمم بينما الجبال الحديثة حادة؟",
+slides:[
+{h:"التجوية",b:`<p>التجوية: <b>تفتيت</b> الصخور إلى قطع أصغر <b>في مكانها</b>.</p><div class="grid2"><div class="tile"><b>تجوية ميكانيكية (فيزيائية)</b>تتكسر الصخور دون تغير مادتها: تمدد الماء المتجمد في الشقوق، جذور النباتات، اختلاف الحرارة بين الليل والنهار.</div><div class="tile"><b>تجوية كيميائية</b>تتغير مادة الصخر: تفاعل الأكسجين مع الحديد (الصدأ)، إذابة الماء والأحماض لبعض الصخور كالحجر الجيري.</div></div>`},
+{h:"التعرية",b:`<p>التعرية: <b>نقل</b> فتات الصخور والتربة من مكان إلى آخر.</p><div class="grid2"><div class="tile"><b>الماء الجاري</b>السيول في الأودية أقوى عوامل التعرية.</div><div class="tile"><b>الرياح</b>تحمل الرمال وتنحت الصخور (الصخور الفطرية في العُلا).</div><div class="tile"><b>الجليد</b>الأنهار الجليدية تجرف الصخور.</div><div class="tile"><b>الجاذبية</b>تسقط الصخور على المنحدرات.</div></div>`},
+{h:"الترسيب",b:`<p>الترسيب: <b>إلقاء</b> الفتات المنقول في مكان جديد عندما تضعف قوة الماء أو الرياح.</p><div class="flow"><span>التجوية تفتّت</span><i>←</i><span>التعرية تنقل</span><i>←</i><span>الترسيب يُلقي</span></div><p>ينتج عنه: الدلتا عند مصبات الأنهار، والكثبان الرملية، والشواطئ الرملية.</p>`},
+{h:"تغيرات سريعة",b:`<div class="grid3"><div class="tile"><b>الزلازل</b>اهتزاز مفاجئ للقشرة بسبب حركة الصفائح، تُقاس قوتها بمقياس ريختر.</div><div class="tile"><b>البراكين</b>فتحات تخرج منها الصهارة (الماجما) فتسمى بعد خروجها <b>الحمم (اللابة)</b>.</div><div class="tile"><b>الانهيارات الأرضية</b>انزلاق كتل من التربة والصخور على المنحدرات بعد الأمطار الغزيرة.</div></div>`},
+{h:"حماية التربة",b:`<ul><li>زراعة الأشجار والنباتات لأن جذورها تمسك التربة.</li><li>بناء <b>المدرجات الزراعية</b> على السفوح، كما في الباحة وعسير.</li><li>إقامة <b>مصدات الرياح</b> من الأشجار حول المزارع.</li><li>بناء السدود للحد من قوة السيول.</li></ul>`}],
+vocab:[["التجوية","تفتت الصخور في مكانها."],["التعرية","نقل الفتات من مكان إلى آخر."],["الترسيب","إلقاء الفتات المنقول في مكان جديد."],["الزلزال","اهتزاز مفاجئ لقشرة الأرض."],["الحمم (اللابة)","صهارة تخرج إلى سطح الأرض."],["المدرجات الزراعية","درجات على سفوح الجبال تحمي التربة."]],
+act:{t:"تجربة: التعرية بالماء",steps:["ضع كومتين من التربة على صينيتين مائلتين: إحداهما مغطاة بأعشاب أو قطع إسفنج، والأخرى مكشوفة.","اسكب كمية الماء نفسها على كل منهما برفق.","قارن كمية التربة التي جرفها الماء.","استنتج: ما دور النباتات في حماية التربة؟"]},
+quiz:[["تفتت الصخور في مكانها يسمى:","التجوية","التعرية","الترسيب","الزلزال"],["الصدأ مثال على التجوية:","الكيميائية","الميكانيكية","بالرياح","بالجليد"],["أقوى عوامل التعرية في الأودية:","الماء الجاري","الجاذبية","الجليد","الحيوانات"],["تتكون الدلتا نتيجة:","الترسيب","التجوية الكيميائية","الزلازل","البراكين"],["من طرق حماية التربة على سفوح الجبال:","المدرجات الزراعية","قطع الأشجار","الرعي الجائر","حرق الأعشاب"]],
+hw:"صوّر (أو ارسم) مثالاً على التجوية أو التعرية حول بيتك أو مدرستك، واكتب نوعها.",
+enr:{h:"إثراء: بركان المدينة المنورة",b:"<p>في عام 654هـ ثار بركان في حرّة رهط جنوب شرقي المدينة المنورة، وسالت حممه حتى اقتربت من المدينة ثم توقفت. يراقب العلماء الحرّات في المملكة اليوم بأجهزة رصد الزلازل.</p>"}},
+
+"sci-energy1":{s:"sci",unit:"حماية موارد الأرض",t:"مصادر الطاقة (1): الموارد والوقود الأحفوري",
+obj:["أميّز الموارد المتجددة من غير المتجددة.","أصف كيف تكوّن الوقود الأحفوري.","أذكر أنواع الوقود الأحفوري واستخداماته.","أوضح مشكلات استخدام الوقود الأحفوري."],
+warm:"عدّد الأجهزة التي استخدمتها منذ استيقاظك اليوم. من أين جاءت الطاقة التي شغّلتها؟",
+slides:[
+{h:"الموارد الطبيعية",b:`<div class="grid2"><div class="tile"><b>موارد متجددة</b>تتجدد طبيعياً في وقت قصير: الشمس، الرياح، الماء الجاري، النباتات.</div><div class="tile"><b>موارد غير متجددة</b>تحتاج ملايين السنين لتتكون، فإذا استُهلكت نفدت: النفط، الفحم، الغاز الطبيعي، المعادن.</div></div>`},
+{h:"كيف تكوّن الوقود الأحفوري؟",b:`<div class="flow"><span>مخلوقات بحرية ونباتات قبل ملايين السنين</span><i>←</i><span>دُفنت تحت طبقات الرسوبيات</span><i>←</i><span>حرارة وضغط عبر زمن طويل</span><i>←</i><span>نفط وغاز وفحم</span></div><p>سُمي «أحفورياً» لأنه تكوّن من بقايا مخلوقات قديمة مثل الأحافير.</p>`},
+{h:"أنواع الوقود الأحفوري",b:`<div class="grid3"><div class="tile"><b>النفط</b>سائل يُكرَّر لينتج البنزين والديزل ووقود الطائرات، وتُصنع منه البلاستيكيات.</div><div class="tile"><b>الغاز الطبيعي</b>يُستخدم في توليد الكهرباء والطبخ والصناعة.</div><div class="tile"><b>الفحم</b>صخر أسود يُحرق لتوليد الكهرباء في بعض الدول.</div></div>`},
+{h:"مشكلات الوقود الأحفوري",b:`<ul><li><b>غير متجدد</b>: سينفد يوماً ما.</li><li>احتراقه يلوث الهواء بالغازات والدخان.</li><li>يزيد ثاني أكسيد الكربون في الجو، مما يسهم في ارتفاع حرارة الأرض.</li><li>تسرب النفط في البحار يضر المخلوقات البحرية.</li></ul>`},
+{h:"الطاقة النووية",b:`<p>تُنتج من عنصر <b>اليورانيوم</b> في المفاعلات، وتعطي طاقة كبيرة دون دخان.</p><div class="grid2"><div class="tile"><b>ميزة</b>طاقة كبيرة من كمية قليلة من الوقود.</div><div class="tile"><b>عيب</b>نفاياتها مشعة وخطرة لفترة طويلة، واليورانيوم غير متجدد.</div></div>`}],
+vocab:[["المورد المتجدد","مورد يتجدد طبيعياً في وقت قصير."],["المورد غير المتجدد","مورد يحتاج ملايين السنين ليتكوّن."],["الوقود الأحفوري","وقود تكوّن من بقايا مخلوقات قديمة."],["التكرير","فصل النفط الخام إلى منتجات مفيدة."]],
+act:{t:"نشاط: محقق الطاقة في البيت",steps:["اكتب قائمة بعشرة أجهزة في بيتك.","حدد لكل جهاز: هل يعمل بالكهرباء أم بالغاز أم بالبنزين؟","ابحث مع ولي أمرك: ما مصدر الكهرباء في مدينتكم؟","اقترح جهازين يمكن تقليل استخدامهما."]},
+quiz:[["من الموارد غير المتجددة:","النفط","الرياح","الشمس","الماء الجاري"],["تكوّن الوقود الأحفوري من:","بقايا مخلوقات قديمة","الرمال","مياه الأمطار","الهواء"],["من مشكلات الوقود الأحفوري:","تلوث الهواء","أنه متجدد","أنه لا ينفد","أنه لا يحترق"],["العنصر المستخدم في توليد الطاقة النووية:","اليورانيوم","الحديد","الكربون","الأكسجين"]],
+hw:"صمم جدولاً تقارن فيه بين النفط والغاز الطبيعي والفحم: الحالة، الاستخدام، عيب واحد.",
+enr:{h:"إثراء: حقل الغوّار",b:"<p>يقع حقل الغوّار في المنطقة الشرقية، وهو أكبر حقل نفط بري في العالم. اكتُشف عام 1948م، ويمتد أكثر من 200 كيلومتر طولاً.</p>"}},
+
+"sci-energy2":{s:"sci",unit:"حماية موارد الأرض",t:"مصادر الطاقة (2): الطاقة المتجددة والترشيد",
+obj:["أصف مصادر الطاقة المتجددة.","أقارن بين مزايا مصادر الطاقة المتجددة وعيوبها.","أتعرّف مشاريع الطاقة المتجددة في المملكة.","أقترح طرقاً لترشيد استهلاك الطاقة."],
+warm:"الشمس تشرق على المملكة معظم أيام السنة. كيف يمكن أن نستفيد من ذلك؟",
+slides:[
+{h:"مصادر الطاقة المتجددة",b:`<div class="grid3"><div class="tile"><b>الشمسية</b>الألواح الشمسية تحول ضوء الشمس إلى كهرباء.</div><div class="tile"><b>الرياح</b>توربينات تديرها الرياح فتولد الكهرباء.</div><div class="tile"><b>المائية</b>الماء المندفع من السدود يدير التوربينات.</div><div class="tile"><b>الحرارية الجوفية</b>حرارة باطن الأرض تُسخّن الماء.</div><div class="tile"><b>الكتلة الحيوية</b>بقايا النباتات والحيوانات تُحرق أو تُحوّل إلى وقود.</div><div class="tile"><b>الهيدروجين الأخضر</b>وقود نظيف يُنتج بطاقة الشمس والرياح.</div></div>`},
+{h:"مزايا وعيوب",b:`<div class="tbl-wrap"><table class="tbl"><tr><th>المصدر</th><th>ميزة</th><th>عيب</th></tr><tr><td>الشمسية</td><td>نظيفة، متوفرة في المملكة</td><td>لا تعمل ليلاً، تحتاج مساحات</td></tr><tr><td>الرياح</td><td>نظيفة ورخيصة التشغيل</td><td>الرياح لا تهب دائماً</td></tr><tr><td>المائية</td><td>إنتاج ثابت</td><td>تحتاج أنهاراً وسدوداً كبيرة</td></tr><tr><td>الكتلة الحيوية</td><td>تستفيد من المخلفات</td><td>قد يسبب حرقها تلوثاً</td></tr></table></div>`},
+{h:"الطاقة المتجددة في المملكة",b:`<div class="grid2"><div class="tile"><b>محطة سدير للطاقة الشمسية</b>من أكبر محطات الطاقة الشمسية في المنطقة.</div><div class="tile"><b>محطة دومة الجندل</b>أول مشروع كبير لطاقة الرياح في المملكة بمنطقة الجوف.</div><div class="tile"><b>نيوم</b>مشروع لإنتاج الهيدروجين الأخضر بالطاقة المتجددة.</div><div class="tile"><b>رؤية 2030</b>تستهدف أن تكون نسبة كبيرة من الكهرباء من مصادر متجددة.</div></div>`},
+{h:"ترشيد الطاقة",b:`<ul><li>أطفئ الأنوار والأجهزة عند مغادرة الغرفة.</li><li>استخدم مصابيح LED الموفرة.</li><li>اضبط المكيف على 24 درجة تقريباً، وأغلق النوافذ أثناء تشغيله.</li><li>اختر الأجهزة ذات بطاقة كفاءة الطاقة العالية.</li><li>استخدم النقل العام أو المشي للمسافات القصيرة.</li></ul><div class="hint">الترشيد يوفر المال ويحمي البيئة ويطيل عمر الموارد.</div>`}],
+vocab:[["الطاقة المتجددة","طاقة من مصادر لا تنفد."],["الخلية الشمسية","أداة تحول ضوء الشمس إلى كهرباء."],["التوربين","عجلة تدور فتولّد الكهرباء."],["الترشيد","استخدام الطاقة دون إسراف."]],
+act:{t:"تحدي الأسبوع: أسرة مرشّدة",steps:["سجل مع أسرتك عدد المصابيح المضاءة دون حاجة في ثلاثة أوقات من اليوم.","ضعوا ثلاث قواعد ترشيد في البيت.","قارنوا فاتورة الكهرباء أو عدد المصابيح المطفأة بعد أسبوع.","شارك النتيجة في الحصة."]},
+quiz:[["الطاقة التي تُنتج بالألواح الشمسية:","الطاقة الشمسية","الطاقة النووية","الطاقة الحرارية الجوفية","طاقة الفحم"],["من عيوب الطاقة الشمسية:","لا تعمل ليلاً","تلوث الهواء","تنفد بسرعة","مكلفة التشغيل يومياً"],["مشروع طاقة الرياح في منطقة الجوف:","دومة الجندل","سدير","الغوار","نيوم"],["من طرق ترشيد الطاقة:","استخدام مصابيح LED","ترك المكيف يعمل والنوافذ مفتوحة","ترك الأجهزة تعمل","فتح الثلاجة كثيراً"]],
+hw:"صمم ملصقاً توعوياً بعنوان «طاقتنا مسؤوليتنا» يتضمن 4 نصائح للترشيد.",
+enr:{h:"إثراء: كيف تعمل الخلية الشمسية؟",b:"<p>الخلية الشمسية مصنوعة غالباً من السيليكون المستخرج من الرمل. عندما يسقط الضوء عليها يحرّك جسيمات صغيرة جداً داخلها فيتولد تيار كهربائي. والغبار يقلل كفاءتها، لذلك تُنظف الألواح باستمرار في المناطق الصحراوية.</p>"}},
+
+"sci-air":{s:"sci",unit:"حماية موارد الأرض",t:"الهواء والماء (1): الهواء",
+obj:["أذكر مكونات الهواء.","أحدد مصادر تلوث الهواء.","أصف آثار التلوث: الضباب الدخاني والمطر الحمضي.","أوضح أهمية طبقة الأوزون.","أقترح طرقاً لحماية الهواء."],
+warm:"لماذا يُنصح مرضى الربو بالبقاء في البيت في أيام الغبار؟",
+slides:[
+{h:"مكونات الهواء",b:`<div class="pyr" style="align-items:stretch"><div style="width:78%">نيتروجين 78٪</div><div style="width:21%;min-width:120px">أكسجين 21٪</div><div style="width:6%;min-width:150px">غازات أخرى 1٪</div></div><p>الغازات الأخرى: الأرجون، ثاني أكسيد الكربون، بخار الماء. الهواء يحيط بالأرض في طبقة تسمى <b>الغلاف الجوي</b>.</p>`},
+{h:"مصادر تلوث الهواء",b:`<div class="grid2"><div class="tile"><b>مصادر بشرية</b>عوادم السيارات، دخان المصانع ومحطات الكهرباء، حرق النفايات، التدخين.</div><div class="tile"><b>مصادر طبيعية</b>العواصف الغبارية، البراكين، حرائق الغابات.</div></div>`},
+{h:"آثار تلوث الهواء",b:`<div class="grid3"><div class="tile"><b>الضباب الدخاني</b>خليط من الدخان والضباب يغطي المدن المزدحمة ويضر الجهاز التنفسي.</div><div class="tile"><b>المطر الحمضي</b>غازات المصانع تذوب في ماء المطر فيصبح حمضياً، فيضر النباتات والمباني.</div><div class="tile"><b>الاحتباس الحراري</b>زيادة ثاني أكسيد الكربون تحبس الحرارة فترتفع درجة حرارة الأرض.</div></div>`},
+{h:"طبقة الأوزون",b:`<p>طبقة في أعلى الغلاف الجوي تحمي الأرض من <b>الأشعة فوق البنفسجية</b> الضارة القادمة من الشمس.</p><p>بعض المواد الكيميائية التي كانت تُستخدم في البخاخات والثلاجات القديمة أضرت بها، فاتفقت دول العالم على منعها، وبدأت الطبقة تتعافى.</p>`},
+{h:"كيف نحمي الهواء؟",b:`<ul><li>استخدام <b>النقل العام</b> كقطار الرياض والحافلات.</li><li>التشجير، فالأشجار تنقي الهواء.</li><li>تركيب المرشحات (الفلاتر) في مداخن المصانع.</li><li>عدم حرق النفايات.</li><li>استخدام الطاقة المتجددة وترشيد الكهرباء.</li></ul>`}],
+vocab:[["الغلاف الجوي","طبقة الهواء المحيطة بالأرض."],["تلوث الهواء","دخول مواد ضارة إلى الهواء."],["الضباب الدخاني","خليط من الدخان والضباب."],["المطر الحمضي","مطر اختلط بغازات ملوثة."],["طبقة الأوزون","طبقة تحمي الأرض من الأشعة فوق البنفسجية."]],
+act:{t:"تجربة: صائد الغبار",steps:["الصق قطعة شريط لاصق على بطاقة ووجهها اللاصق للخارج.","ضع واحدة قرب النافذة وأخرى داخل الغرفة لمدة يومين.","افحصهما بعدسة مكبرة.","أي المكانين أكثر تلوثاً؟ لماذا؟"]},
+quiz:[["أكثر غاز في الهواء:","النيتروجين","الأكسجين","ثاني أكسيد الكربون","الأرجون"],["طبقة الأوزون تحمينا من:","الأشعة فوق البنفسجية","المطر","الرياح","الغبار"],["المطر الذي يختلط بغازات المصانع:","المطر الحمضي","الضباب الدخاني","الندى","البَرَد"],["من طرق حماية الهواء:","استخدام النقل العام","حرق النفايات","زيادة عدد السيارات","قطع الأشجار"]],
+hw:"اكتب رسالة قصيرة لأهل حيّك تقترح فيها 3 طرق للحد من تلوث الهواء.",
+enr:{h:"إثراء: قطار الرياض",b:"<p>افتُتح مترو الرياض عام 2024م، وهو من أكبر شبكات المترو التي أُنشئت دفعة واحدة في العالم. كل رحلة بالمترو بدلاً من السيارة تعني عوادم أقل وهواء أنقى.</p>"}},
+
+"sci-water":{s:"sci",unit:"حماية موارد الأرض",t:"الهواء والماء (2): الماء",
+obj:["أصف توزيع الماء على الأرض.","أتعرّف مصادر المياه في المملكة.","أحدد مصادر تلوث الماء.","أصف مراحل تنقية مياه الشرب.","أقترح طرقاً للمحافظة على الماء."],
+warm:"المملكة ليس فيها أنهار دائمة. فمن أين يأتي الماء الذي نشربه؟",
+slides:[
+{h:"الماء على الأرض",b:`<div class="pyr" style="align-items:stretch"><div style="width:97%">ماء مالح في البحار والمحيطات ≈ 97٪</div><div style="width:12%;min-width:170px">ماء عذب ≈ 3٪</div></div><p>ومعظم الماء العذب متجمد في القطبين والأنهار الجليدية؛ لذا فالماء العذب المتاح للإنسان <b>قليل جداً</b> ويجب المحافظة عليه.</p>`},
+{h:"مصادر المياه في المملكة",b:`<div class="grid2"><div class="tile"><b>تحلية مياه البحر</b>إزالة الأملاح من ماء البحر. المملكة من أكبر منتجي المياه المحلاة في العالم.</div><div class="tile"><b>المياه الجوفية</b>ماء مخزن في طبقات تحت الأرض منذ آلاف السنين، ويُستخرج بالآبار.</div><div class="tile"><b>السدود</b>تحجز مياه الأمطار والسيول.</div><div class="tile"><b>المياه المعالجة</b>مياه الصرف بعد معالجتها تُستخدم للري والصناعة.</div></div>`},
+{h:"تلوث الماء",b:`<ul><li>مياه الصرف الصحي غير المعالجة.</li><li>المبيدات والأسمدة التي تجرفها مياه الري.</li><li>تسرب النفط من السفن.</li><li>رمي النفايات والبلاستيك في البحار والأودية.</li></ul><div class="hint">الماء الملوث ينقل الأمراض ويقتل المخلوقات البحرية.</div>`},
+{h:"تنقية مياه الشرب",b:`<div class="flow"><span>الترسيب: تهبط الشوائب الثقيلة</span><i>←</i><span>الترشيح: يمر الماء عبر طبقات رمل وحصى</span><i>←</i><span>التعقيم: إضافة الكلور لقتل الجراثيم</span><i>←</i><span>التخزين والتوزيع</span></div>`},
+{h:"المحافظة على الماء",b:`<ul><li>أغلق الصنبور أثناء تفريش الأسنان.</li><li>استخدم أدوات ترشيد المياه في الصنابير.</li><li>أصلح التسربات فوراً.</li><li>اسقِ الحديقة صباحاً باكراً أو مساءً بالتنقيط.</li><li>لا ترمِ الزيوت والمواد الكيميائية في المغاسل.</li></ul><div class="hint">قال ﷺ: «لا تُسرف ولو كنتَ على نهرٍ جارٍ».</div>`}],
+vocab:[["التحلية","إزالة الأملاح من ماء البحر."],["المياه الجوفية","ماء مخزن في طبقات تحت سطح الأرض."],["الترشيح","فصل الشوائب بتمرير الماء عبر مرشح."],["التعقيم","قتل الجراثيم في الماء بالكلور."]],
+act:{t:"تجربة: مرشح الماء",steps:["اقطع قارورة بلاستيكية نصفين، واقلب الجزء العلوي داخل السفلي.","ضع فيه بالترتيب من الأسفل: قطن، فحم نباتي (اختياري)، رمل ناعم، حصى.","اسكب ماءً مخلوطاً بالتراب، وقارن قبل وبعد.","تنبيه: هذا الماء غير صالح للشرب لأنه لم يُعقم."]},
+quiz:[["نسبة الماء المالح على الأرض تقريباً:","97٪","3٪","50٪","70٪"],["المصدر الرئيس لمياه الشرب في كثير من مدن المملكة:","تحلية مياه البحر","الأنهار","البحيرات العذبة","الجليد"],["المادة التي تضاف لتعقيم الماء:","الكلور","الملح","السكر","الرمل"],["من طرق المحافظة على الماء:","إغلاق الصنبور أثناء تفريش الأسنان","غسل السيارة بالخرطوم يومياً","ترك التسربات","السقي وقت الظهيرة"]],
+hw:"احسب كمية الماء التي تستهلكها في يوم واحد (تقريبياً) واقترح طريقتين لتقليلها.",
+enr:{h:"إثراء: محطات التحلية",b:"<p>تعمل محطات التحلية بطريقتين رئيستين: <b>التقطير</b> (تسخين ماء البحر ثم تكثيف البخار العذب) و<b>التناضح العكسي</b> (دفع الماء بضغط عالٍ عبر أغشية دقيقة تحجز الأملاح). وتتجه المملكة إلى تشغيل التحلية بالطاقة الشمسية.</p>"}},
+
+/* ================= التربية الفنية ================= */
+"art-materials":{s:"art",unit:"مجال الرسم",t:"الخامات المختلفة",
+obj:["أتعرّف خامات الرسم المختلفة وخصائصها.","أجرّب تأثيرات كل خامة.","أميّز الألوان الأساسية والثانوية والحارة والباردة.","أختار الخامة المناسبة لموضوع رسمي."],
+warm:"لو أردت رسم سماء صافية متدرجة، هل تختار ألواناً خشبية أم مائية أم شمعية؟ ولماذا؟",
+slides:[
+{h:"قلم الرصاص",b:`<div class="grid3"><div class="tile"><b>H (صلب)</b>خطوطه فاتحة ورفيعة، للتخطيط الأولي.</div><div class="tile"><b>HB (متوسط)</b>للكتابة والرسم العام.</div><div class="tile"><b>B (لين)</b>خطوطه داكنة، للتظليل. كلما زاد الرقم (2B، 4B، 6B) زادت الدكنة.</div></div><p><b>التظليل</b>: بالضغط المتدرج، أو بالخطوط المتوازية، أو بالخطوط المتقاطعة.</p>`},
+{h:"الألوان الخشبية والشمعية",b:`<div class="grid2"><div class="tile"><b>الألوان الخشبية</b>دقيقة ومناسبة للتفاصيل. نحصل على التدرج بتغيير قوة الضغط، ونمزج لونين بوضع أحدهما فوق الآخر.</div><div class="tile"><b>الألوان الشمعية</b>ألوانها قوية وكثيفة. من تقنياتها: <b>الكشط</b> (نلوّن بطبقة ملونة ثم بالأسود ونكشط فيظهر اللون)، و<b>المقاومة</b> (الشمع يطرد الألوان المائية).</div></div>`},
+{h:"الألوان المائية والأقلام الملونة",b:`<div class="grid2"><div class="tile"><b>الألوان المائية</b>شفافة. نبدأ بالفاتح ثم الداكن، ونستخدم طريقة <b>الرطب على الرطب</b> للسماء والبحر، و<b>الرطب على الجاف</b> للتفاصيل.</div><div class="tile"><b>أقلام الفلوماستر والتحبير</b>ألوانها زاهية وحادة، مناسبة للتحديد والملصقات، لكن يصعب مزجها.</div></div>`},
+{h:"دائرة الألوان",b:`<div class="wheel" role="img" aria-label="دائرة الألوان"></div><div class="grid3"><div class="tile"><b>الألوان الأساسية</b>الأحمر، الأصفر، الأزرق. لا نحصل عليها بالخلط.</div><div class="tile"><b>الألوان الثانوية</b>البرتقالي (أحمر+أصفر)، الأخضر (أصفر+أزرق)، البنفسجي (أزرق+أحمر).</div><div class="tile"><b>حارة وباردة</b>الحارة: الأحمر والبرتقالي والأصفر. الباردة: الأزرق والأخضر والبنفسجي.</div></div>`},
+{h:"كيف أختار الخامة؟",b:`<div class="tbl-wrap"><table class="tbl"><tr><th>الموضوع</th><th>الخامة المناسبة</th></tr><tr><td>رسم شخص بالتفاصيل والظل</td><td>قلم رصاص B</td></tr><tr><td>منظر سماء وبحر</td><td>ألوان مائية</td></tr><tr><td>لوحة ليلية بتقنية الكشط</td><td>ألوان شمعية</td></tr><tr><td>ملصق توعوي</td><td>أقلام فلوماستر</td></tr><tr><td>رسم نبات بتدرجات دقيقة</td><td>ألوان خشبية</td></tr></table></div>`}],
+vocab:[["الخامة","المادة التي يستخدمها الفنان في عمله."],["التظليل","إضافة درجات داكنة لإظهار الحجم."],["الكشط","إزالة طبقة لونية لإظهار ما تحتها."],["الألوان الأساسية","الأحمر والأصفر والأزرق."],["الألوان الثانوية","ألوان ناتجة عن خلط لونين أساسيين."]],
+act:{t:"تمرين: سلّم الدرجات",steps:["ارسم 6 مربعات متجاورة.","ظلّل المربعات بقلم الرصاص من الأفتح إلى الأغمق.","كرر التمرين بالألوان الخشبية بلون واحد.","ارسم ثمرة تفاح وظللها مستخدماً ما تعلمته."]},
+quiz:[["قلم الرصاص المناسب للتظليل الداكن:","6B","H","2H","4H"],["من الألوان الأساسية:","الأزرق","الأخضر","البرتقالي","البنفسجي"],["نحصل على اللون الأخضر بخلط:","الأصفر والأزرق","الأحمر والأزرق","الأحمر والأصفر","الأبيض والأسود"],["الخامة الشفافة التي نبدأ فيها بالفاتح:","الألوان المائية","الألوان الشمعية","الفلوماستر","قلم الرصاص"],["من الألوان الحارة:","البرتقالي","الأزرق","الأخضر","البنفسجي"]],
+hw:"ارسم منظراً بسيطاً واستخدم فيه خامتين مختلفتين على الأقل، واكتب اسم كل خامة.",
+enr:{h:"إثراء: الفنان والخامة",b:"<p>يختار الفنانون الخامة بحسب الإحساس الذي يريدونه: الألوان المائية تعطي إحساساً بالخفة والشفافية، والشمعية تعطي قوة وحيوية. جرّب رسم الموضوع نفسه بخامتين ولاحظ كيف يتغير الإحساس.</p>"}},
+
+"art-perspective":{s:"art",unit:"مجال الرسم",t:"المنظور والنسب والتناسب",
+obj:["أتعرّف خط الأفق ونقطة التلاشي.","أطبّق قواعد المنظور في رسم منظر.","أتعرّف نسب جسم الإنسان.","أرسم أشكالاً متناسبة الأجزاء."],
+warm:"عندما تقف في شارع طويل، لماذا تبدو أعمدة الإنارة البعيدة أصغر من القريبة مع أنها متساوية؟",
+slides:[
+{h:"ما المنظور؟",b:`<p>المنظور: طريقة رسم الأشياء على سطح مستوٍ (الورقة) لتبدو لها <b>عمق وأبعاد</b> كما نراها في الواقع.</p>${FIG.persp}`},
+{h:"قواعد المنظور",b:`<div class="grid2"><div class="tile"><b>خط الأفق</b>خط وهمي في مستوى نظر العين.</div><div class="tile"><b>نقطة التلاشي</b>نقطة على خط الأفق تلتقي عندها الخطوط المتوازية.</div><div class="tile"><b>الحجم</b>القريب كبير والبعيد صغير.</div><div class="tile"><b>التداخل</b>القريب يغطي جزءاً من البعيد.</div><div class="tile"><b>الموقع</b>الأشياء البعيدة ترتفع نحو خط الأفق.</div><div class="tile"><b>اللون والتفاصيل</b>البعيد أفتح لوناً وأقل تفاصيل.</div></div>`},
+{h:"النسب في جسم الإنسان",b:`<p>يستخدم الفنانون <b>طول الرأس</b> وحدةً للقياس:</p><ul><li>طول جسم الإنسان البالغ ≈ <b>7 إلى 8 رؤوس</b>، والطفل أقل من ذلك.</li><li>تقع العينان في منتصف الرأس تقريباً.</li><li>منتصف الجسم عند الحوض تقريباً.</li><li>تصل اليدان عند إنزالهما إلى منتصف الفخذ.</li></ul>`},
+{h:"التناسب",b:`<p>التناسب: العلاقة المنسجمة بين أحجام الأجزاء بعضها ببعض وبالكل.</p><div class="grid2"><div class="tile"><b>تناسب صحيح</b>رأس صغير على جسم كبير يبدو طبيعياً.</div><div class="tile"><b>تناسب مقصود للمبالغة</b>رسامو الكاريكاتير يكبّرون الرأس عمداً للفكاهة.</div></div><div class="hint">قِس بقلمك: امسك القلم بذراع ممدودة وقارن طول الرأس بطول الجسم.</div>`},
+{h:"خطوات رسم منظر بنقطة تلاشي واحدة",b:`<ol><li>ارسم خط الأفق أفقياً بخفة.</li><li>حدد نقطة التلاشي في منتصفه.</li><li>ارسم خطين من أسفل الورقة إلى نقطة التلاشي (طريق أو ممر).</li><li>ارسم الأعمدة أو الأشجار بأحجام تتناقص كلما اقتربت من النقطة.</li><li>امسح الخطوط المساعدة ولوّن: البعيد أفتح والقريب أغمق.</li></ol>`}],
+vocab:[["المنظور","إظهار العمق والأبعاد على سطح مستوٍ."],["خط الأفق","خط وهمي في مستوى نظر العين."],["نقطة التلاشي","نقطة تلتقي عندها الخطوط المتوازية."],["النسبة","مقارنة حجم جزء بجزء آخر."],["التناسب","انسجام أحجام الأجزاء مع الكل."]],
+act:{t:"مشروع: ممر المدرسة",steps:["ارسم ممراً في مدرستك أو شارعاً في حيّك بنقطة تلاشي واحدة.","أضف أبواباً أو أشجاراً متناقصة الحجم.","ارسم شخصاً قريباً وآخر بعيداً بنسب صحيحة.","لوّن مستخدماً قاعدة: البعيد أفتح."]},
+quiz:[["النقطة التي تلتقي عندها الخطوط المتوازية في المنظور:","نقطة التلاشي","خط الأفق","المركز","الإطار"],["الأشياء البعيدة في الرسم تبدو:","أصغر وأفتح","أكبر وأغمق","بنفس الحجم","أكثر تفاصيل"],["وحدة القياس التي يستخدمها الفنانون لنسب الجسم:","طول الرأس","طول اليد","عرض الكتف","طول القدم"],["طول جسم الإنسان البالغ تقريباً:","7 إلى 8 رؤوس","3 رؤوس","12 رأساً","رأسان"]],
+hw:"صوّر أو ارسم منظراً من بيتك يظهر فيه المنظور، وحدد عليه خط الأفق ونقطة التلاشي.",
+enr:{h:"إثراء: المنظور في الفن الإسلامي",b:"<p>لم يهتم كثير من رسامي المخطوطات الإسلامية (المنمنمات) بالمنظور الواقعي، بل رسموا الأشياء من أكثر من زاوية في الصورة نفسها، وكبّروا الشخصيات المهمة لإبرازها. هذا اختيار فني مقصود وليس خطأ.</p>"}},
+
+"art-minarets":{s:"art",unit:"مجال الرسم",t:"المآذن والقباب في العمارة الإسلامية (1): التعرف والتذوق",
+obj:["أتعرّف وظيفة المئذنة والقبة في المسجد.","أميّز أشكال المآذن في العمارة الإسلامية.","أميّز أشكال القباب.","أتذوق جمال العناصر المعمارية في مساجد المملكة والعالم الإسلامي."],
+warm:"ما أول شيء تراه من بعيد عندما تقترب من مسجد؟",
+slides:[
+{h:"المئذنة والقبة",b:`${FIG.mosque}<div class="grid2"><div class="tile"><b>المئذنة</b>برج مرتفع يُرفع منه الأذان ليُسمع بعيداً، وصار علامة تدل على المسجد.</div><div class="tile"><b>القبة</b>سقف مقوّس يغطي جزءاً من المسجد، يعطي اتساعاً ويحسّن انتشار الصوت.</div></div>`},
+{h:"أجزاء المئذنة",b:`<div class="flow"><span>القاعدة</span><i>←</i><span>البدن</span><i>←</i><span>الشرفة (يقف فيها المؤذن قديماً)</span><i>←</i><span>الجوسق</span><i>←</i><span>القمة والهلال</span></div>`},
+{h:"أشكال المآذن",b:`<div class="grid2"><div class="tile"><b>المربعة</b>من أقدم المآذن، مثل مئذنة جامع القيروان في تونس، والمآذن الطينية في نجد.</div><div class="tile"><b>الأسطوانية (القلمية)</b>رفيعة طويلة مدببة القمة، اشتهرت في العمارة العثمانية.</div><div class="tile"><b>الملوية (الحلزونية)</b>يلتف حولها درج من الخارج، مثل ملوية سامراء في العراق.</div><div class="tile"><b>متعددة الأشكال (المملوكية)</b>تبدأ مربعة ثم مثمنة ثم أسطوانية، كما في القاهرة.</div></div>`},
+{h:"أشكال القباب",b:`<div class="grid3"><div class="tile"><b>نصف الكروية</b>الأكثر انتشاراً، مثل قباب المسجد النبوي.</div><div class="tile"><b>البصلية</b>تنتفخ ثم تضيق كالبصلة.</div><div class="tile"><b>المضلّعة</b>سطحها مقسّم إلى أضلاع بارزة.</div></div><div class="tile"><b>قبة الصخرة</b>في القدس، من أقدم القباب الإسلامية، قبتها مذهّبة فوق مبنى مثمن الأضلاع.</div>`},
+{h:"من عمارة بلادنا",b:`<div class="grid2"><div class="tile"><b>المسجد الحرام</b>مآذنه الشاهقة من معالم مكة المكرمة.</div><div class="tile"><b>المسجد النبوي</b>فيه قباب متحركة تنفتح وتُغلق لتهوية المسجد وإدخال الضوء، ومظلات عملاقة في الساحات.</div><div class="tile"><b>العمارة النجدية</b>مساجد طينية ذات مآذن مربعة قصيرة وفتحات مثلثة للتهوية، كما في الدرعية.</div><div class="tile"><b>مسجد قباء</b>أول مسجد في الإسلام، بقبابه البيضاء ومآذنه الأربع.</div></div>`}],
+vocab:[["المئذنة","برج مرتفع يُرفع منه الأذان."],["القبة","سقف مقوّس نصف كروي أو بأشكال أخرى."],["العقد","قوس يحمل البناء فوق الأبواب والنوافذ."],["الملوية","مئذنة حلزونية بدرج خارجي."],["الشرفة","جزء بارز يحيط بالمئذنة."]],
+act:{t:"نشاط تذوق: مسجد حيّي",steps:["تأمل مسجد حيّك أو صورة لمسجد تحبه.","ما شكل مئذنته؟ وما شكل قبته؟","ارسم المئذنة مخططاً بسيطاً وحدد أجزاءها.","اكتب جملتين عما أعجبك في تصميمه."]},
+quiz:[["وظيفة المئذنة الأساسية:","رفع الأذان ليُسمع بعيداً","تخزين الماء","تغطية المصلين","الإضاءة فقط"],["المئذنة الحلزونية الشهيرة في سامراء تسمى:","الملوية","القلمية","المربعة","المملوكية"],["القباب المتحركة توجد في:","المسجد النبوي","ملوية سامراء","مسجد القيروان","قلعة الدرعية"],["القبة التي تنتفخ ثم تضيق تسمى:","البصلية","نصف الكروية","المضلعة","المسطحة"]],
+hw:"اجمع صوراً لثلاث مآذن مختلفة الأشكال وصنفها في لوحة صغيرة.",
+enr:{h:"إثراء: مئذنة القيروان",b:"<p>يحمل اسم مدرستنا اسم مدينة القيروان في تونس، وفيها جامع عقبة بن نافع الذي تُعد مئذنته المربعة من أقدم المآذن القائمة في العالم الإسلامي، وقد أثّر شكلها في مآذن المغرب والأندلس.</p>"}},
+
+"art-minarets2":{s:"art",unit:"مجال الرسم",t:"المآذن والقباب في العمارة الإسلامية (2): رسم منظر معماري",
+obj:["أحلل المسجد إلى أشكال هندسية بسيطة.","أرسم منظراً لمسجد بمئذنة وقبة بنسب مناسبة.","أطبق المنظور والتلوين في منظر معماري.","أضيف عناصر زخرفية معمارية."],
+warm:"لو نظرنا إلى المسجد على أنه مجموعة أشكال هندسية، ما الأشكال التي نراها؟",
+slides:[
+{h:"المسجد أشكال هندسية",b:`<div class="grid3"><div class="tile"><b>المستطيل</b>بيت الصلاة والمآذن.</div><div class="tile"><b>نصف الدائرة</b>القبة والعقود (الأقواس).</div><div class="tile"><b>المثلث</b>رأس المئذنة المدبب.</div></div>${FIG.mosque}`},
+{h:"خطوات الرسم",b:`<ol><li>ارسم خط الأرض، ثم مستطيل بيت الصلاة في المنتصف.</li><li>ارسم القبة نصف دائرة فوق المستطيل، وأضف الهلال.</li><li>ارسم المآذن مستطيلات طويلة على الجانبين، أطول من القبة.</li><li>أضف الشرفات ورؤوس المآذن.</li><li>ارسم الباب والنوافذ بعقود مقوسة.</li><li>أضف أشجار نخيل أو مصلين صغاراً لإظهار الحجم.</li></ol>`},
+{h:"التلوين والإضاءة",b:`<div class="grid2"><div class="tile"><b>السماء</b>ألوان مائية: أزرق متدرج نهاراً، أو برتقالي ووردي وقت الغروب.</div><div class="tile"><b>المبنى</b>ألوان خشبية: الأبيض والبيج والذهبي، مع ظل على جانب واحد.</div><div class="tile"><b>القبة</b>ظلّل جانباً منها لتبدو كروية.</div><div class="tile"><b>التباين</b>مبنى فاتح على سماء داكنة يبرز جماله.</div></div>`},
+{h:"معايير تقويم العمل",b:`<div class="tbl-wrap"><table class="tbl"><tr><th>المعيار</th><th>الدرجة</th></tr><tr><td>وضوح الأشكال المعمارية (مئذنة، قبة، عقود)</td><td>3</td></tr><tr><td>النسب والتناسب بين الأجزاء</td><td>2</td></tr><tr><td>التلوين والظل</td><td>2</td></tr><tr><td>الإضافات والزخارف</td><td>2</td></tr><tr><td>النظافة والإتقان</td><td>1</td></tr></table></div>`}],
+vocab:[["التحليل الهندسي","رؤية الأشكال المعقدة كأشكال بسيطة."],["التباين","اختلاف قوي بين الفاتح والداكن."],["خط الأرض","الخط الذي تقف عليه الأشكال في الرسم."]],
+act:{t:"مشروع: مسجد عند الغروب",steps:["ارسم مسجداً بقبة ومئذنتين على ورقة A4.","لوّن السماء بألوان الغروب.","أضف ظلاً على جانب واحد من المبنى.","صوّر عملك وأرسله على منصة مدرستي."]},
+quiz:[["الشكل الهندسي الذي نرسم به القبة:","نصف الدائرة","المثلث","المربع","المعين"],["لإظهار القبة بشكل كروي:","نظلل جانباً منها","نلونها بلون واحد مسطح","نرسمها مربعة","نتركها بيضاء"],["لإظهار حجم المسجد الكبير نضيف:","أشخاصاً صغاراً أو نخيلاً","سحباً كثيرة","إطاراً","كتابة"]],
+hw:"أكمل رسم المسجد ولوّنه، وصوّره وأرسله للمعلم.",
+enr:{h:"إثراء: المعماري المسلم والضوء",b:"<p>صمم المعماريون المسلمون النوافذ أسفل القباب ليدخل الضوء فيبدو كأن القبة معلّقة في الهواء. وتطورت هذه الفكرة إلى المشربيات التي تُدخل الضوء والهواء وتحفظ الخصوصية.</p>"}},
+
+"art-crafts":{s:"art",unit:"مجال الرسم",t:"الحرف الشعبية",
+obj:["أتعرّف أهم الحرف الشعبية في المملكة.","أقدّر قيمة الحرف التراثية والحرفيين.","أرسم موضوعاً من الحرف الشعبية بأسلوب فني."],
+warm:"هل في بيتكم قطعة تراثية مصنوعة يدوياً (سجادة، مبخرة، سلة)؟ من صنعها؟",
+slides:[
+{h:"ما الحرف الشعبية؟",b:`<p>الحرف الشعبية: صناعات يدوية توارثها الأجداد، صنعوا بها ما يحتاجون إليه من <b>خامات البيئة</b>: الصوف، سعف النخيل، الطين، الخشب، الجلد، المعادن.</p><div class="hint">أعلنت المملكة عام 2025م «عام الحرف اليدوية» احتفاءً بها وبالحرفيين.</div>`},
+{h:"من حرف بلادنا (1)",b:`<div class="grid2"><div class="tile"><b>السدو</b>نسج صوف الغنم ووبر الإبل بخيوط ملونة ونقوش هندسية لصنع بيوت الشعر والمفارش. مسجّل في قائمة التراث غير المادي لليونسكو.</div><div class="tile"><b>القط العسيري</b>فن نقش جدران البيوت من الداخل بألوان زاهية وأشكال هندسية، تُبدعه نساء عسير. مسجّل في اليونسكو.</div><div class="tile"><b>السعفيات (الخوص)</b>صناعة السلال والحصير والمراوح من سعف النخيل، وتشتهر بها الأحساء والقصيم.</div><div class="tile"><b>الفخار</b>تشكيل أواني الطين وحرقها، كفخار الأحساء.</div></div>`},
+{h:"من حرف بلادنا (2)",b:`<div class="grid2"><div class="tile"><b>حياكة البشوت</b>نسج البشت وتطريزه بخيوط الزري الذهبية، وتشتهر به الأحساء.</div><div class="tile"><b>النجارة والأبواب النجدية</b>أبواب خشبية ملونة بزخارف هندسية.</div><div class="tile"><b>صياغة الحلي</b>صناعة الحلي الفضية والذهبية التقليدية.</div><div class="tile"><b>الحدادة</b>صناعة أدوات الزراعة والأبواب الحديدية.</div></div>`},
+{h:"كيف نرسم الحرف الشعبية؟",b:`<ol><li>اختر حرفة وتأمل صورتها.</li><li>ارسم الحرفي جالساً يعمل، مطبقاً نسب الجسم.</li><li>أظهر الأدوات والخامات حوله.</li><li>استعر ألوان الحرفة نفسها (ألوان السدو: الأحمر والأسود والأبيض).</li><li>أضف خلفية من البيئة: سوق شعبي، بيت طين.</li></ol>`}],
+vocab:[["الحرفة","عمل يدوي يحتاج إلى مهارة وتدريب."],["السدو","نسيج بدوي من الصوف بنقوش هندسية."],["القط العسيري","نقوش جدارية ملونة في منطقة عسير."],["السعفيات","منتجات من سعف النخيل."],["التراث غير المادي","المهارات والفنون التي تنتقل بين الأجيال."]],
+act:{t:"مشروع: لوحة حِرفي",steps:["اختر حرفة من الحرف التي درسناها.","ارسم حرفياً يمارسها بالأدوات المناسبة.","لوّن بألوان مستوحاة من الحرفة.","اكتب تحت اللوحة اسم الحرفة والمنطقة التي تشتهر بها."]},
+quiz:[["فن نقش جدران البيوت بألوان زاهية في عسير:","القط العسيري","السدو","السعفيات","البشوت"],["نسيج بدوي من الصوف بنقوش هندسية:","السدو","الفخار","الخوص","الحدادة"],["الخامة المستخدمة في صناعة السعفيات:","سعف النخيل","الطين","الحديد","الصوف"],["العام الذي أعلنته المملكة عاماً للحرف اليدوية:","2025م","2020م","2030م","2010م"]],
+hw:"اسأل أحد كبار السن في أسرتك عن حرفة شعبية يعرفها، واكتب ثلاث معلومات عنها مع رسمة.",
+enr:{h:"إثراء: ألوان السدو",b:"<p>يرمز كل نقش في السدو إلى شيء من البيئة: المثلثات قد ترمز إلى الجبال، والخطوط المتعرجة إلى الرمال والطريق، والشجرة إلى الحياة. وتُصبغ الخيوط قديماً بأصباغ طبيعية من النباتات كالحناء والكركم.</p>"}},
+
+"art-abstract":{s:"art",unit:"مجال الزخرفة",t:"تجريد وحدة زخرفية نباتية",
+obj:["أعرّف الزخرفة وأميز أنواعها في الفن الإسلامي.","أعرّف التجريد (التحوير).","أجرّد عنصراً نباتياً إلى وحدة زخرفية متماثلة.","أطبق أسس التصميم: التماثل والتكرار والتوازن."],
+warm:"انظر إلى ورقة شجر: ما الخطوط والأشكال الأساسية فيها لو أردنا رسمها بأبسط شكل؟",
+slides:[
+{h:"ما الزخرفة؟",b:`<p>الزخرفة: فن تزيين الأسطح بوحدات فنية متكررة ومنظمة.</p><div class="grid3"><div class="tile"><b>زخارف نباتية</b>من الأوراق والأزهار والسيقان.</div><div class="tile"><b>زخارف هندسية</b>من الخطوط والدوائر والمضلعات والنجوم.</div><div class="tile"><b>زخارف كتابية</b>من الخط العربي بأنواعه.</div></div>`},
+{h:"ما التجريد؟",b:`<p>التجريد (التحوير): تبسيط الشكل الطبيعي و<b>حذف تفاصيله</b> مع الإبقاء على صفاته الأساسية، وتحويله إلى شكل زخرفي منتظم.</p>${FIG.leaf}`},
+{h:"خطوات تجريد ورقة نباتية",b:`<ol><li>تأمّل ورقة حقيقية (نعناع، سدر، عنب) وارسمها كما هي.</li><li>ارسم <b>محور تماثل</b> في منتصفها.</li><li>بسّط حوافها إلى خطوط منحنية ناعمة أو مستقيمة.</li><li>اجعل نصفيها متطابقين.</li><li>أضف أشكالاً داخلية زخرفية (دوائر، قطرات، خطوط).</li><li>لوّن بألوان محدودة متناسقة.</li></ol>`},
+{h:"أسس تصميم الوحدة",b:`<div class="grid2"><div class="tile"><b>التماثل</b>تطابق نصفي الوحدة حول المحور.</div><div class="tile"><b>التوازن</b>توزيع الأشكال والألوان بشكل مريح للعين.</div><div class="tile"><b>التكرار</b>إعادة الوحدة لتكوين شريط أو مساحة.</div><div class="tile"><b>الإيقاع</b>حركة منتظمة تنشأ من التكرار.</div></div>`},
+{h:"من المجرد إلى التصميم",b:`<p>الوحدة الزخرفية المجردة يمكن تكرارها لتزيين: إطار صورة، غلاف دفتر، بلاطة، شريط على قطعة قماش.</p>${FIG.repeat}`}],
+vocab:[["الزخرفة","فن تزيين الأسطح بوحدات منظمة."],["التجريد (التحوير)","تبسيط الشكل الطبيعي وتحويله إلى شكل زخرفي."],["الوحدة الزخرفية","أصغر شكل يتكرر في التصميم."],["محور التماثل","خط يقسم الشكل إلى نصفين متطابقين."],["الإيقاع","حركة منتظمة ناتجة عن التكرار."]],
+act:{t:"مشروع: من الحديقة إلى الزخرفة",steps:["اختر ورقة نبات حقيقية من بيتك.","ارسمها واقعياً في الجهة اليمنى من الورقة.","جرّدها إلى وحدة متماثلة في الجهة اليسرى.","كرر الوحدة 4 مرات في شريط أسفل الورقة ولوّنها."]},
+quiz:[["تبسيط الشكل الطبيعي وتحويله إلى شكل زخرفي:","التجريد","التلوين","المنظور","التظليل"],["الزخارف المأخوذة من الخط العربي تسمى:","زخارف كتابية","زخارف نباتية","زخارف هندسية","زخارف حيوانية"],["الخط الذي يقسم الوحدة إلى نصفين متطابقين:","محور التماثل","خط الأفق","خط الأرض","القطر"],["تطابق نصفي الوحدة الزخرفية يسمى:","التماثل","التباين","التداخل","التظليل"]],
+hw:"جرّد زهرة إلى وحدة زخرفية متماثلة ولوّنها بثلاثة ألوان فقط.",
+enr:{h:"إثراء: لماذا جرّد الفنان المسلم؟",b:"<p>اتجه الفنان المسلم إلى تجريد العناصر النباتية وتحويلها إلى أشكال زخرفية بديعة، فأبدع أسلوباً فريداً يُعرف به الفن الإسلامي في كل العالم، يجمع بين الجمال والنظام والدقة الهندسية.</p>"}},
+
+"art-tawriq":{s:"art",unit:"مجال الزخرفة",t:"التوريق في الزخارف الإسلامية",
+obj:["أعرّف التوريق (الأرابيسك).","أحدد عناصر التوريق وخصائصه.","أتعرّف أماكن استخدامه في الفنون الإسلامية.","أنفّذ تصميماً زخرفياً بأسلوب التوريق."],
+warm:"تأمل صورة لباب مسجد قديم أو صفحة مصحف مزخرفة. ما الذي تلاحظه في الأغصان والأوراق؟",
+slides:[
+{h:"ما التوريق؟",b:`<p><b>التوريق</b> (ويسميه الغربيون <b>الأرابيسك</b>): زخرفة نباتية إسلامية قوامها <b>سيقان حلزونية متشابكة</b> تتفرع منها أوراق وأزهار مجرّدة، تتصل وتتكرر بلا بداية ولا نهاية.</p>`},
+{h:"عناصر التوريق",b:`<div class="grid2"><div class="tile"><b>الساق الحلزوني</b>العمود الفقري للتصميم، يلتف في دوائر متصلة.</div><div class="tile"><b>الأوراق المجرّدة</b>أوراق مبسطة تخرج من الساق.</div><div class="tile"><b>الأزهار والبراعم</b>تملأ مراكز الحلزونات.</div><div class="tile"><b>المراوح النخيلية وأنصافها</b>أشكال مستوحاة من سعف النخيل.</div></div>`},
+{h:"خصائص التوريق",b:`<div class="grid3"><div class="tile"><b>ملء الفراغ</b>لا يترك مساحات فارغة.</div><div class="tile"><b>الاستمرارية</b>الخطوط تتصل وتتشابك بلا نهاية.</div><div class="tile"><b>التكرار والتماثل</b>الوحدات تتكرر بانتظام.</div><div class="tile"><b>التجريد</b>العناصر النباتية مبسطة غير واقعية.</div><div class="tile"><b>الحركة</b>المنحنيات تعطي إحساساً بالنمو.</div><div class="tile"><b>التوازن</b>توزيع منسجم للعناصر.</div></div>`},
+{h:"أين نجد التوريق؟",b:`<ul><li>صفحات المصاحف ومقدمات المخطوطات.</li><li>المحاريب والقباب وجدران المساجد.</li><li>الأبواب والمنابر الخشبية.</li><li>السجاد والمنسوجات.</li><li>الخزف والبلاط والتحف المعدنية.</li></ul>`},
+{h:"خطوات رسم شريط توريق",b:`<ol><li>ارسم مستطيلاً طويلاً (شريطاً).</li><li>ارسم خطاً منحنياً متموجاً يمر بطول الشريط.</li><li>ارسم حلزونات صغيرة تخرج من الخط بالتبادل للأعلى والأسفل.</li><li>أضف أوراقاً مجرّدة وأنصاف مراوح على الحلزونات.</li><li>ضع زهرة في مركز كل حلزون.</li><li>املأ الفراغات بأوراق صغيرة، ثم لوّن: الذهبي والأزرق الداكن والأخضر ألوان كلاسيكية.</li></ol>`}],
+vocab:[["التوريق","زخرفة نباتية بسيقان حلزونية متشابكة."],["الأرابيسك","الاسم الغربي للتوريق."],["الساق الحلزوني","خط ملتف يكوّن أساس التوريق."],["المروحة النخيلية","شكل زخرفي مستوحى من سعف النخيل."],["ملء الفراغ","تغطية المساحة كلها بالزخرفة."]],
+act:{t:"مشروع: إطار مزخرف",steps:["ارسم إطاراً مربعاً حول ورقتك بعرض 3 سم.","املأ الإطار بشريط توريق متصل.","اكتب في المنتصف آية أو حكمة قصيرة بخط جميل.","لوّن بالذهبي والأزرق أو بألوان تختارها."]},
+quiz:[["الاسم الغربي للتوريق:","الأرابيسك","الموزاييك","البورتريه","الكولاج"],["العنصر الأساسي الذي يقوم عليه التوريق:","الساق الحلزوني","الدائرة الكاملة","الخط المستقيم","المثلث"],["من خصائص التوريق:","ملء الفراغ","ترك مساحات فارغة","الرسم الواقعي للأوراق","استخدام لون واحد فقط"],["من الأماكن التي نجد فيها التوريق:","صفحات المصاحف","إشارات المرور","الخرائط","الرسوم البيانية"]],
+hw:"صمّم فاصل كتاب (علامة صفحة) مزخرفاً بالتوريق.",
+enr:{h:"إثراء: كسوة الكعبة",b:"<p>تُزيَّن كسوة الكعبة المشرفة بآيات قرآنية محاطة بزخارف إسلامية مطرّزة بخيوط مطلية بالذهب والفضة، ويعمل عليها حرفيون مهرة في مجمّع الملك عبدالعزيز لكسوة الكعبة المشرفة بمكة المكرمة.</p>"}},
+
+"art-stencil":{s:"art",unit:"مجال الطباعة",t:"مطبوعات بالتفريغ",
+obj:["أعرّف الطباعة وأهميتها.","أتعرّف أنواع الطباعة اليدوية.","أميّز التفريغ الموجب من السالب.","أنفّذ مطبوعة بطريقة التفريغ (الاستنسل) بأمان."],
+warm:"كيف تُكتب أرقام اللوحات على جدران المدارس والمستودعات بشكل متطابق تماماً؟",
+slides:[
+{h:"ما الطباعة؟",b:`<p>الطباعة: نقل شكل أو تصميم إلى سطح آخر بطريقة تسمح <b>بتكراره</b> مرات عديدة بالشكل نفسه.</p><div class="grid3"><div class="tile"><b>الطباعة بالقوالب</b>بالخضار (البطاطس) أو الإسفنج أو الأختام.</div><div class="tile"><b>الطباعة بالتفريغ</b>(الاستنسل) يمر اللون من فتحات في قالب.</div><div class="tile"><b>طباعة الشاشة الحريرية</b>تطوير لفكرة التفريغ تُطبع بها الملابس.</div></div>`},
+{h:"الطباعة بالتفريغ (الاستنسل)",b:`<p>قالب من ورق مقوى أو بلاستيك <b>تُقص منه أجزاء</b>. عند وضع اللون على القالب يمر من الأجزاء المفرغة فقط ويُطبع الشكل على السطح تحته.</p><div class="grid2"><div class="tile"><b>التفريغ الموجب</b>نستخدم الورقة التي فُرّغ منها الشكل، فيظهر <b>الشكل ملوناً</b> والخلفية نظيفة.</div><div class="tile"><b>التفريغ السالب</b>نستخدم الشكل المقصوص نفسه، فنلوّن حوله فتظهر <b>الخلفية ملونة</b> والشكل أبيض.</div></div>`},
+{h:"الأدوات والخامات",b:`<div class="grid3"><div class="tile"><b>للقالب</b>ورق مقوى أو ورق شفاف سميك أو أوراق ملفات بلاستيكية.</div><div class="tile"><b>للقص</b>مقص صغير، أو مشرط <b>بإشراف الكبار فقط</b> على لوح قص.</div><div class="tile"><b>للتلوين</b>ألوان جواش أو أكريليك، إسفنجة أو فرشاة قاسية قصيرة.</div><div class="tile"><b>للتثبيت</b>شريط لاصق ورقي.</div><div class="tile"><b>سطح الطباعة</b>ورق، قماش، كرتون.</div><div class="tile"><b>للتنظيف</b>مناديل وماء.</div></div>`},
+{h:"خطوات الطباعة",b:`<ol><li>ارسم تصميماً بسيطاً واضح الحواف على الورق المقوى.</li><li>فرّغ الشكل بالقص بحذر.</li><li>ثبّت القالب على سطح الطباعة بالشريط اللاصق.</li><li>اغمس الإسفنجة في قليل من اللون، وأزل الزائد على ورقة.</li><li>اطبع بالضغط الخفيف (التنقيط) من الحواف نحو الداخل.</li><li>ارفع القالب بهدوء للأعلى، واتركه يجف.</li></ol><div class="hint">لون قليل أفضل من كثير: اللون الكثير يتسرب تحت القالب ويشوّه الحواف.</div>`},
+{h:"السلامة",b:`<ul><li>لا تستخدم المشرط إلا بحضور الكبار، واقطع بعيداً عن يدك.</li><li>ارتدِ مريلة واحمِ الطاولة بالجرائد.</li><li>أغلق علب الألوان بعد الاستخدام، واغسل يديك.</li></ul>`}],
+vocab:[["الطباعة","نقل تصميم إلى سطح بطريقة قابلة للتكرار."],["الاستنسل","قالب مفرغ يمر منه اللون."],["التفريغ الموجب","يظهر فيه الشكل ملوناً."],["التفريغ السالب","تظهر فيه الخلفية ملونة والشكل أبيض."],["التنقيط","طريقة طباعة بضغطات خفيفة متتابعة بالإسفنج."]],
+act:{t:"مشروع: بطاقة مطبوعة",steps:["صمم شكلاً بسيطاً: هلال، نجمة، نخلة، أو ورقة.","فرغه من ورق مقوى.","اطبع البطاقة بالتفريغ الموجب، ثم استخدم الشكل المقصوص لتطبع بالتفريغ السالب.","قارن بين الطبعتين."]},
+quiz:[["الطباعة التي يمر فيها اللون من فتحات في قالب:","الطباعة بالتفريغ","الطباعة بالبطاطس","الطباعة بالأختام","الطباعة بالحاسب"],["التفريغ الذي يظهر فيه الشكل ملوناً والخلفية نظيفة:","التفريغ الموجب","التفريغ السالب","الطباعة المباشرة","التوريق"],["لماذا نزيل اللون الزائد من الإسفنجة قبل الطباعة؟","حتى لا يتسرب تحت القالب","لتجف أسرع","ليتغير اللون","لا داعي لذلك"],["لا يُستخدم المشرط إلا:","بإشراف الكبار","بسرعة","بيد واحدة","على الطاولة مباشرة"]],
+hw:"اطبع شعاراً بسيطاً لاسمك أو لفصلك بطريقة التفريغ، وصوّره وأرسله.",
+enr:{h:"إثراء: الاستنسل في حياتنا",b:"<p>تُستخدم طريقة التفريغ في رسم الخطوط والأسهم على الطرق ومواقف السيارات، وكتابة الأرقام على الصناديق، وتزيين الجدران والأقمشة، وحتى في تزيين الكعك والقهوة بالسكر أو الكاكاو!</p>"}},
+
+"art-stencilpat":{s:"art",unit:"مجال الطباعة",t:"طباعة زخرفية بالتفريغ",
+obj:["أصمم وحدة زخرفية مناسبة للطباعة بالتفريغ.","أتعرّف أنظمة تكرار الوحدة الزخرفية.","أطبع شريطاً أو مساحة زخرفية بنظام تكرار.","أطبع بأكثر من لون."],
+warm:"تأمل بلاط أرضية بيتك أو نقوش سجادة: كيف تتكرر الأشكال فيها؟",
+slides:[
+{h:"الوحدة الزخرفية للتفريغ",b:`<p>الوحدة المناسبة للتفريغ تكون <b>بسيطة</b>، ذات <b>حواف واضحة</b>، ولها <b>جسور</b>: أشرطة صغيرة تربط الأجزاء الداخلية بالقالب حتى لا تسقط.</p><div class="tile"><b>مثال</b>في حرف «ه» أو في زهرة لها مركز، نترك جسراً يمسك الجزء الداخلي.</div>`},
+{h:"أنظمة التكرار",b:`${FIG.repeat}<div class="grid2"><div class="tile"><b>العادي</b>الوحدة نفسها بالاتجاه نفسه.</div><div class="tile"><b>المتبادل</b>وحدتان مختلفتان بالتناوب.</div><div class="tile"><b>المتعاكس</b>الوحدة ومقلوبها بالتناوب.</div><div class="tile"><b>نصف الإسقاط</b>كل صف مزاح بمقدار نصف وحدة عن الذي قبله.</div></div>`},
+{h:"الطباعة بأكثر من لون",b:`<ol><li>اطبع اللون الأول (الفاتح) لكل الوحدات.</li><li>انتظر حتى يجف تماماً.</li><li>استخدم قالباً ثانياً للتفاصيل، أو غطِّ أجزاء من القالب بالشريط.</li><li>اطبع اللون الثاني (الداكن) في المكان نفسه بدقة.</li></ol><div class="hint">ارسم علامات صغيرة بالرصاص على حواف الورقة لتضبط مكان القالب في كل مرة (علامات التسجيل).</div>`},
+{h:"أفكار لتطبيقات",b:`<div class="grid3"><div class="tile"><b>شريط زخرفي</b>لحواف دفتر أو إطار.</div><div class="tile"><b>ورق تغليف</b>بتكرار نصف الإسقاط.</div><div class="tile"><b>حقيبة قماشية</b>بألوان الأقمشة.</div><div class="tile"><b>بطاقة تهنئة</b>للعيد أو اليوم الوطني.</div><div class="tile"><b>غطاء طاولة</b>بتكرار متبادل.</div><div class="tile"><b>لوحة جدارية</b>للفصل.</div></div>`},
+{h:"معايير تقويم العمل",b:`<div class="tbl-wrap"><table class="tbl"><tr><th>المعيار</th><th>الدرجة</th></tr><tr><td>تصميم الوحدة ووضوح حوافها</td><td>3</td></tr><tr><td>تطبيق نظام التكرار بانتظام</td><td>3</td></tr><tr><td>نظافة الطباعة وعدم تسرب اللون</td><td>2</td></tr><tr><td>تناسق الألوان</td><td>2</td></tr></table></div>`}],
+vocab:[["نظام التكرار","طريقة ترتيب الوحدة الزخرفية في التصميم."],["التكرار المتبادل","تناوب وحدتين مختلفتين."],["التكرار المتعاكس","تناوب الوحدة ومقلوبها."],["نصف الإسقاط","إزاحة كل صف نصف وحدة."],["الجسر","شريط يمسك الأجزاء الداخلية في القالب."]],
+act:{t:"مشروع: شريط زخرفي بلونين",steps:["صمم وحدة زخرفية من 5 سم في 5 سم وفرّغها.","اختر نظام تكرار واحداً.","اطبع شريطاً من 6 وحدات باللون الأول.","بعد الجفاف أضف لوناً ثانياً للتفاصيل."]},
+quiz:[["تكرار الوحدة نفسها بالاتجاه نفسه يسمى:","التكرار العادي","التكرار المتبادل","التكرار المتعاكس","نصف الإسقاط"],["تناوب وحدتين مختلفتين:","التكرار المتبادل","التكرار العادي","التكرار المتعاكس","التفريغ السالب"],["الشريط الصغير الذي يمسك الأجزاء الداخلية في القالب:","الجسر","المحور","الإطار","الهامش"],["عند الطباعة بلونين نطبع اللون الثاني:","بعد جفاف الأول","قبل الأول","في الوقت نفسه","فوق قالب مبلل"]],
+hw:"اطبع ورقة تغليف صغيرة بنظام نصف الإسقاط.",
+enr:{h:"إثراء: البلاط الإسلامي",b:"<p>في قصور الأندلس ومساجد أصفهان وإسطنبول بلاطات زخرفية تتكرر فيها وحدة واحدة آلاف المرات بأنظمة تكرار دقيقة، فتغطي جدراناً كاملة بتصميم متصل. وهو المبدأ نفسه الذي نطبقه في الطباعة بالتفريغ.</p>"}},
+
+"art-relief":{s:"art",unit:"مجال الخزف",t:"زخارف بارزة على المسطحات الطينية",
+obj:["أتعرّف خامة الطين وخصائصها ومراحل جفافها.","أجهّز لوحاً (مسطحاً) طينياً منتظم السمك.","أميز طرق الزخرفة البارزة: الإضافة والحفر والضغط.","أنفّذ لوحة طينية بزخارف بارزة."],
+warm:"لو ضغطت قطعة نقود على صلصال ثم رفعتها، ماذا تلاحظ؟",
+slides:[
+{h:"الطين والخزف",b:`<p>الطين خامة طبيعية <b>لدنة</b> عندما تكون رطبة، تتشكل بسهولة، وتتصلب عندما تجف، وتصبح <b>خزفاً</b> صلباً بعد حرقها في الفرن.</p><div class="hint">في البيت يمكن استخدام الطين الذي يجف بالهواء أو الصلصال أو عجينة الملح.</div>`},
+{h:"مراحل جفاف الطين",b:`<div class="flow"><span>اللدن: طري يتشكل</span><i>←</i><span>الجلدي: متماسك يُحفر ويُلصق</span><i>←</i><span>الجاف: هش يتكسر</span><i>←</i><span>الحرق: خزف صلب</span></div><p>احفظ الطين في كيس بلاستيكي محكم مع قطعة قماش مبللة حتى لا يجف.</p>`},
+{h:"تجهيز المسطح الطيني",b:`<ol><li>اعجن الطين لإخراج فقاعات الهواء.</li><li>ضعه على قماش بين مسطرتين خشبيتين متساويتين.</li><li>افرده بالنشّابة (الشوبك) حتى يصبح بسمك المسطرتين (نحو 1 سم).</li><li>قصّه بالشكل المطلوب: مربع، دائرة، مستطيل.</li></ol>`},
+{h:"طرق الزخرفة البارزة",b:`<div class="grid3"><div class="tile"><b>الإضافة</b>نلصق على المسطح حبالاً وكرات وشرائح طينية صغيرة فتبرز.</div><div class="tile"><b>الحفر (الحذف)</b>نحفر الأرضية حول الشكل فيبدو الشكل بارزاً.</div><div class="tile"><b>الضغط والطبع</b>نضغط أشياء على الطين: أوراق نبات، أختام، غطاء قلم، شوكة.</div></div>`},
+{h:"اللصق الصحيح",b:`<div class="flow"><span>خدّش السطحين بشوكة</span><i>←</i><span>ضع «الروبة» (طين مخفف بالماء)</span><i>←</i><span>اضغط القطعة برفق</span><i>←</i><span>نعّم الحواف بأصبع مبلل</span></div><div class="hint">بدون التخديش والروبة تسقط القطع البارزة عندما يجف الطين.</div>`}],
+vocab:[["الطين","خامة طبيعية لدنة تتشكل وهي رطبة."],["الخزف","الطين بعد حرقه في الفرن."],["المسطح الطيني","لوح من الطين متساوي السمك."],["الروبة","طين مخفف بالماء يُستخدم للصق."],["الحالة الجلدية","مرحلة يكون فيها الطين متماسكاً قابلاً للحفر."],["النشّابة","أداة أسطوانية لفرد الطين."]],
+act:{t:"مشروع: بلاطة تراثية",steps:["افرد مسطحاً مربعاً 12×12 سم.","ارسم عليه بخفة وحدة زخرفية نباتية مجردة (مما تعلمته في الزخرفة).","نفذ الزخرفة بطريقة الإضافة أو الحفر.","أضف ملمساً للخلفية بطريقة الضغط، واتركها تجف ببطء بعيداً عن الشمس."]},
+quiz:[["الطين بعد حرقه في الفرن يسمى:","الخزف","الصلصال","الروبة","الجص"],["الطين المخفف بالماء الذي نلصق به القطع:","الروبة","الغراء","الجص","العجينة"],["زخرفة نلصق فيها حبالاً وكرات طينية على المسطح:","الإضافة","الحفر","الضغط","الطباعة"],["الأداة التي نفرد بها الطين:","النشّابة","الفرشاة","المقص","المسطرة فقط"],["المرحلة المناسبة للحفر في الطين:","الحالة الجلدية","الحالة الجافة","بعد الحرق","الحالة السائلة"]],
+hw:"نفذ بطريقة الضغط بلاطة صغيرة من الصلصال أو عجينة الملح، واستخدم أوراق نباتات من بيتك.",
+enr:{h:"إثراء: فخار الأحساء",b:"<p>تشتهر الأحساء بصناعة الفخار منذ مئات السنين، خصوصاً قرب جبل القارة. ويُصنع فيها الزير (لتبريد الماء) والمباخر والأواني، وتُزيّن بزخارف محفورة ومضغوطة.</p>"}},
+
+"art-slabs":{s:"art",unit:"مجال الخزف",t:"تشكيل المجسم بطريقة الشرائح الطينية",
+obj:["أتعرّف طرق التشكيل بالطين.","أصف طريقة الشرائح الطينية.","أشكّل مجسماً (صندوقاً أو أسطوانة) بالشرائح.","أزخرف المجسم بما تعلمته من زخارف بارزة."],
+warm:"كيف يمكن أن نصنع علبة من الطين إذا كان معنا ألواح طينية مسطحة فقط؟",
+slides:[
+{h:"طرق التشكيل بالطين",b:`<div class="grid3"><div class="tile"><b>الضغط بالأصابع</b>كرة نضغط وسطها لعمل وعاء صغير.</div><div class="tile"><b>الحبال (الحبلية)</b>حبال طينية نلفها فوق بعضها.</div><div class="tile"><b>الشرائح</b>ألواح طينية نقصها ونجمعها.</div><div class="tile"><b>الدولاب (العجلة)</b>آلة دوارة يشكل عليها الخزاف.</div><div class="tile"><b>القوالب</b>نضغط الطين داخل قالب جاهز.</div></div>`},
+{h:"طريقة الشرائح",b:`<p>نفرد الطين إلى <b>شرائح متساوية السمك</b>، ثم نقصها بأشكال محددة ونلصقها ببعض لتكوين مجسم له <b>جدران وقاعدة</b>.</p><div class="grid2"><div class="tile"><b>مجسمات مكعبة</b>صندوق، مقلمة، بيت تراثي.</div><div class="tile"><b>مجسمات أسطوانية</b>نلف الشريحة حول علبة كرتون: مزهرية، كوب أقلام.</div></div>`},
+{h:"خطوات صنع صندوق",b:`<ol><li>اصنع قوالب من الورق المقوى: قاعدة وأربعة جدران.</li><li>افرد الطين بين مسطرتين، وقص الشرائح حول القوالب.</li><li>اتركها قليلاً حتى تصل إلى <b>الحالة الجلدية</b> لتقف دون أن تنحني.</li><li>خدّش الحواف وضع الروبة.</li><li>ألصق الجدران على القاعدة ثم ببعضها.</li><li>قوِّ الزوايا من الداخل بحبل طيني رفيع ونعّمها.</li></ol>`},
+{h:"التشطيب والزخرفة",b:`<ul><li>نعّم السطح بإسفنجة مبللة قليلاً.</li><li>زخرف الجدران بالإضافة أو الحفر أو الضغط.</li><li>اصنع غطاءً بشريحة أكبر قليلاً، وأضف له مقبضاً.</li><li>جفّف المجسم ببطء مغطى بكيس خفيف حتى لا يتشقق.</li><li>لوّنه بعد الجفاف بألوان الأكريليك.</li></ul>`},
+{h:"معايير تقويم المجسم",b:`<div class="tbl-wrap"><table class="tbl"><tr><th>المعيار</th><th>الدرجة</th></tr><tr><td>تساوي سمك الشرائح</td><td>2</td></tr><tr><td>متانة اللصق والزوايا</td><td>3</td></tr><tr><td>استقامة الجدران وتوازن المجسم</td><td>2</td></tr><tr><td>الزخرفة والإبداع</td><td>3</td></tr></table></div>`}],
+vocab:[["الشريحة الطينية","لوح من الطين متساوي السمك."],["المجسم","شكل له طول وعرض وارتفاع."],["التخديش","عمل خطوط على الطين لتقوية اللصق."],["الحبل الطيني","لفافة طين رفيعة لتقوية الزوايا."],["الدولاب","آلة دوارة لتشكيل الأواني."]],
+act:{t:"مشروع: مقلمة أو مبخرة تراثية",steps:["صمم المجسم على الورق: شكله ومقاساته.","نفذه بطريقة الشرائح الطينية.","زخرفه بوحدة زخرفية مجردة أو بنقوش السدو.","صوره من ثلاث زوايا وأرسله على منصة مدرستي."]},
+quiz:[["طريقة تشكيل نفرد فيها الطين ألواحاً ونجمعها:","الشرائح","الحبال","الضغط بالأصابع","الدولاب"],["قبل لصق الشرائح ننتظرها حتى تصل إلى:","الحالة الجلدية","الحالة السائلة","الحرق","الجفاف التام"],["لتقوية الزوايا من الداخل نستخدم:","حبلاً طينياً رفيعاً","الماء فقط","الغراء","شريطاً لاصقاً"],["لماذا نجفف المجسم ببطء؟","حتى لا يتشقق","ليتغير لونه","ليصبح أثقل","لا يهم ذلك"]],
+hw:"صمم على الورق مجسماً من الشرائح (بيتاً تراثياً أو صندوقاً) مع رسم الشرائح المطلوبة ومقاساتها.",
+enr:{h:"إثراء: البيوت الطينية",b:"<p>بنى أجدادنا بيوتهم من الطين بطريقة تشبه الشرائح: لِبن (طوب طيني) يُصف ويُلصق بالطين، وجدران سميكة تحفظ البرودة صيفاً والدفء شتاءً، كما في الدرعية التاريخية المسجلة في التراث العالمي.</p>"}},
+};
+
+/* ---------- weeks ---------- */
+const lsn=(id)=>({l:id}), cont=(id)=>({l:id,c:1}), rev=(ids,t)=>({r:ids,t:t||"مراجعة"});
+const SCI_ALL=Object.keys(L).filter(k=>L[k].s==="sci"), ART_ALL=Object.keys(L).filter(k=>L[k].s==="art");
+const W=[
+{n:1,d:"2026-08-23",sci:[lsn("sci-scientist")],art:[lsn("art-materials")],tag:{art:"التهيئة"}},
+{n:2,d:"2026-08-30",sci:[lsn("sci-classify"),lsn("sci-safety")],art:[lsn("art-perspective")]},
+{n:3,d:"2026-09-06",sci:[lsn("sci-plants"),rev(["sci-classify","sci-plants"])],art:[lsn("art-minarets")]},
+{n:4,d:"2026-09-13",sci:[lsn("sci-repro")],art:[lsn("art-minarets2")]},
+{n:5,d:"2026-09-20",sci:[lsn("sci-lifecycle"),rev(["sci-repro","sci-lifecycle"])],art:[lsn("art-crafts"),rev(["art-materials","art-perspective","art-minarets","art-minarets2","art-crafts"])],note:"إجازة اليوم الوطني: الأربعاء والخميس 23 و24 سبتمبر"},
+{n:6,d:"2026-09-27",sci:[lsn("sci-relations")],art:[lsn("art-abstract")]},
+{n:7,d:"2026-10-04",sci:[lsn("sci-adapt")],art:[cont("art-abstract"),lsn("art-tawriq")]},
+{n:8,d:"2026-10-11",sci:[lsn("sci-cycles")],art:[cont("art-tawriq"),rev(["art-abstract","art-tawriq"])]},
+{n:9,d:"2026-10-18",sci:[lsn("sci-changes1")],art:[cont("art-tawriq"),lsn("art-stencil")]},
+{n:10,d:"2026-10-25",sci:[lsn("sci-changes2"),rev(["sci-relations","sci-adapt","sci-cycles","sci-changes1","sci-changes2"])],art:[lsn("art-stencilpat")]},
+{n:11,d:"2026-11-01",sci:[lsn("sci-landforms")],art:[cont("art-stencil"),cont("art-stencilpat")]},
+{n:12,d:"2026-11-08",sci:[lsn("sci-processes")],art:[cont("art-stencilpat"),rev(["art-stencil","art-stencilpat"])]},
+{n:13,d:"2026-11-15",sci:[lsn("sci-energy1")],art:[cont("art-stencilpat"),lsn("art-relief")]},
+{brk:"إجازة الخريف",d:"2026-11-22"},
+{n:14,d:"2026-11-29",sci:[lsn("sci-energy2")],art:[cont("art-relief")]},
+{n:15,d:"2026-12-06",sci:[lsn("sci-air")],art:[lsn("art-slabs")]},
+{n:16,d:"2026-12-13",sci:[lsn("sci-water"),rev(["sci-landforms","sci-processes","sci-energy1","sci-energy2","sci-air","sci-water"])],art:[cont("art-slabs")]},
+{n:17,d:"2026-12-20",sci:[cont("sci-water"),rev(SCI_ALL,"مراجعة عامة")],art:[cont("art-slabs"),rev(ART_ALL,"مراجعة عامة")]},
+{n:18,d:"2026-12-27",exam:"اختبارات شفهية وعملية"},
+{n:19,d:"2027-01-03",exam:"اختبارات نهائية"},
+{brk:"إجازة منتصف العام",d:"2027-01-07"},
+];
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SUB={sci:"العلوم",art:"التربية الفنية"};
+const fmtH=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric"});
+const fmtG=new Intl.DateTimeFormat("ar-SA-u-ca-gregory",{day:"numeric",month:"long"});
+const dt=s=>new Date(s+"T12:00:00");
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+function hij(d){try{return fmtH.format(d)}catch(e){return ""}}
+function gre(d){try{return fmtG.format(d)}catch(e){return d.toISOString().slice(0,10)}}
+function weekState(w){const now=new Date();const s=dt(w.d),e=addD(s,w.brk?9:5);if(now>=s&&now<e)return"current";if(now>=e)return"past";return"future"}
+function currentWeek(){const now=new Date();let found=null;for(const w of W){const s=dt(w.d);if(now>=addD(s,-2))found=w}return found||W[0]}
+function weeksOf(id){return W.filter(w=>w.n&&[...(w.sci||[]),...(w.art||[])].some(x=>x.l===id)).map(w=>w.n)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+function quizHTML(qs,prefix){
+  return qs.map((q,i)=>{const opts=shuffle(q.slice(1).map((o,j)=>({o,ok:j===0})));
+    return `<div class="q" data-q><div class="qt">${i+1}. ${esc(q[0])}</div><div class="opts">${opts.map(o=>`<button class="opt" data-ok="${o.ok?1:0}">${esc(o.o)}</button>`).join("")}</div></div>`}).join("")+
+    `<p class="score" data-score aria-live="polite"></p>`;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b)return;
+  const q=b.closest("[data-q]");if(q.dataset.done)return;q.dataset.done=1;
+  b.classList.add(b.dataset.ok==="1"?"right":"wrong");
+  if(b.dataset.ok!=="1")q.querySelector('.opt[data-ok="1"]').classList.add("right");
+  const root=q.parentElement;const all=root.querySelectorAll("[data-q]"),done=root.querySelectorAll("[data-q][data-done]");
+  const right=root.querySelectorAll(".opt.right").length-[...done].filter(d=>d.querySelector(".opt.wrong")).length;
+  const sc=root.querySelector("[data-score]");if(sc&&done.length===all.length)sc.textContent=`النتيجة: ${right} من ${all.length}`;
+});
+
+/* ---------- views ---------- */
+function itemLink(x,sub){
+  if(x.l){const l=L[x.l];return `<a class="item" href="#${x.l}"><span class="k">${x.c?"استكمال":"درس"}</span><span class="t">${esc(l.t)}</span></a>`}
+  if(x.r){return `<a class="item rev" href="#rev-${sub}-${x.r===SCI_ALL||x.r===ART_ALL?"all":x.r.join("_")}"><span class="k">${esc(x.t)}</span><span class="t">${esc(x.r.length>3?"كل دروس "+(x.r===SCI_ALL||x.r===ART_ALL?"الفصل":"الوحدات السابقة"):x.r.map(i=>L[i].t.replace(/ \(.+?\).*/,"")).join("، "))}</span></a>`}
+  return "";
+}
+function nav(cur){
+  const links=[["","الخطة الأسبوعية"],["sci","العلوم"],["art","التربية الفنية"],["bank","بنك الأسئلة"],["tools","أدوات الحصة"]];
+  return `<header class="top"><div><h1>فصلي عن بُعد</h1><div class="meta"><b>${SCHOOL.grade}</b> · ${SCHOOL.term} · ${SCHOOL.year}</div></div>
+  <div class="meta">${SCHOOL.school} · المعلم: <b>${SCHOOL.teacher}</b></div></header>
+  <nav class="nav" aria-label="الأقسام">${links.map(([h,t])=>`<a href="#${h||"home"}" ${cur===h?'aria-current="page"':""}>${t}</a>`).join("")}</nav>`;
+}
+function footer(){return `<footer class="foot"><div>المحتوى مبني على موضوعات كتاب الطالب لمادتي العلوم والتربية الفنية للصف الخامس الابتدائي (الفصل الدراسي الأول) وفق توزيع المنهج المعتمد، مع إثراء معرفي. ارجع إلى الكتاب المدرسي لأرقام الصفحات والأنشطة الرسمية.</div>
+<div>مصادر رسمية: منصة مدرستي <span dir="ltr">schools.madrasati.sa</span> · بوابة عين التعليمية <span dir="ltr">ien.edu.sa</span></div>
+<div>مدير المدرسة: ${SCHOOL.principal}</div></footer>`}
+
+function home(){
+  const cw=currentWeek();
+  let nowHTML="";
+  if(cw.brk){nowHTML=`<div class="holiday-banner"><b>${cw.brk}</b> — نراكم بعدها بإذن الله.</div>`}
+  else if(cw.exam){nowHTML=`<div class="holiday-banner"><b>الأسبوع ${cw.n}: ${cw.exam}</b> — <a href="#bank">افتح بنك الأسئلة للمراجعة</a></div>`}
+  else{nowHTML=["sci","art"].map(s=>{const x=cw[s].find(i=>i.l)||cw[s][0];const id=x.l;const l=id?L[id]:null;
+    return `<div class="now-card ${s}"><div class="sub">${SUB[s]}</div>${l?`<h3>${esc(l.t)}</h3><div class="unit">${esc(l.unit)}</div>`:`<h3>${esc(x.t)}</h3>`}
+    <div class="acts">${id?`<button class="btn" data-present="${id}">ابدأ العرض</button><a class="btn ghost" href="#${id}">صفحة الدرس</a>`:""}${cw[s].filter(i=>i.r).map(i=>`<a class="btn ghost" href="#rev-${s}-${i.r===SCI_ALL||i.r===ART_ALL?"all":i.r.join("_")}">${esc(i.t)}</a>`).join("")}</div></div>`}).join("")}
+  const s=dt(cw.d);
+  const rows=W.map(w=>{const st=weekState(w);const s=dt(w.d),e=addD(s,w.brk?4:4);
+    const lab=`<div class="wk-label"><b>${w.n?"الأسبوع "+w.n:"إجازة"}</b><small>${gre(s)} – ${gre(e)}</small><small>${hij(s)}</small></div>`;
+    if(w.brk)return `<div class="week break ${st}" id="wk-b${w.d}">${lab}<div class="cell"><b>${w.brk}</b></div></div>`;
+    if(w.exam)return `<div class="week exam ${st}" id="wk-${w.n}">${lab}<div class="cell"><b>${w.exam}</b><a class="item rev" href="#bank" style="border-color:var(--gold)"><span class="k" style="color:var(--gold)">مراجعة</span><span class="t">بنك أسئلة المادتين</span></a></div></div>`;
+    return `<div class="week ${st}" id="wk-${w.n}">${lab}${["sci","art"].map(sub=>`<div class="cell ${sub}"><span class="tag" hidden>${SUB[sub]}</span>${w.tag&&w.tag[sub]?`<span class="note-pill">${w.tag[sub]}</span>`:""}${w[sub].map(x=>itemLink(x,sub)).join("")}${w.note&&sub==="sci"?`<span class="note-pill">${w.note}</span>`:""}</div>`).join("")}</div>`}).join("");
+  return nav("")+`<section class="now"><div class="now-head"><h2>${cw.n?"هذا الأسبوع: الأسبوع "+cw.n:"الآن"}</h2><span>${gre(s)} · ${hij(s)}</span></div>${nowHTML}</section>
+  <section><div class="colhead"><span></span><span>العلوم</span><span>التربية الفنية</span></div><div class="weeks" style="margin-top:8px">${rows}</div></section>`+footer();
+}
+function subjectIndex(sub){
+  const units={};for(const id in L){if(L[id].s!==sub)continue;(units[L[id].unit]=units[L[id].unit]||[]).push(id)}
+  return nav(sub)+`<div class="${sub}"><div class="lhead"><h2>${SUB[sub]}</h2><span class="unit">${Object.keys(units).length} وحدات · ${Object.values(units).flat().length} درساً</span></div>
+  <div class="units">${Object.entries(units).map(([u,ids])=>`<div class="unit-block"><h3>${esc(u)}</h3><div class="lesson-list">${ids.map(id=>`<a class="lesson-card" href="#${id}"><b>${esc(L[id].t)}</b><small>الأسبوع ${weeksOf(id).join("، ")}</small></a>`).join("")}</div></div>`).join("")}</div></div>`+footer();
+}
+function lessonPage(id){
+  const l=L[id],sub=l.s;
+  const sec=(i,h,body)=>`<section class="sec" id="${i}"><h3>${h}</h3>${body}</section>`;
+  return nav(sub)+`<div class="${sub}"><div class="crumb"><a href="#${sub}">${SUB[sub]}</a> / ${esc(l.unit)}</div>
+  <div class="lhead"><div><div class="unit">${esc(l.unit)} · الأسبوع ${weeksOf(id).join("، ")}</div><h2>${esc(l.t)}</h2></div><button class="btn" data-present="${id}">ابدأ العرض للطلاب</button></div>
+  <div class="layout"><div style="min-width:0">
+  ${sec("s-obj","أهداف الدرس",`<div class="box"><p style="margin:0 0 6px">في نهاية الدرس يُتوقع من الطالب أن:</p><ul class="obj">${l.obj.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>`)}
+  ${sec("s-warm","التهيئة (أتهيأ)",`<div class="box">${esc(l.warm)}</div>`)}
+  ${sec("s-body","الشرح",l.slides.map(s=>`<div class="box sb"><h4>${esc(s.h)}</h4>${s.b}</div>`).join(""))}
+  ${sec("s-vocab","المفردات",`<div class="vocab">${l.vocab.map(v=>`<div><b>${esc(v[0])}</b>${esc(v[1])}</div>`).join("")}</div>`)}
+  ${sec("s-act","النشاط",`<div class="box"><h4>${esc(l.act.t)}</h4><ol style="margin:0;padding-inline-start:22px">${l.act.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`)}
+  ${sec("s-quiz","التقويم",`<div class="box">${quizHTML(l.quiz)}</div>`)}
+  ${sec("s-hw","الواجب",`<div class="box">${esc(l.hw)}</div>`)}
+  ${sec("s-enr","الإثراء",`<div class="box sb"><h4>${esc(l.enr.h)}</h4>${l.enr.b}</div>`)}
+  </div><aside class="side"><div class="box toc"><b>محتويات الدرس</b>${[["s-obj","الأهداف"],["s-warm","التهيئة"],["s-body","الشرح"],["s-vocab","المفردات"],["s-act","النشاط"],["s-quiz","التقويم"],["s-hw","الواجب"],["s-enr","الإثراء"]].map(([a,t])=>`<a href="#${id}" data-jump="${a}">${t}</a>`).join("")}</div>
+  <div class="box"><b>توزيع مقترح للحصة (45 د)</b><br>تهيئة 5 د · شرح 15 د · نشاط 12 د · تقويم 8 د · واجب وإثراء 5 د</div></aside></div></div>`+footer();
+}
+function reviewPage(key){
+  const [_,sub,list]=key.split(/^rev-(sci|art)-/);const ids=list==="all"?(sub==="sci"?SCI_ALL:ART_ALL):list.split("_");
+  const qs=ids.flatMap(i=>L[i].quiz);const vocab=ids.flatMap(i=>L[i].vocab);
+  return nav(sub)+`<div class="${sub}"><div class="crumb"><a href="#${sub}">${SUB[sub]}</a> / مراجعة</div><div class="lhead"><div><div class="unit">${list==="all"?"مراجعة عامة":"مراجعة"}</div><h2>${ids.map(i=>esc(L[i].t)).join(" · ")}</h2></div><button class="btn" data-present="${key}">ابدأ عرض المراجعة</button></div>
+  <section class="sec"><h3>أهم المفردات</h3><div class="vocab">${vocab.map(v=>`<div><b>${esc(v[0])}</b>${esc(v[1])}</div>`).join("")}</div></section>
+  <section class="sec"><h3>أسئلة المراجعة (${qs.length})</h3><div class="box">${quizHTML(qs)}</div></section></div>`+footer();
+}
+function bank(){
+  return nav("bank")+`<div class="lhead"><h2>بنك الأسئلة</h2><span class="unit" style="color:var(--muted)">لمراجعة الاختبارات الشفهية والنهائية</span></div>
+  <div class="tools"><div class="box sci"><h4 style="color:var(--sci)">العلوم</h4><p>${SCI_ALL.reduce((n,i)=>n+L[i].quiz.length,0)} سؤالاً من ${SCI_ALL.length} درساً</p><div class="acts" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#rev-sci-all">كل الأسئلة</a><button class="btn ghost" data-present="rnd-sci">عرض 10 أسئلة عشوائية</button></div></div>
+  <div class="box art"><h4 style="color:var(--art)">التربية الفنية</h4><p>${ART_ALL.reduce((n,i)=>n+L[i].quiz.length,0)} سؤالاً من ${ART_ALL.length} درساً</p><div class="acts" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#rev-art-all">كل الأسئلة</a><button class="btn ghost" data-present="rnd-art">عرض 10 أسئلة عشوائية</button></div></div>
+  <div class="box"><h4>الاختبار الشفهي</h4><p>استخدم «اختر طالباً» من أدوات الحصة ثم اعرض سؤالاً عشوائياً، واطلب من الطالب الإجابة بصوته قبل كشف الخيارات.</p></div></div>`+footer();
+}
+function tools(){
+  return nav("tools")+`<div class="lhead"><h2>أدوات الحصة</h2></div><div class="tools">
+  <div class="box"><h4>المؤقت</h4><div class="clock" id="clk">05:00</div><div class="row-btns">${[1,3,5,10].map(m=>`<button class="chip" data-tset="${m}">${m} د</button>`).join("")}<button class="chip" data-tgo>تشغيل / إيقاف</button></div></div>
+  <div class="box"><h4>اختر طالباً عشوائياً</h4><label for="names" style="font-size:.9rem;color:var(--muted)">اكتب أسماء الطلاب، كل اسم في سطر (تُحفظ على جهازك فقط)</label><textarea id="names" rows="6" placeholder="أحمد&#10;خالد&#10;فيصل"></textarea><div class="picked" id="picked">—</div><div class="row-btns"><button class="btn" data-pick>اختر</button></div></div>
+  <div class="box"><h4>ضوابط الحصة الافتراضية</h4><ul class="obj"><li>الدخول في الوقت باسم الطالب الحقيقي عبر منصة مدرستي.</li><li>إغلاق الميكروفون إلا عند الإذن، واستخدام «رفع اليد».</li><li>الكاميرا وفق تعليمات المدرسة.</li><li>الاحترام في المحادثة الكتابية.</li><li>يُمنع تصوير الحصة أو نشرها.</li><li>تسليم الواجبات على المنصة في موعدها.</li></ul></div>
+  <div class="box"><h4>اختصارات العرض</h4><ul class="obj"><li>← أو المسافة: الشريحة التالية</li><li>→ : الشريحة السابقة</li><li>F : ملء الشاشة</li><li>Esc : إنهاء العرض</li></ul><p style="margin:6px 0 0">شارك نافذة المتصفح في منصة مدرستي أو Teams ثم اضغط «ابدأ العرض».</p></div></div>`+footer();
+}
+
+/* ---------- timer & picker (shared) ---------- */
+let tLeft=300,tRun=null;
+function tShow(){const m=String(Math.floor(tLeft/60)).padStart(2,"0"),s=String(tLeft%60).padStart(2,"0");document.querySelectorAll("#clk,.mini-clock").forEach(e=>e.textContent=`${m}:${s}`)}
+function tToggle(){if(tRun){clearInterval(tRun);tRun=null;return}tRun=setInterval(()=>{if(tLeft>0){tLeft--;tShow()}else{clearInterval(tRun);tRun=null}},1000)}
+function names(){const t=$("#names");const raw=t?t.value:(store("names")||"");return raw.split(/\n+/).map(s=>s.trim()).filter(Boolean)}
+function pick(target){const n=names();const el=target;if(!n.length){el.textContent="أضف الأسماء في أدوات الحصة";return}let k=0;const iv=setInterval(()=>{el.textContent=n[Math.floor(Math.random()*n.length)];if(++k>12)clearInterval(iv)},70)}
+document.addEventListener("click",e=>{
+  const t=e.target;
+  if(t.closest("[data-tset]")){tLeft=+t.closest("[data-tset]").dataset.tset*60;tShow()}
+  if(t.closest("[data-tgo]"))tToggle();
+  if(t.closest("[data-pick]"))pick($("#picked"));
+  const p=t.closest("[data-present]");if(p)present(p.dataset.present);
+  const j=t.closest("[data-jump]");if(j){e.preventDefault();const el=document.getElementById(j.dataset.jump);if(el)el.scrollIntoView({behavior:"smooth"})}
+});
+document.addEventListener("input",e=>{if(e.target.id==="names")store("names",e.target.value)});
+
+/* ---------- presentation ---------- */
+let deck=[],di=0,deckSub="sci";
+function buildDeck(key){
+  const S=[];
+  if(key.startsWith("rnd-")||key.startsWith("rev-")){
+    let sub,ids,title;
+    if(key.startsWith("rnd-")){sub=key.slice(4);ids=sub==="sci"?SCI_ALL:ART_ALL;title="مراجعة عشوائية"}
+    else{const m=key.match(/^rev-(sci|art)-(.+)$/);sub=m[1];ids=m[2]==="all"?(sub==="sci"?SCI_ALL:ART_ALL):m[2].split("_");title=m[2]==="all"?"مراجعة عامة":"مراجعة"}
+    let qs=ids.flatMap(i=>L[i].quiz);if(key.startsWith("rnd-"))qs=shuffle(qs).slice(0,10);
+    S.push({title:1,k:SUB[sub],h:title,b:`<p>${qs.length} سؤالاً</p>`});
+    if(!key.startsWith("rnd-"))S.push({k:"المفردات",h:"أهم المفردات",b:`<div class="vocab">${ids.flatMap(i=>L[i].vocab).slice(0,12).map(v=>`<div><b>${esc(v[0])}</b>${esc(v[1])}</div>`).join("")}</div>`});
+    qs.forEach((q,i)=>S.push({k:`سؤال ${i+1} من ${qs.length}`,h:"",b:`<div class="sb">${quizHTML([q]).replace('<p class="score" data-score aria-live="polite"></p>',"")}</div>`}));
+    S.push({title:1,k:SUB[sub],h:"أحسنتم",b:"<p>انتهت المراجعة</p>"});
+    return {sub,S};
+  }
+  const l=L[key];
+  S.push({title:1,k:`${SUB[l.s]} · ${l.unit}`,h:l.t,b:`<p>${SCHOOL.grade} · ${SCHOOL.school}</p>`});
+  S.push({k:"أهداف الدرس",h:"في نهاية الدرس سأكون قادراً على",b:`<ul>${l.obj.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`});
+  S.push({k:"أتهيأ",h:"فكّر وشارك",b:`<p style="font-size:1.2em">${esc(l.warm)}</p>`});
+  l.slides.forEach((s,i)=>S.push({k:`الشرح ${i+1}/${l.slides.length}`,h:s.h,b:`<div class="sb">${s.b}</div>`}));
+  S.push({k:"المفردات",h:"مفردات الدرس",b:`<div class="vocab">${l.vocab.map(v=>`<div><b>${esc(v[0])}</b>${esc(v[1])}</div>`).join("")}</div>`});
+  S.push({k:"النشاط",h:l.act.t,b:`<ol>${l.act.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`});
+  l.quiz.forEach((q,i)=>S.push({k:`التقويم: سؤال ${i+1} من ${l.quiz.length}`,h:"",b:`<div class="sb">${quizHTML([q]).replace('<p class="score" data-score aria-live="polite"></p>',"")}</div>`}));
+  S.push({k:"الواجب",h:"الواجب المنزلي",b:`<p style="font-size:1.15em">${esc(l.hw)}</p><p style="color:var(--muted)">يُسلَّم على منصة مدرستي.</p>`});
+  S.push({k:"إثراء",h:l.enr.h.replace(/^إثراء:\s*/,""),b:`<div class="sb">${l.enr.b}</div>`});
+  S.push({title:1,k:SUB[l.s],h:"شكراً لكم",b:"<p>نلقاكم في الحصة القادمة بإذن الله</p>"});
+  return {sub:l.s,S};
+}
+function present(key){
+  const d=buildDeck(key);deck=d.S;deckSub=d.sub;di=0;
+  const st=$("#stage");st.className="stage "+deckSub;st.hidden=false;document.body.style.overflow="hidden";renderSlide();
+}
+function renderSlide(){
+  const st=$("#stage"),s=deck[di];
+  st.innerHTML=`<div class="prog"><div style="width:${(di+1)/deck.length*100}%"></div></div>
+  <div class="stage-top"><span>${SUB[deckSub]}</span><span>${di+1} / ${deck.length}</span></div>
+  <div class="stage-main"><div class="slide ${s.title?"title-slide":""}">${s.k?`<div class="kicker">${esc(s.k)}</div>`:""}${s.h?`<h2>${esc(s.h)}</h2>`:""}${s.b}</div></div>
+  <div class="stage-bar"><button class="sbtn" data-sx="prev">السابق</button><button class="sbtn main" data-sx="next">التالي</button>
+  <span class="sbtn mini-clock" data-sx="timer" role="button" tabindex="0" title="تشغيل/إيقاف المؤقت"></span>${[1,3,5].map(m=>`<button class="sbtn" data-tset="${m}">${m}د</button>`).join("")}
+  <button class="sbtn" data-sx="pick">اختر طالباً</button><button class="sbtn" data-sx="fs">ملء الشاشة</button><button class="sbtn" data-sx="close">إنهاء</button></div>`;
+  tShow();
+}
+function go(n){di=Math.max(0,Math.min(deck.length-1,di+n));renderSlide()}
+function closeStage(){$("#stage").hidden=true;document.body.style.overflow="";try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+function fs(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+$("#stage").addEventListener("click",e=>{
+  const b=e.target.closest("[data-sx]");if(!b)return;const a=b.dataset.sx;
+  if(a==="next")go(1);if(a==="prev")go(-1);if(a==="close")closeStage();if(a==="fs")fs();if(a==="timer")tToggle();
+  if(a==="pick"){let pop=$(".picker-pop");if(pop){pop.remove();return}pop=document.createElement("div");pop.className="picker-pop";pop.innerHTML=`<div class="picked">—</div><button class="sbtn main" data-sx="pick2">اختر مرة أخرى</button>`;$("#stage").appendChild(pop);pick($(".picker-pop .picked"))}
+  if(a==="pick2")pick($(".picker-pop .picked"));
+});
+document.addEventListener("keydown",e=>{
+  if($("#stage").hidden)return;
+  if(e.key==="ArrowLeft"||e.key===" "||e.key==="PageDown"){e.preventDefault();go(1)}
+  else if(e.key==="ArrowRight"||e.key==="PageUp"){e.preventDefault();go(-1)}
+  else if(e.key==="Escape")closeStage();else if(e.key==="f"||e.key==="F")fs();
+});
+
+/* ---------- router ---------- */
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));let html;
+  if(L[h])html=lessonPage(h);
+  else if(/^rev-(sci|art)-/.test(h))html=reviewPage(h);
+  else if(h==="sci"||h==="art")html=subjectIndex(h);
+  else if(h==="bank")html=bank();
+  else if(h==="tools")html=tools();
+  else html=home();
+  $("#app").innerHTML=html;
+  const t=$("#names");if(t)t.value=store("names")||"";tShow();
+  if(!h||h==="home"){const c=$(".week.current");if(c&&location.hash)c.scrollIntoView({block:"center"})}else window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);route();
+</script>
+
+</body></html>
