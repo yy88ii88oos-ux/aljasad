@@ -2,6 +2,8 @@
 
 ## مكان كل شيء
 - الموقع المنشور: https://claude.ai/artifact/8cz5rBk5FsSDG73W1uHG34 (حدّثه بالنشر على هذا الرابط نفسه، بعد قراءته أولاً بـ action: read).
+- الرابط العام (بدون Claude): https://fasli-1u4.pages.dev — مشروع Cloudflare Pages اسمه fasli (رفع مباشر Direct Upload، ليس مربوطاً بـ Git). لا تستخدم GitHub Pages ولا Netlify (اسم حساب GitHub لا يجب أن يظهر في الرابط، ورصيد Netlify انتهى).
+  طريقة التحديث: من متصفح تطبيق Claude على لابتوب المعلم (Cloudflare مسجّل الدخول فيه): dash.cloudflare.com/<account>/pages/view/fasli/deployments/new ← Production ← حقن الملفات بـ JavaScript: fetch من raw.githubusercontent.com/yy88ii88oos-ux/aljasad/<SHA الكامل>/ (index.html و book/*.jpg) ← File بنوع صحيح (text/html / image/jpeg) مع webkitRelativePath='fasli/<path>' ← DataTransfer ← input[webkitdirectory] + change ← Save and deploy. ملاحظة: Cloudflare يعيد استخدام الملف المطابق بالمحتوى، فإن ظهر index.html كنص عادي غيّر محتواه قليلاً.
 - المستودع: yy88ii88oos-ux/aljasad، الفرع: claude/kind-darwin-tqb15n
 - مصدر الصفحة: site/body.html (ملف واحد؛ يُنشر كما هو كـ Artifact).
 - index.html = نفس الملف مغلفاً بـ doctype للفتح المحلي. أعد توليده بعد كل تعديل:
