@@ -2,7 +2,6 @@
 
 ## مكان كل شيء
 - الموقع المنشور: https://claude.ai/artifact/8cz5rBk5FsSDG73W1uHG34 (حدّثه بالنشر على هذا الرابط نفسه، بعد قراءته أولاً بـ action: read).
-- رابط عام بدون Claude (GitHub Pages): https://yy88ii88oos-ux.github.io/aljasad/fasli/ — من الفرع gh-pages، المجلد fasli/ (index.html مع <title> + book/). حدّثه بعد كل تعديل بنسخ index.html وbook/ إليه. جذر gh-pages هو موقع التشريح 3D (يُنشر من فرع claude/al-jasad-3d-anatomy-lcsk39 بـ keep_files: true حتى لا يمسح fasli/).
 - المستودع: yy88ii88oos-ux/aljasad، الفرع: claude/kind-darwin-tqb15n
 - مصدر الصفحة: site/body.html (ملف واحد؛ يُنشر كما هو كـ Artifact).
 - index.html = نفس الملف مغلفاً بـ doctype للفتح المحلي. أعد توليده بعد كل تعديل:
