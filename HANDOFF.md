@@ -6,7 +6,7 @@
 - المستودع: yy88ii88oos-ux/aljasad، الفرع: claude/kind-darwin-tqb15n
 - مصدر الصفحة: site/body.html (ملف واحد؛ يُنشر كما هو كـ Artifact).
 - index.html = نفس الملف مغلفاً بـ doctype للفتح المحلي. أعد توليده بعد كل تعديل:
-  { printf '<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>\n'; cat site/body.html; printf '\n</body></html>\n'; } > index.html
+  { printf '<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>فصلي عن بُعد</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>\n'; cat site/body.html; printf '\n</body></html>\n'; } > index.html
 
 ## المواد (مفاتيحها في الكود)
 - sci العلوم والـ art التربية الفنية: الصف الخامس الابتدائي.
