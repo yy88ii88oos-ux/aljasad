@@ -144,6 +144,7 @@ table.tbl{border-collapse:collapse;width:100%;min-width:420px;font-size:.95em}
 .rep .strip2{display:flex;flex-direction:column;gap:2px;background:var(--cs);padding:4px;border-radius:6px}
 .rep .strip2>div{display:flex;gap:2px}
 
+.pages{margin:14px 0;border:1px solid #ccc;border-radius:10px;background:#fff}.pages summary{cursor:pointer;padding:12px 14px;font-weight:700;min-height:44px}.pages figure{margin:0 0 14px;text-align:center}.pages img{width:100%;max-width:820px;height:auto;display:block;margin:auto;border-top:1px solid #eee}.pages figcaption{font-size:.85rem;color:#555;padding:4px}
 .book{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:.85rem}
 .book span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--surface)}
 .book .bk-p{background:var(--c,var(--blue));color:#fff;border-color:transparent;font-weight:700}
@@ -739,6 +740,9 @@ let BOOK={
 };
 const BOOKREV={"sci-plants":["مراجعة الفصل الأول ونموذج الاختبار","50–53"],"sci-lifecycle":["مراجعة الفصل الثاني ونموذج الاختبار","77–81"],"sci-adapt":["مراجعة الفصل الثالث ونموذج الاختبار","108–111"],"sci-changes2":["مراجعة الفصل الرابع ونموذج الاختبار","137–141"],"sci-processes":["مراجعة الفصل الخامس ونموذج الاختبار","168–171"],"sci-water":["مراجعة الفصل السادس ونموذج الاختبار","193–196"]};
 
+const BOOKIMG={};const _pg=(pre,a,b)=>Array.from({length:b-a+1},(_,i)=>[`book/${pre}-${a+i}.jpg`,a+i]);
+BOOKIMG["sci-energy1"]=BOOKIMG["sci-energy2"]=_pg("sci",174,181);
+const bookImgs=id=>{const g=BOOKIMG[id];if(!g)return "";return `<details class="pages"><summary>صفحات كتاب الطالب (${g.length} صفحات) — اضغط للعرض</summary>${g.map(([src,n])=>`<figure><img src="${src}" alt="صفحة ${n}" loading="lazy"><figcaption>ص ${n}</figcaption></figure>`).join("")}</details>`};
 const bookChip=id=>{const b=BOOK[id];if(!b)return "";return `<div class="book"><span class="bk-p">كتاب الطالب · ص ${b[1]}</span><span>${esc(b[0])}</span>${(b[2]||[]).map(x=>`<span class="bk-x">${esc(x[0])} · ص ${x[1]}</span>`).join("")}</div>`};
 const bookRev=ids=>{const r=ids.filter(i=>BOOKREV[i]).map(i=>BOOKREV[i]);return r.length?`<div class="book">${r.map(x=>`<span class="bk-p">${esc(x[0])} · ص ${x[1]}</span>`).join("")}</div>`:""};
 /* ---------- weeks ---------- */
@@ -1111,6 +1115,7 @@ function lessonPage(id){
   const l=L[id],sub=l.s;
   const sec=(h,body)=>`<section class="sec"><h3>${h}</h3>${body}</section>`;
   return nav(sub)+`<div class="${sub}"><div class="lhead"><div><div class="unit">${SUB[sub]} · ${esc(l.unit)} · الأسبوع ${weeksOf(id).join("، ")}</div><h2>${esc(l.t)}</h2>${bookChip(id)}</div><button class="btn" data-present="${id}">ابدأ العرض للطلاب</button></div>
+  ${bookImgs(id)}
   ${sec("أهداف الدرس",`<div class="box"><ul class="obj">${l.obj.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>`)}
   ${sec("التهيئة",`<div class="box">${esc(l.warm)}</div>`)}
   ${sec("الشرح",l.slides.map(s=>`<div class="box sb"><h4>${esc(s.h)}</h4>${s.b}</div>`).join(""))}
