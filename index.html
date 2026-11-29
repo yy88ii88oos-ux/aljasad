@@ -146,6 +146,13 @@ table.tbl{border-collapse:collapse;width:100%;min-width:420px;font-size:.95em}
 .rep .strip2{display:flex;flex-direction:column;gap:2px;background:var(--cs);padding:4px;border-radius:6px}
 .rep .strip2>div{display:flex;gap:2px}
 
+.book{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:.85rem}
+.book span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--surface)}
+.book .bk-p{background:var(--c,var(--blue));color:#fff;border-color:transparent;font-weight:700}
+.stage .book span{background:transparent}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--c,var(--blue));background:var(--c,var(--blue));color:#fff;padding:8px 16px;border-radius:8px;font-weight:700;font-size:.95rem;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--c,var(--blue))}
 /* quiz */
 .q{margin-bottom:14px}
 .q .qt{font-weight:600;margin-bottom:6px}
@@ -711,6 +718,30 @@ const att=(id,i,f)=>{L[id].slides[i].b=FIG[f]+L[id].slides[i].b};
 att("sci-scientist",5,"lab");att("sci-plants",2,"plant");att("sci-plants",3,"photo");att("sci-lifecycle",1,"flower");
 att("sci-energy2",0,"energy");att("art-tawriq",1,"spiral");att("art-stencil",1,"stencil");att("art-slabs",2,"box");
 
+
+/* ---------- صفحات كتاب الطالب (العلوم 5 - الجزء الأول، طبعة 1448) ---------- */
+const BOOK={
+"sci-scientist":["أعمل كالعلماء: الطريقة العلمية، المهارات العلمية","9–19"],
+"sci-safety":["تعليمات السلامة","20–21"],
+"sci-classify":["الفصل الأول – الدرس الأول: تصنيف المخلوقات الحية","24–37",[["كتابة علمية: حياة فأر الخلد تحت الأرض","36"]]],
+"sci-plants":["الفصل الأول – الدرس الثاني: النباتات","38–49",[["قراءة علمية: توفير الماء على طريقة نبات الصبار","48"]]],
+"sci-repro":["الفصل الثاني – الدرس الأول: التكاثر","56–65",[["العلوم والرياضيات: تكاثر البكتيريا","64"]]],
+"sci-lifecycle":["الفصل الثاني – الدرس الثاني: دورات الحياة","66–76",[["التركيز على المهارات: الملاحظة","76"]]],
+"sci-relations":["الفصل الثالث – الدرس الأول: العلاقات في الأنظمة البيئية","84–95",[["كتابة علمية: من حكايات الصحراء: الثعبان والجربوع","94"]]],
+"sci-adapt":["الفصل الثالث – الدرس الثاني: التكيف والبقاء","96–107",[["قراءة علمية: أشجار القرم","106"]]],
+"sci-cycles":["الفصل الرابع – الدرس الأول: الدورات في الأنظمة البيئية","114–125",[["أعمل كالعلماء: كيف ينتقل الماء داخل النبات وخارجه","124"]]],
+"sci-changes1":["الفصل الرابع – الدرس الثاني: التغيرات في الأنظمة البيئية","126–136"],
+"sci-changes2":["الفصل الرابع – الدرس الثاني: التغيرات في الأنظمة البيئية","126–136",[["كتابة علمية: المها العربي","136"]]],
+"sci-landforms":["الفصل الخامس – الدرس الأول: معالم سطح الأرض","144–153",[["كتابة علمية: القارات العملاقة","153"]]],
+"sci-processes":["الفصل الخامس – الدرس الثاني: العمليات المؤثرة في سطح الأرض","154–167",[["أعمل كالعلماء: كيف تساعد البراكين على تشكيل الجزر؟","166"]]],
+"sci-energy1":["الفصل السادس – الدرس الأول: مصادر الطاقة","174–181"],
+"sci-energy2":["الفصل السادس – الدرس الأول: مصادر الطاقة","174–181",[["مهن علمية: الجيولوجي، فني حفر الآبار","181"]]],
+"sci-air":["الفصل السادس – الدرس الثاني: الهواء والماء","182–192"],
+"sci-water":["الفصل السادس – الدرس الثاني: الهواء والماء","182–192",[["العلوم والرياضيات: الماء على الأرض","192"]]],
+};
+const BOOKREV={"sci-plants":["مراجعة الفصل الأول ونموذج الاختبار","50–53"],"sci-lifecycle":["مراجعة الفصل الثاني ونموذج الاختبار","77–81"],"sci-adapt":["مراجعة الفصل الثالث ونموذج الاختبار","108–111"],"sci-changes2":["مراجعة الفصل الرابع ونموذج الاختبار","137–141"],"sci-processes":["مراجعة الفصل الخامس ونموذج الاختبار","168–171"],"sci-water":["مراجعة الفصل السادس ونموذج الاختبار","193–196"]};
+const bookChip=id=>{const b=BOOK[id];if(!b)return "";return `<div class="book"><span class="bk-p">كتاب الطالب · ص ${b[1]}</span><span>${esc(b[0])}</span>${(b[2]||[]).map(x=>`<span class="bk-x">${esc(x[0])} · ص ${x[1]}</span>`).join("")}</div>`};
+const bookRev=ids=>{const r=ids.filter(i=>BOOKREV[i]).map(i=>BOOKREV[i]);return r.length?`<div class="book">${r.map(x=>`<span class="bk-p">${esc(x[0])} · ص ${x[1]}</span>`).join("")}</div>`:""};
 /* ---------- weeks ---------- */
 const lsn=(id)=>({l:id}), cont=(id)=>({l:id,c:1}), rev=(ids,t)=>({r:ids,t:t||"مراجعة"});
 const ALL=s=>Object.keys(L).filter(k=>L[k].s===s);
@@ -1057,7 +1088,7 @@ function plan(sub){
 function lessonPage(id){
   const l=L[id],sub=l.s;
   const sec=(h,body)=>`<section class="sec"><h3>${h}</h3>${body}</section>`;
-  return nav(sub)+`<div class="${sub}"><div class="lhead"><div><div class="unit">${SUB[sub]} · ${esc(l.unit)} · الأسبوع ${weeksOf(id).join("، ")}</div><h2>${esc(l.t)}</h2></div><button class="btn" data-present="${id}">ابدأ العرض للطلاب</button></div>
+  return nav(sub)+`<div class="${sub}"><div class="lhead"><div><div class="unit">${SUB[sub]} · ${esc(l.unit)} · الأسبوع ${weeksOf(id).join("، ")}</div><h2>${esc(l.t)}</h2>${bookChip(id)}</div><button class="btn" data-present="${id}">ابدأ العرض للطلاب</button></div>
   ${sec("أهداف الدرس",`<div class="box"><ul class="obj">${l.obj.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>`)}
   ${sec("التهيئة",`<div class="box">${esc(l.warm)}</div>`)}
   ${sec("الشرح",l.slides.map(s=>`<div class="box sb"><h4>${esc(s.h)}</h4>${s.b}</div>`).join(""))}
@@ -1070,7 +1101,7 @@ function lessonPage(id){
 function reviewPage(key){
   const [_,sub,list]=key.split(/^rev-(sci|art|soc|life)-/);const ids=list==="all"?ALL(sub):list.split("_");
   const qs=ids.flatMap(i=>L[i].quiz);const vocab=ids.flatMap(i=>L[i].vocab);
-  return nav(sub)+`<div class="${sub}"><div class="crumb"><a href="#${sub}">${SUB[sub]}</a> / مراجعة</div><div class="lhead"><div><div class="unit">${list==="all"?"مراجعة عامة":"مراجعة"}</div><h2>${ids.map(i=>esc(L[i].t)).join(" · ")}</h2></div><button class="btn" data-present="${key}">ابدأ عرض المراجعة</button></div>
+  return nav(sub)+`<div class="${sub}"><div class="crumb"><a href="#${sub}">${SUB[sub]}</a> / مراجعة</div><div class="lhead"><div><div class="unit">${list==="all"?"مراجعة عامة":"مراجعة"}</div><h2>${ids.map(i=>esc(L[i].t)).join(" · ")}</h2>${bookRev(ids)}</div><button class="btn" data-present="${key}">ابدأ عرض المراجعة</button></div>
   <section class="sec"><h3>أهم المفردات</h3><div class="vocab">${vocab.map(v=>`<div><b>${esc(v[0])}</b>${esc(v[1])}</div>`).join("")}</div></section>
   <section class="sec"><h3>أسئلة المراجعة (${qs.length})</h3><div class="box">${quizHTML(qs)}</div></section></div>`+footer();
 }
@@ -1117,14 +1148,14 @@ function buildDeck(key){
     return {sub,S};
   }
   const l=L[key];
-  S.push({title:1,k:`${SUB[l.s]} · ${l.unit}`,h:l.t,b:`<p>${GRADE[l.s]} · ${SCHOOL.school}</p>`});
+  S.push({title:1,k:`${SUB[l.s]} · ${l.unit}`,h:l.t,b:`<p>${GRADE[l.s]} · ${SCHOOL.school}</p>${BOOK[key]?`<p class="kicker">كتاب الطالب ص ${BOOK[key][1]}</p>`:""}`});
   S.push({k:"أهداف الدرس",h:"في نهاية الدرس سأكون قادراً على",b:`<ul>${l.obj.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`});
   S.push({k:"أتهيأ",h:"فكّر وشارك",b:`<p style="font-size:1.2em">${esc(l.warm)}</p>`});
   l.slides.forEach((s,i)=>S.push({k:`الشرح ${i+1}/${l.slides.length}`,h:s.h,b:`<div class="sb">${s.b}</div>`}));
   S.push({k:"المفردات",h:"مفردات الدرس",b:`<div class="vocab">${l.vocab.map(v=>`<div><b>${esc(v[0])}</b>${esc(v[1])}</div>`).join("")}</div>`});
   S.push({k:"النشاط",h:l.act.t,b:`<ol>${l.act.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`});
   l.quiz.forEach((q,i)=>S.push({k:`التقويم: سؤال ${i+1} من ${l.quiz.length}`,h:"",b:`<div class="sb">${quizHTML([q]).replace('<p class="score" data-score aria-live="polite"></p>',"")}</div>`}));
-  S.push({k:"الواجب",h:"الواجب المنزلي",b:`<p style="font-size:1.15em">${esc(l.hw)}</p><p style="color:var(--muted)">يُسلَّم على منصة مدرستي.</p>`});
+  S.push({k:"الواجب",h:"الواجب المنزلي",b:`<p style="font-size:1.15em">${esc(l.hw)}</p>${BOOK[key]?`<p>وراجع في كتابك الصفحات ${BOOK[key][1]}.</p>`:""}<p style="color:var(--muted)">يُسلَّم على منصة مدرستي.</p>`});
   S.push({k:"إثراء",h:l.enr.h.replace(/^إثراء:\s*/,""),b:`<div class="sb">${l.enr.b}</div>`});
   S.push({title:1,k:SUB[l.s],h:"شكراً لكم",b:"<p>نلقاكم في الحصة القادمة بإذن الله</p>"});
   return {sub:l.s,S};
