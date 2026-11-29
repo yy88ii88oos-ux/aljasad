@@ -3,11 +3,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap">
 <style>
-/* Layout: يومية معلّم — شريط أسابيع زمني على اليمين، المادتان متجاورتان في كل أسبوع، ومسرح عرض بملء الشاشة للحصة عن بعد */
+/* Layout: ورقة توزيع المنهج — شبكة أسابيع 6 أعمدة بترويسات زرقاء؛ الضغط على الدرس يفتح شرحه، ومسرح عرض للحصة */
 :root{
   --bg:#F2F5F9; --surface:#FFFFFF; --ink:#132033; --muted:#566377; --line:#D6DEE8;
   --sci:#0D7A6B; --sci-soft:#DCF0EB; --art:#9C3566; --art-soft:#F5E0EA;
   --gold:#B97C0B; --gold-soft:#FBF0D9; --ok:#1E8A4C; --bad:#C2362F;
+  --blue:#2357C6; --blue2:#3E78E0; --blue-soft:#E9F0FC; --navy:#14306E; --ok-soft:#E3F4EA;
   --stage:#0F1A27; --stage-ink:#F1F5FA; --stage-card:#192838;
   --f-head:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;
   --f-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
@@ -16,12 +17,16 @@
   --bg:#0D131B; --surface:#151F2B; --ink:#E5ECF4; --muted:#9AA8B9; --line:#26364A;
   --sci:#3FC3AE; --sci-soft:#12322D; --art:#E784B3; --art-soft:#3A1C2C;
   --gold:#E6B14A; --gold-soft:#33280F; --ok:#4CC37E; --bad:#F0716A;
-  --stage:#070C12; --stage-ink:#F1F5FA; --stage-card:#132131; color-scheme:dark}}
+  --stage:#070C12; --stage-ink:#F1F5FA; --stage-card:#132131;
+  --blue:#5B8DEB; --blue2:#3E6FD0; --blue-soft:#17243A; --navy:#B9CCF5; --ok-soft:#14301F;
+  color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0D131B; --surface:#151F2B; --ink:#E5ECF4; --muted:#9AA8B9; --line:#26364A;
   --sci:#3FC3AE; --sci-soft:#12322D; --art:#E784B3; --art-soft:#3A1C2C;
   --gold:#E6B14A; --gold-soft:#33280F; --ok:#4CC37E; --bad:#F0716A;
-  --stage:#070C12; --stage-ink:#F1F5FA; --stage-card:#132131; color-scheme:dark}
+  --stage:#070C12; --stage-ink:#F1F5FA; --stage-card:#132131;
+  --blue:#5B8DEB; --blue2:#3E6FD0; --blue-soft:#17243A; --navy:#B9CCF5; --ok-soft:#14301F;
+  color-scheme:dark}
 *{box-sizing:border-box} [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
 #app{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 60px;max-width:1180px;margin:0 auto}
@@ -31,66 +36,44 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .sci{--c:var(--sci);--cs:var(--sci-soft)} .art{--c:var(--art);--cs:var(--art-soft)}
 
-/* header */
-.top{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between;padding-bottom:18px;border-bottom:2px solid var(--ink)}
-.top h1{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:700}
-.top .meta{color:var(--muted);font-size:.93rem}
-.top .meta b{color:var(--ink);font-weight:600}
-.nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 22px}
-.nav a{text-decoration:none;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:500;font-size:.95rem}
-.nav a[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-
-/* this week */
-.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:28px}
-.now-head{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
-.now-head h2{font-size:1.35rem}
-.now-head span{color:var(--muted);font-size:.92rem}
-.now-card{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.now-card .sub{font-size:.82rem;font-weight:600;color:var(--c);letter-spacing:.02em}
-.now-card h3{font-size:1.2rem}
-.now-card .unit{color:var(--muted);font-size:.9rem}
-.now-card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--c,var(--ink));background:var(--c,var(--ink));color:var(--surface);padding:7px 14px;border-radius:8px;font-weight:600;font-size:.93rem;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--c,var(--ink))}
-.holiday-banner{grid-column:1/-1;background:var(--gold-soft);border:1px solid var(--gold);border-radius:10px;padding:14px 18px}
-
-/* weeks */
-.weeks{display:flex;flex-direction:column;gap:10px}
-.week{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch}
-.wk-label{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-variant-numeric:tabular-nums}
-.wk-label b{font-family:var(--f-head);font-size:1.05rem}
-.wk-label small{color:var(--muted);font-size:.72rem;line-height:1.5}
-.week.current .wk-label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.week.current .wk-label small{color:var(--bg);opacity:.8}
-.week.past{opacity:.72}
-.cell{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.cell .tag{font-size:.74rem;font-weight:700;color:var(--c)}
-.item{display:flex;align-items:flex-start;gap:8px;text-decoration:none;padding:6px 8px;border-radius:7px;background:var(--cs);line-height:1.5}
-.item:hover{outline:1px solid var(--c)}
-.item .k{font-size:.72rem;font-weight:700;color:var(--c);white-space:nowrap;padding-top:2px}
-.item .t{font-weight:500;font-size:.94rem}
-.item.rev{background:transparent;border:1px dashed var(--c)}
-.week.break .cell,.week.exam .cell{grid-column:2/4;background:var(--gold-soft);border-color:var(--gold)}
-.week.break .wk-label,.week.exam .wk-label{border-color:var(--gold)}
-.note-pill{font-size:.78rem;background:var(--gold-soft);border:1px solid var(--gold);border-radius:6px;padding:2px 8px;align-self:flex-start}
-.colhead{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(0,1fr);gap:10px;font-family:var(--f-head);font-weight:600;font-size:.95rem;padding:0 2px}
-.colhead span:nth-child(2){color:var(--sci)} .colhead span:nth-child(3){color:var(--art)}
-
-/* subject index */
-.units{display:flex;flex-direction:column;gap:22px}
-.unit-block h3{font-size:1.1rem;color:var(--c);margin-bottom:8px}
-.lesson-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.lesson-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;text-decoration:none;display:flex;flex-direction:column;gap:4px}
-.lesson-card:hover{border-color:var(--c)}
-.lesson-card small{color:var(--muted)}
-
+/* plan sheet — mirrors the printed توزيع المنهج */
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px clamp(10px,2vw,22px)}
+.sheet-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding-bottom:12px;border-bottom:3px solid var(--blue)}
+.sheet-head h1{font-size:clamp(1.4rem,3vw,2rem);color:var(--navy);text-align:center}
+.sheet-head .s2{color:var(--blue);font-weight:600;text-align:center;font-family:var(--f-head)}
+.sheet-head .side-l{font-size:.85rem;color:var(--muted);text-align:left}
+.sheet-head .side-r{font-size:.85rem;color:var(--muted)}
+.info{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;background:var(--blue-soft);border-radius:10px;padding:10px 16px;margin:14px 0;font-weight:600;font-size:.92rem}
+.info span b{color:var(--navy)}
+.switch{display:flex;justify-content:center;gap:0;margin:0 auto 14px;width:max-content;max-width:100%;border:1px solid var(--blue);border-radius:999px;overflow:hidden}
+.switch a{padding:7px 22px;text-decoration:none;font-weight:600;color:var(--blue)}
+.switch a[aria-current]{background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.wk{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:var(--surface);text-align:center;box-shadow:0 1px 2px rgba(20,48,110,.06)}
+.wk-h{background:linear-gradient(180deg,var(--blue2),var(--blue));color:#fff;font-family:var(--f-head);font-weight:700;padding:6px;font-size:.95rem}
+.wk-d{font-size:.72rem;color:var(--blue);padding:6px 6px 2px;line-height:1.6;font-variant-numeric:tabular-nums}
+.wk-b{padding:4px 8px 10px;display:flex;flex-direction:column;gap:6px;flex:1;justify-content:center}
+.ls{display:block;text-decoration:none;color:var(--c);font-weight:600;font-size:.88rem;line-height:1.55;padding:5px 4px;border-radius:6px}
+.ls:hover{background:var(--cs)}
+.ls small{display:block;color:var(--muted);font-weight:500;font-size:.72rem}
+.rv{display:block;text-decoration:none;background:var(--ok-soft);color:var(--ok);font-weight:700;font-size:.85rem;border-radius:6px;padding:4px}
+.tg{background:var(--gold-soft);border:1px solid var(--gold);border-radius:6px;font-size:.72rem;padding:2px 6px}
+.wk.brk{border-color:var(--gold);background:var(--gold-soft)} .wk.brk .wk-h{background:linear-gradient(180deg,#F2A93B,#E07A1F)}
+.wk.exm{border-color:var(--ok);background:var(--ok-soft)}
+.wk.now{outline:3px solid var(--gold);outline-offset:2px}
+.wk.now .wk-h::after{content:" · هذا الأسبوع";font-weight:500;font-size:.8em}
+.sheet-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-size:.88rem;color:var(--muted)}
+.sheet-foot b{color:var(--ink)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.bar a{text-decoration:none;font-weight:600;color:var(--blue)}
 /* lesson page */
 .crumb{font-size:.9rem;color:var(--muted);margin-bottom:6px}
 .crumb a{color:var(--c)}
 .lhead{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;border-bottom:3px solid var(--c);padding-bottom:14px;margin-bottom:22px}
 .lhead h2{font-size:clamp(1.5rem,4vw,2.1rem)}
 .lhead .unit{color:var(--c);font-weight:600}
-.sec{margin-bottom:26px;max-width:860px}
+.sec{margin:0 auto 26px;max-width:900px}
+.lhead{max-width:900px;margin-inline:auto}
 .sec>h3{font-size:1.15rem;margin-bottom:10px;display:flex;gap:10px;align-items:center}
 .sec>h3::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--c);flex:none}
 .box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
@@ -179,16 +162,9 @@ textarea,input[type=text]{width:100%;font-family:inherit;font-size:.95rem;border
 .stage .picked{font-size:1.4rem;min-height:1.6em}
 .picker-pop{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);left:50%;transform:translateX(-50%);background:#14273A;border:1px solid var(--c);border-radius:12px;padding:16px 24px;min-width:240px;text-align:center}
 
-@media (max-width:760px){
-  .layout{grid-template-columns:minmax(0,1fr)}
-  .side{position:static;order:-1}
-  .now{grid-template-columns:minmax(0,1fr)}
-  .week,.colhead{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .wk-label{grid-column:1/-1;flex-direction:row;gap:10px;justify-content:flex-start;text-align:right;padding:6px 10px}
-  .colhead span:first-child{display:none}
-  .week.break .cell,.week.exam .cell{grid-column:1/-1}
-}
-@media (max-width:460px){.week,.colhead{grid-template-columns:minmax(0,1fr)}.colhead{display:none}.cell .tag{display:block}}
+@media (max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet-head{grid-template-columns:1fr}.sheet-head .side-l,.sheet-head .side-r{text-align:center}}
+@media (max-width:360px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -669,6 +645,48 @@ hw:"صمم على الورق مجسماً من الشرائح (بيتاً ترا
 enr:{h:"إثراء: البيوت الطينية",b:"<p>بنى أجدادنا بيوتهم من الطين بطريقة تشبه الشرائح: لِبن (طوب طيني) يُصف ويُلصق بالطين، وجدران سميكة تحفظ البرودة صيفاً والدفء شتاءً، كما في الدرعية التاريخية المسجلة في التراث العالمي.</p>"}},
 };
 
+/* ---------- extra figures attached to lessons ---------- */
+const SV=(w,vb,label,body)=>`<div class="fig"><svg viewBox="${vb}" width="${w}" role="img" aria-label="${label}">${body}</svg></div>`;
+const ST='style="stroke:var(--ink);stroke-width:2"';
+Object.assign(FIG,{
+plant:SV(340,"0 0 320 220","أجزاء النبات",`<line x1="0" y1="140" x2="320" y2="140" class="s-line" style="stroke-dasharray:4 4"/><path d="M110 140 L110 40" class="s-c" style="stroke-width:5"/>
+<path d="M110 70 C80 50 60 60 52 74 C72 84 96 80 110 70Z" class="f-c"/><path d="M110 95 C140 72 162 82 170 96 C150 108 126 106 110 95Z" class="f-c"/><circle cx="110" cy="34" r="12" class="f-gold"/>
+<path d="M110 140 L96 190 M110 140 L126 196 M110 140 L110 205 M100 170 L84 182 M120 172 L140 180" class="s-line"/>
+<text x="196" y="40">الزهرة</text><text x="196" y="92">الورقة: تصنع الغذاء</text><text x="196" y="122">الساق: تدعم وتنقل</text><text x="196" y="186">الجذر: يثبت ويمتص</text>`),
+photo:SV(340,"0 0 320 170","البناء الضوئي",`<circle cx="40" cy="36" r="20" class="f-gold"/><path d="M64 46 L120 74" class="s-c" marker-end="url(#ah2)"/>
+<path d="M130 60 C190 20 250 50 260 90 C210 120 160 110 130 60Z" class="f-c"/><path d="M130 60 C180 70 220 82 260 90" class="s-line" style="stroke-width:1.5"/>
+<path d="M20 120 L120 100" class="s-c" marker-end="url(#ah2)"/><text x="14" y="146">ثاني أكسيد الكربون + ماء</text>
+<path d="M240 110 L280 150" class="s-c" marker-end="url(#ah2)"/><text x="206" y="166">أكسجين + سكر</text><text x="76" y="30">ضوء</text>
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" class="f-c"/></marker></defs>`),
+flower:SV(340,"0 0 320 200","أجزاء الزهرة",`<line x1="120" y1="200" x2="120" y2="130" class="s-c" style="stroke-width:5"/><path d="M120 130 C90 120 80 90 92 70 L120 110 L148 70 C160 90 150 120 120 130Z" class="f-cs" ${ST}/>
+<path d="M92 70 C70 40 90 20 108 40 L120 100 L132 40 C150 20 170 40 148 70" class="f-c" style="opacity:.8"/>
+<rect x="116" y="60" width="8" height="58" class="f-gold"/><circle cx="120" cy="58" r="7" class="f-gold"/><path d="M104 108 L98 56 M136 108 L142 56" class="s-line"/><circle cx="98" cy="54" r="5" class="f-ink"/><circle cx="142" cy="54" r="5" class="f-ink"/>
+<path d="M112 122 Q120 132 128 122" class="s-line"/>
+<line x1="150" y1="54" x2="196" y2="40" class="s-line"/><text x="200" y="44">المتك (حبوب اللقاح)</text><line x1="126" y1="58" x2="196" y2="74" class="s-line"/><text x="200" y="78">الميسم</text>
+<line x1="126" y1="120" x2="196" y2="112" class="s-line"/><text x="200" y="116">المبيض</text><line x1="150" y1="40" x2="196" y2="10" class="s-line"/><text x="200" y="14">البتلة</text>`),
+energy:SV(360,"0 0 340 180","ألواح شمسية وتوربين رياح",`<circle cx="40" cy="34" r="18" class="f-gold"/><path d="M20 150 L70 100 L150 100 L100 150Z" class="f-c" ${ST}/><path d="M45 125 L125 125 M85 100 L60 150 M115 100 L90 150" class="s-line" style="stroke-width:1.2"/>
+<line x1="85" y1="150" x2="85" y2="170" class="s-line"/><line x1="260" y1="60" x2="260" y2="170" class="s-line" style="stroke-width:5"/>
+<path d="M260 60 L262 14 L258 14Z M260 60 L300 82 L298 86Z M260 60 L220 84 L222 86Z" class="f-ink"/><circle cx="260" cy="60" r="5" class="f-gold"/>
+<line x1="0" y1="170" x2="340" y2="170" class="s-line"/><text x="40" y="94">طاقة شمسية</text><text x="230" y="164" style="font-size:12px">طاقة الرياح</text>`),
+spiral:SV(360,"0 0 340 130","شريط توريق",`<rect x="4" y="4" width="332" height="122" rx="6" class="f-cs" ${ST}/><path d="M10 65 C50 15 90 15 110 65 S170 115 210 65 S270 15 330 65" class="s-c" style="stroke-width:3"/>
+${[60,160,260].map((x,i)=>`<path d="M${x} ${i%2?82:48} m-14 0 a14 14 0 1 1 14 14 a8 8 0 1 1 -8 -8" class="s-c"/><path d="M${x+18} ${i%2?96:34} c10 -12 24 -8 26 2 c-10 8 -22 8 -26 -2Z" class="f-c"/><circle cx="${x}" cy="${i%2?82:48}" r="4" class="f-gold"/>`).join("")}
+${[110,210].map(x=>`<path d="M${x} 65 c-8 -18 -2 -32 8 -38 c4 14 2 28 -8 38Z" class="f-c"/><path d="M${x} 65 c8 18 2 32 -8 38 c-4 -14 -2 -28 8 -38Z" class="f-c"/>`).join("")}`),
+stencil:SV(360,"0 0 340 150","التفريغ الموجب والسالب",`<rect x="10" y="10" width="140" height="110" class="f-cs" ${ST}/><path d="M80 30 L95 62 L130 65 L103 86 L112 118 L80 100 L48 118 L57 86 L30 65 L65 62Z" class="f-c"/>
+<rect x="190" y="10" width="140" height="110" class="f-c" ${ST}/><path d="M260 30 L275 62 L310 65 L283 86 L292 118 L260 100 L228 118 L237 86 L210 65 L245 62Z" class="f-bg"/>
+<text x="30" y="142">موجب: الشكل ملوّن</text><text x="200" y="142">سالب: الخلفية ملوّنة</text>`),
+box:SV(360,"0 0 340 180","صندوق من الشرائح الطينية",`<rect x="125" y="70" width="70" height="50" class="f-gold" ${ST}/><text x="138" y="100" style="font-size:12px">القاعدة</text>
+<rect x="125" y="14" width="70" height="50" class="f-cs" ${ST}/><rect x="125" y="126" width="70" height="50" class="f-cs" ${ST}/><rect x="49" y="70" width="70" height="50" class="f-cs" ${ST}/><rect x="201" y="70" width="70" height="50" class="f-cs" ${ST}/>
+<text x="140" y="44" style="font-size:12px">جدار</text><text x="140" y="156" style="font-size:12px">جدار</text><text x="64" y="100" style="font-size:12px">جدار</text><text x="216" y="100" style="font-size:12px">جدار</text>
+<path d="M280 40 l10 -6 l10 6 l-10 6Z M282 52 l16 -10" class="s-c"/><text x="276" y="24" style="font-size:11px">خدّش + روبة</text>`),
+lab:SV(340,"0 0 320 150","أدوات المختبر",`<rect x="20" y="30" width="26" height="100" rx="3" class="f-cs" ${ST}/><rect x="20" y="80" width="26" height="50" class="f-c"/>${[45,60,75,90,105].map(y=>`<line x1="20" y1="${y}" x2="30" y2="${y}" class="s-line" style="stroke-width:1"/>`).join("")}
+<circle cx="120" cy="70" r="26" class="f-cs" ${ST}/><line x1="139" y1="89" x2="166" y2="120" class="s-line" style="stroke-width:6"/>
+<rect x="200" y="110" width="100" height="16" class="f-ink"/><path d="M220 110 L230 80 L270 80 L280 110" class="f-line" ${ST}/><rect x="236" y="62" width="28" height="18" class="f-gold"/>
+<text x="6" y="146">المخبار</text><text x="92" y="146">العدسة المكبّرة</text><text x="228" y="146">الميزان</text>`),
+});
+const att=(id,i,f)=>{L[id].slides[i].b=FIG[f]+L[id].slides[i].b};
+att("sci-scientist",5,"lab");att("sci-plants",2,"plant");att("sci-plants",3,"photo");att("sci-lifecycle",1,"flower");
+att("sci-energy2",0,"energy");att("art-tawriq",1,"spiral");att("art-stencil",1,"stencil");att("art-slabs",2,"box");
+
 /* ---------- weeks ---------- */
 const lsn=(id)=>({l:id}), cont=(id)=>({l:id,c:1}), rev=(ids,t)=>({r:ids,t:t||"مراجعة"});
 const SCI_ALL=Object.keys(L).filter(k=>L[k].s==="sci"), ART_ALL=Object.keys(L).filter(k=>L[k].s==="art");
@@ -728,59 +746,37 @@ document.addEventListener("click",e=>{
 });
 
 /* ---------- views ---------- */
-function itemLink(x,sub){
-  if(x.l){const l=L[x.l];return `<a class="item" href="#${x.l}"><span class="k">${x.c?"استكمال":"درس"}</span><span class="t">${esc(l.t)}</span></a>`}
-  if(x.r){return `<a class="item rev" href="#rev-${sub}-${x.r===SCI_ALL||x.r===ART_ALL?"all":x.r.join("_")}"><span class="k">${esc(x.t)}</span><span class="t">${esc(x.r.length>3?"كل دروس "+(x.r===SCI_ALL||x.r===ART_ALL?"الفصل":"الوحدات السابقة"):x.r.map(i=>L[i].t.replace(/ \(.+?\).*/,"")).join("، "))}</span></a>`}
-  return "";
-}
-function nav(cur){
-  const links=[["","الخطة الأسبوعية"],["sci","العلوم"],["art","التربية الفنية"],["bank","بنك الأسئلة"],["tools","أدوات الحصة"]];
-  return `<header class="top"><div><h1>فصلي عن بُعد</h1><div class="meta"><b>${SCHOOL.grade}</b> · ${SCHOOL.term} · ${SCHOOL.year}</div></div>
-  <div class="meta">${SCHOOL.school} · المعلم: <b>${SCHOOL.teacher}</b></div></header>
-  <nav class="nav" aria-label="الأقسام">${links.map(([h,t])=>`<a href="#${h||"home"}" ${cur===h?'aria-current="page"':""}>${t}</a>`).join("")}</nav>`;
-}
-function footer(){return `<footer class="foot"><div>المحتوى مبني على موضوعات كتاب الطالب لمادتي العلوم والتربية الفنية للصف الخامس الابتدائي (الفصل الدراسي الأول) وفق توزيع المنهج المعتمد، مع إثراء معرفي. ارجع إلى الكتاب المدرسي لأرقام الصفحات والأنشطة الرسمية.</div>
-<div>مصادر رسمية: منصة مدرستي <span dir="ltr">schools.madrasati.sa</span> · بوابة عين التعليمية <span dir="ltr">ien.edu.sa</span></div>
-<div>مدير المدرسة: ${SCHOOL.principal}</div></footer>`}
-
-function home(){
-  const cw=currentWeek();
-  let nowHTML="";
-  if(cw.brk){nowHTML=`<div class="holiday-banner"><b>${cw.brk}</b> — نراكم بعدها بإذن الله.</div>`}
-  else if(cw.exam){nowHTML=`<div class="holiday-banner"><b>الأسبوع ${cw.n}: ${cw.exam}</b> — <a href="#bank">افتح بنك الأسئلة للمراجعة</a></div>`}
-  else{nowHTML=["sci","art"].map(s=>{const x=cw[s].find(i=>i.l)||cw[s][0];const id=x.l;const l=id?L[id]:null;
-    return `<div class="now-card ${s}"><div class="sub">${SUB[s]}</div>${l?`<h3>${esc(l.t)}</h3><div class="unit">${esc(l.unit)}</div>`:`<h3>${esc(x.t)}</h3>`}
-    <div class="acts">${id?`<button class="btn" data-present="${id}">ابدأ العرض</button><a class="btn ghost" href="#${id}">صفحة الدرس</a>`:""}${cw[s].filter(i=>i.r).map(i=>`<a class="btn ghost" href="#rev-${s}-${i.r===SCI_ALL||i.r===ART_ALL?"all":i.r.join("_")}">${esc(i.t)}</a>`).join("")}</div></div>`}).join("")}
-  const s=dt(cw.d);
-  const rows=W.map(w=>{const st=weekState(w);const s=dt(w.d),e=addD(s,w.brk?4:4);
-    const lab=`<div class="wk-label"><b>${w.n?"الأسبوع "+w.n:"إجازة"}</b><small>${gre(s)} – ${gre(e)}</small><small>${hij(s)}</small></div>`;
-    if(w.brk)return `<div class="week break ${st}" id="wk-b${w.d}">${lab}<div class="cell"><b>${w.brk}</b></div></div>`;
-    if(w.exam)return `<div class="week exam ${st}" id="wk-${w.n}">${lab}<div class="cell"><b>${w.exam}</b><a class="item rev" href="#bank" style="border-color:var(--gold)"><span class="k" style="color:var(--gold)">مراجعة</span><span class="t">بنك أسئلة المادتين</span></a></div></div>`;
-    return `<div class="week ${st}" id="wk-${w.n}">${lab}${["sci","art"].map(sub=>`<div class="cell ${sub}"><span class="tag" hidden>${SUB[sub]}</span>${w.tag&&w.tag[sub]?`<span class="note-pill">${w.tag[sub]}</span>`:""}${w[sub].map(x=>itemLink(x,sub)).join("")}${w.note&&sub==="sci"?`<span class="note-pill">${w.note}</span>`:""}</div>`).join("")}</div>`}).join("");
-  return nav("")+`<section class="now"><div class="now-head"><h2>${cw.n?"هذا الأسبوع: الأسبوع "+cw.n:"الآن"}</h2><span>${gre(s)} · ${hij(s)}</span></div>${nowHTML}</section>
-  <section><div class="colhead"><span></span><span>العلوم</span><span>التربية الفنية</span></div><div class="weeks" style="margin-top:8px">${rows}</div></section>`+footer();
-}
-function subjectIndex(sub){
-  const units={};for(const id in L){if(L[id].s!==sub)continue;(units[L[id].unit]=units[L[id].unit]||[]).push(id)}
-  return nav(sub)+`<div class="${sub}"><div class="lhead"><h2>${SUB[sub]}</h2><span class="unit">${Object.keys(units).length} وحدات · ${Object.values(units).flat().length} درساً</span></div>
-  <div class="units">${Object.entries(units).map(([u,ids])=>`<div class="unit-block"><h3>${esc(u)}</h3><div class="lesson-list">${ids.map(id=>`<a class="lesson-card" href="#${id}"><b>${esc(L[id].t)}</b><small>الأسبوع ${weeksOf(id).join("، ")}</small></a>`).join("")}</div></div>`).join("")}</div></div>`+footer();
+const revKey=(x,sub)=>`rev-${sub}-${x.r===SCI_ALL||x.r===ART_ALL?"all":x.r.join("_")}`;
+function nav(cur){return `<div class="bar"><a href="#${cur==="art"?"art":"sci"}">→ العودة إلى الخطة</a><a href="#tools">أدوات الحصة</a></div>`}
+function footer(){return `<footer class="foot"><div>الشرح مبني على موضوعات كتاب الطالب وفق توزيع المنهج، مع إثراء معرفي. ارجع إلى الكتاب المدرسي لأرقام الصفحات.</div><div>مصادر رسمية: <span dir="ltr">schools.madrasati.sa</span> · <span dir="ltr">ien.edu.sa</span></div></footer>`}
+function plan(sub){
+  store("sub",sub);const cw=currentWeek();
+  const cards=W.map(w=>{const s=dt(w.d),e=addD(s,4);
+    const d=`<div class="wk-d">من ${hij(s).replace(" هـ","")} إلى ${hij(e)}<br>من ${gre(s)} إلى ${gre(e)}</div>`;
+    const now=w===cw?" now":"";
+    if(w.brk)return `<div class="wk brk${now}"><div class="wk-h">إجازة</div>${d}<div class="wk-b"><b>${w.brk}</b></div></div>`;
+    if(w.exam)return `<div class="wk exm${now}"><div class="wk-h">الأسبوع ${w.n}</div>${d}<div class="wk-b"><b>${w.exam}</b><a class="rv" href="#rev-${sub}-all">مراجعة الأسئلة</a></div></div>`;
+    const items=w[sub].map(x=>x.l?`<a class="ls" href="#${x.l}">${esc(L[x.l].t)}${x.c?"<small>استكمال</small>":""}</a>`:`<a class="rv" href="#${revKey(x,sub)}">${esc(x.t)}</a>`).join("");
+    const tag=(w.tag&&w.tag[sub]?`<span class="tg">${w.tag[sub]}</span>`:"")+(w.note?`<span class="tg">${w.note}</span>`:"");
+    return `<div class="wk${now}"><div class="wk-h">الأسبوع ${w.n}</div>${d}<div class="wk-b">${tag}${items}</div></div>`}).join("");
+  return `<div class="sheet ${sub}"><div class="sheet-head"><div class="side-r">${SCHOOL.school}</div><div><h1>توزيع المنهج</h1><div class="s2">لمادة: ${SUB[sub]}</div></div><div class="side-l"><a href="#tools" style="color:var(--blue)">أدوات الحصة</a></div></div>
+  <div class="info"><span>المادة: <b>${SUB[sub]}</b></span><span>الصف: <b>${SCHOOL.grade}</b></span><span>الفصل: <b>${SCHOOL.term}</b></span><span>للعام: <b>${SCHOOL.year}</b></span></div>
+  <nav class="switch">${["sci","art"].map(s=>`<a href="#${s}" ${s===sub?'aria-current="page"':""}>${SUB[s]}</a>`).join("")}</nav>
+  <div class="grid">${cards}</div>
+  <div class="sheet-foot"><span>معلم المادة: <b>${SCHOOL.teacher}</b></span><span>مدير المدرسة: <b>${SCHOOL.principal}</b></span></div></div>`+footer();
 }
 function lessonPage(id){
   const l=L[id],sub=l.s;
-  const sec=(i,h,body)=>`<section class="sec" id="${i}"><h3>${h}</h3>${body}</section>`;
-  return nav(sub)+`<div class="${sub}"><div class="crumb"><a href="#${sub}">${SUB[sub]}</a> / ${esc(l.unit)}</div>
-  <div class="lhead"><div><div class="unit">${esc(l.unit)} · الأسبوع ${weeksOf(id).join("، ")}</div><h2>${esc(l.t)}</h2></div><button class="btn" data-present="${id}">ابدأ العرض للطلاب</button></div>
-  <div class="layout"><div style="min-width:0">
-  ${sec("s-obj","أهداف الدرس",`<div class="box"><p style="margin:0 0 6px">في نهاية الدرس يُتوقع من الطالب أن:</p><ul class="obj">${l.obj.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>`)}
-  ${sec("s-warm","التهيئة (أتهيأ)",`<div class="box">${esc(l.warm)}</div>`)}
-  ${sec("s-body","الشرح",l.slides.map(s=>`<div class="box sb"><h4>${esc(s.h)}</h4>${s.b}</div>`).join(""))}
-  ${sec("s-vocab","المفردات",`<div class="vocab">${l.vocab.map(v=>`<div><b>${esc(v[0])}</b>${esc(v[1])}</div>`).join("")}</div>`)}
-  ${sec("s-act","النشاط",`<div class="box"><h4>${esc(l.act.t)}</h4><ol style="margin:0;padding-inline-start:22px">${l.act.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`)}
-  ${sec("s-quiz","التقويم",`<div class="box">${quizHTML(l.quiz)}</div>`)}
-  ${sec("s-hw","الواجب",`<div class="box">${esc(l.hw)}</div>`)}
-  ${sec("s-enr","الإثراء",`<div class="box sb"><h4>${esc(l.enr.h)}</h4>${l.enr.b}</div>`)}
-  </div><aside class="side"><div class="box toc"><b>محتويات الدرس</b>${[["s-obj","الأهداف"],["s-warm","التهيئة"],["s-body","الشرح"],["s-vocab","المفردات"],["s-act","النشاط"],["s-quiz","التقويم"],["s-hw","الواجب"],["s-enr","الإثراء"]].map(([a,t])=>`<a href="#${id}" data-jump="${a}">${t}</a>`).join("")}</div>
-  <div class="box"><b>توزيع مقترح للحصة (45 د)</b><br>تهيئة 5 د · شرح 15 د · نشاط 12 د · تقويم 8 د · واجب وإثراء 5 د</div></aside></div></div>`+footer();
+  const sec=(h,body)=>`<section class="sec"><h3>${h}</h3>${body}</section>`;
+  return nav(sub)+`<div class="${sub}"><div class="lhead"><div><div class="unit">${SUB[sub]} · ${esc(l.unit)} · الأسبوع ${weeksOf(id).join("، ")}</div><h2>${esc(l.t)}</h2></div><button class="btn" data-present="${id}">ابدأ العرض للطلاب</button></div>
+  ${sec("أهداف الدرس",`<div class="box"><ul class="obj">${l.obj.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>`)}
+  ${sec("التهيئة",`<div class="box">${esc(l.warm)}</div>`)}
+  ${sec("الشرح",l.slides.map(s=>`<div class="box sb"><h4>${esc(s.h)}</h4>${s.b}</div>`).join(""))}
+  ${sec("المفردات",`<div class="vocab">${l.vocab.map(v=>`<div><b>${esc(v[0])}</b>${esc(v[1])}</div>`).join("")}</div>`)}
+  ${sec("النشاط",`<div class="box"><h4>${esc(l.act.t)}</h4><ol style="margin:0;padding-inline-start:22px">${l.act.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`)}
+  ${sec("التقويم",`<div class="box">${quizHTML(l.quiz)}</div>`)}
+  ${sec("الواجب",`<div class="box">${esc(l.hw)}</div>`)}
+  ${sec("الإثراء",`<div class="box sb"><h4>${esc(l.enr.h)}</h4>${l.enr.b}</div>`)}</div>`+footer();
 }
 function reviewPage(key){
   const [_,sub,list]=key.split(/^rev-(sci|art)-/);const ids=list==="all"?(sub==="sci"?SCI_ALL:ART_ALL):list.split("_");
@@ -882,13 +878,13 @@ function route(){
   const h=decodeURIComponent(location.hash.slice(1));let html;
   if(L[h])html=lessonPage(h);
   else if(/^rev-(sci|art)-/.test(h))html=reviewPage(h);
-  else if(h==="sci"||h==="art")html=subjectIndex(h);
+  else if(h==="sci"||h==="art")html=plan(h);
   else if(h==="bank")html=bank();
   else if(h==="tools")html=tools();
-  else html=home();
+  else html=plan(store("sub")==="art"?"art":"sci");
   $("#app").innerHTML=html;
   const t=$("#names");if(t)t.value=store("names")||"";tShow();
-  if(!h||h==="home"){const c=$(".week.current");if(c&&location.hash)c.scrollIntoView({block:"center"})}else window.scrollTo(0,0);
+  window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);route();
 </script>
