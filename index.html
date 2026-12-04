@@ -6,7 +6,7 @@
 .sheet.mapmode .sheet-head{border-bottom-color:#ffffff22}
 .sheet.mapmode .sheet-head h1{color:#F4FAFF}
 .sheet.mapmode .sheet-head .s2,.sheet.mapmode .side-r,.sheet.mapmode .side-l{color:#B7C6D6}
-.sheet.mapmode .info,.sheet.mapmode .switch,.sheet.mapmode .grid{display:none}
+.sheet.mapmode .info,.sheet.mapmode .grid,.sheet.mapmode .lview{display:none}
 .sheet.mapmode .sheet-foot{border-top-color:#ffffff22;color:#B7C6D6}.sheet.mapmode .sheet-foot b{color:#EAF2F8}
 .smap{--acc:var(--blue2);padding:14px 0 4px}
 .mh{min-height:112px}
@@ -18,6 +18,68 @@
 .mtools{display:flex;align-items:center;gap:12px;margin:10px 0 12px;flex-wrap:wrap}
 .mplay{background:#ffffff14;border:1px solid #ffffff30;color:#EAF2F8;border-radius:999px;padding:6px 16px;font-weight:700}
 .mhint{color:#8FA1B4;font-size:.85rem}
+.lays{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:-4px auto 16px}
+.lays span{color:var(--muted);font-size:.82rem;font-weight:700;margin-inline-end:2px}
+.lays button{font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;color:var(--blue);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 13px;transition:background .25s,color .25s,border-color .25s}
+.lays button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.sheet.mapmode .lays span{color:#B7C6D6}.sheet.mapmode .lays button{color:#EAF2F8;border-color:#ffffff33}.sheet.mapmode .lays button.on{background:#F4FAFF;color:#0A1220}
+.sheet.mapmode .switch a{color:#EAF2F8}
+.sheet.lay-gal .grid,.sheet.lay-road .grid,.sheet.lay-week .grid,.sheet.lay-ring .grid{display:none}
+.lview:empty{display:none}
+@keyframes lIn{from{opacity:0;transform:translateY(12px)}}
+.lgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.lg{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);color:var(--ink);text-decoration:none;box-shadow:0 1px 3px rgba(20,48,110,.08);animation:lIn .45s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i)*35ms);transition:transform .25s,box-shadow .25s}
+.lg:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(20,48,110,.14)}
+.lg img,.lg-ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:linear-gradient(135deg,var(--blue),var(--gold))}
+.lg b{padding:8px 10px 2px;font-size:.9rem;line-height:1.35}.lg small{padding:0 10px 9px;color:var(--muted);font-size:.75rem}
+.lg.past img{filter:saturate(.6)}.lg.cur{border:2px solid var(--blue)}
+.lg-n{position:absolute;top:8px;inset-inline-start:8px;background:#fffffff0;color:var(--blue);font-size:.72rem;font-weight:800;border-radius:8px;padding:2px 8px}
+.lg-ok,.lg-now{position:absolute;top:8px;inset-inline-end:8px;border-radius:999px;font-size:.72rem;font-weight:800;padding:2px 8px;color:#fff;background:#2e9e5b}.lg-now{background:var(--blue)}
+.lroad{position:relative;max-width:760px;margin:0 auto;padding:4px 0}
+.lroad:before{content:"";position:absolute;top:10px;bottom:10px;right:50%;border-right:3px dashed var(--line)}
+.lr{position:relative;width:50%;padding-inline-end:28px;margin-bottom:12px;animation:lIn .45s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i)*30ms)}
+.lr:nth-child(even){margin-inline-start:50%;padding-inline-end:0;padding-inline-start:28px}
+.lr-dot{position:absolute;top:8px;inset-inline-end:-17px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--line);color:var(--blue);font-weight:800;font-size:.85rem;z-index:1}
+.lr:nth-child(even) .lr-dot{inset-inline-end:auto;inset-inline-start:-17px}
+.lr-c{border:1px solid var(--line);border-radius:14px;padding:9px 12px;background:var(--surface);display:grid;gap:3px;box-shadow:0 1px 3px rgba(20,48,110,.06)}
+.lr-c small{color:var(--muted);font-size:.75rem}.lr-c small b{color:var(--blue)}.lr-d{margin-top:-3px}.lr-c em{font-style:normal;background:var(--blue);color:#fff;border-radius:6px;padding:0 6px}
+.lr-c a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem}.lr-c a.rv{color:var(--gold);font-weight:700}
+.lr.past .lr-dot{background:#2e9e5b;border-color:#2e9e5b;color:#fff}.lr.past .lr-c{opacity:.7}
+.lr.cur .lr-dot{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 20%,transparent)}.lr.cur .lr-c{border:2px solid var(--blue)}
+.lr.brk .lr-dot{color:var(--gold)}.lr.brk .lr-c,.lr.exm .lr-c{background:color-mix(in srgb,var(--gold) 10%,var(--surface))}
+.lweek{max-width:820px;margin:0 auto}
+.lw-nav{display:flex;align-items:center;justify-content:center;gap:20px}
+.lw-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--blue);font-size:1.7rem;line-height:1;cursor:pointer}.lw-nav button:disabled{opacity:.3}
+.lw-n{display:grid;text-align:center}.lw-n b{font-size:1.9rem;color:var(--blue)}.lw-n small{color:var(--muted)}
+.lw-dots{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.lw-dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}.lw-dots button.now{background:var(--gold)}.lw-dots button.on{background:var(--blue);transform:scale(1.5)}
+.lw-hero{position:relative;display:block;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff;animation:lIn .45s backwards;background:var(--blue)}
+.lw-hero img{display:block;width:100%;max-height:340px;object-fit:cover}
+.lw-hero span{position:absolute;inset:auto 0 0 0;padding:30px 16px 14px;background:linear-gradient(transparent,#000c);display:grid}
+.lw-hero b{font-size:1.4rem}.lw-hero small{opacity:.85}
+.lw-strip{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px}.lw-strip img{height:84px;border-radius:10px;border:1px solid var(--line);flex:none}
+.lw-empty{text-align:center;padding:24px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}.lw-empty a{color:var(--gold);font-weight:700}
+.lw-oth{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:5px;font-size:.88rem}
+.lw-oth>small{color:var(--muted);font-weight:700}.lw-oth i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-inline-end:6px}
+.lw-oth a{color:var(--ink);text-decoration:none}
+.lring{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:18px;align-items:center;max-width:860px;margin:0 auto}
+.lrg-big{position:relative;display:grid;justify-items:center}
+.lrg-big svg{width:200px;height:200px;transform:rotate(-90deg)}
+.lrg-big circle{fill:none;stroke-width:14}.lrg-big .bg{stroke:var(--line)}
+.lrg-big .fg{stroke:var(--blue);stroke-linecap:round;stroke-dashoffset:var(--off);animation:lRing 1.3s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes lRing{from{stroke-dashoffset:var(--full)}}
+.lrg-big b{position:absolute;top:72px;font-size:2.2rem;color:var(--blue)}.lrg-big span{color:var(--muted);font-size:.85rem}
+.lrg-units{display:grid;gap:10px}
+.lu{animation:lIn .45s backwards;animation-delay:calc(var(--i)*80ms)}.lu>div{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}.lu small{color:var(--muted)}
+.lu i,.lrg-oth i{display:block;height:9px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}
+.lu u,.lrg-oth u{display:block;height:100%;width:var(--w);background:var(--blue);border-radius:9px;animation:lBar 1.1s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes lBar{from{width:0}}
+.lrg-next{display:grid;gap:5px;margin-top:6px}.lrg-next small{color:var(--muted);font-weight:700}
+.lrg-next a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem}.lrg-next em{font-style:normal;display:inline-block;min-width:26px;text-align:center;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue);border-radius:6px;margin-inline-end:8px}
+.lrg-oth{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:860px;margin:18px auto 0}
+.lrg-oth a{border:1px solid var(--line);border-radius:12px;padding:8px 10px;color:var(--muted);text-decoration:none;font-size:.82rem}.lrg-oth b{display:block;color:var(--ink);font-size:1.1rem}.lrg-oth u{background:var(--c)}
+@media(max-width:700px){.lroad:before{right:17px}.lr,.lr:nth-child(even){width:100%;margin-inline-start:0;padding-inline-end:0;padding-inline-start:46px}.lr-dot,.lr:nth-child(even) .lr-dot{inset-inline-end:auto;inset-inline-start:0}.lring{grid-template-columns:1fr}.lrg-oth{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.lg,.lr,.lu,.lw-hero,.lrg-big .fg,.lu u,.lrg-oth u{animation:none}}
 .mviews{display:flex;gap:6px;overflow-x:auto;padding:4px 0 2px;margin:8px 0 4px;scrollbar-width:none}
 .mviews button{flex:none;font:inherit;font-weight:700;font-size:.85rem;color:#C9D6E3;background:#ffffff10;border:1px solid #ffffff22;border-radius:999px;padding:6px 14px;cursor:pointer;transition:background .25s,color .25s}
 .mviews button.on{background:#F4FAFF;color:#0A1220;border-color:#F4FAFF}
@@ -1330,10 +1392,11 @@ function plan(sub){
     const items=w[sub].map(x=>x.l?`<a class="ls" href="#${x.l}">${esc(L[x.l].t)}${x.c?"<small>استكمال</small>":""}</a>`:`<a class="rv" href="#${revKey(x,sub)}">${esc(x.t)}</a>`).join("");
     const tag=(w.tag&&w.tag[sub]?`<span class="tg">${w.tag[sub]}</span>`:"")+(w.note?`<span class="tg">${w.note}</span>`:"");
     return `<div class="wk${now}" data-n="${w.n}"><div class="wk-h">الأسبوع ${w.n}</div>${d}<div class="wk-b">${tag}${items}</div></div>`}).join("");
-  return `<div class="sheet ${sub}"><div class="sheet-head"><div class="side-r">${SCHOOL.school}</div><div><h1>التوزيع الذكي للمنهج</h1><div class="s2">لمادة: ${SUB[sub]}</div></div><div class="side-l"><button class="theme-btn" data-theme-open><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--gold));margin-inline-end:6px"></span>الألوان</button> <button class="theme-btn map-btn" data-map aria-pressed="false">✦ الخريطة التفاعلية</button> <a href="#tools" style="color:var(--blue);font-size:.85rem">أدوات الحصة</a></div></div>
+  const LY=lay();return `<div class="sheet ${sub} lay-${LY}"><div class="sheet-head"><div class="side-r">${SCHOOL.school}</div><div><h1>التوزيع الذكي للمنهج</h1><div class="s2">لمادة: ${SUB[sub]}</div></div><div class="side-l"><button class="theme-btn" data-theme-open><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--gold));margin-inline-end:6px"></span>الألوان</button> <a href="#tools" style="color:var(--blue);font-size:.85rem">أدوات الحصة</a></div></div>
   <div class="info"><span>المادة: <b>${SUB[sub]}</b></span><span>الصف: <b>${GRADE[sub]}</b></span><span>الفصل: <b>${SCHOOL.term}</b></span><span>للعام: <b>${SCHOOL.year}</b></span></div>
   <nav class="switch">${["sci","art","soc","life"].map(s=>`<a href="#${s}" ${s===sub?'aria-current="page"':""}>${SUB[s]}</a>`).join("")}</nav>
-  <div class="smap" hidden></div><div class="grid">${cards}</div>
+  <nav class="lays" aria-label="شكل العرض"><span>شكل العرض:</span>${LAYS.map(([k,t])=>`<button data-lay="${k}" class="${LY===k?"on":""}" aria-pressed="${LY===k}">${t}</button>`).join("")}</nav>
+  <div class="smap" hidden></div><div class="lview">${LV[LY]?LV[LY](sub):""}</div><div class="grid">${cards}</div>
   <div class="sheet-foot"><span>معلم المادة: <b>${SCHOOL.teacher}</b></span><span>مدير المدرسة: <b>${SCHOOL.principal}</b></span></div></div>`+footer();
 }
 function lessonPage(id){
@@ -1507,7 +1570,7 @@ function route(){
   else if(h==="bank")html=bank();
   else if(h==="tools")html=tools();
   else html=plan(SUB[store("sub")]?store("sub"):"sci");
-  $("#app").innerHTML=html;
+  $("#app").innerHTML=html;if($(".sheet.lay-map"))setTimeout(mapOn,60);
   const t=$("#names");if(t)t.value=store("names")||"";tShow();
   window.scrollTo(0,0);
 }
@@ -1574,12 +1637,41 @@ function mRing(T){
     return `<a href="#${s}" class="mr-r" style="--c:${MCOL[s]};--i:${i}"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="${R}" class="bg"/><circle cx="55" cy="55" r="${R}" class="fg" style="stroke-dasharray:${C};--off:${C*(1-p)};--full:${C}"/></svg><b>${ARN(Math.round(p*100))}٪</b><span>${mShort(s)}</span><small>${ARN(q.done.length)} من ${ARN(q.ids.length)} درساً</small></a>`}).join("")}</div>
   ${w?`<div class="mp-t">دروس هذا الأسبوع</div><div class="mp-g">${MS.map(s=>`<div class="mp-c" style="--c:${MCOL[s]}"><small>${SUB[s]}</small>${mItems(w,s).map(x=>mLink(x,s)).join("")||"<i>—</i>"}</div>`).join("")}</div>`:""}`}
 function mapHTML(){
-  if(MAP.v==="grid"){const g=mGridHTML();return g.replace('<div class="mtools">',mChips()+'<div class="mtools">')}
+  if(1)return mGridHTML();
   const T=mStats(),f={road:mRoad,week:mWeek,gal:mGal,ring:mRing}[MAP.v]||mRoad;
   return mHead(T)+mChips()+`<div class="mview v-${MAP.v}">${f(T)}</div>`;
 }
 function mRedraw(){const box=$(".smap");if(!box)return;mStop();box.innerHTML=mapHTML();if(MAP.v==="grid")mSelect({t:"all"});
   const v=box.querySelector(".mview,.mg");if(v&&!matchMedia("(prefers-reduced-motion:reduce)").matches)v.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.2,.7,.2,1)"})}
+const LAYS=[["off","الرسمي"],["gal","المعرض"],["road","الطريق"],["week","الأسبوع"],["ring","التقدّم"],["map","الخريطة الشاملة"]];
+const lay=()=>{const v=store("lay");return LAYS.some(x=>x[0]===v)?v:"off"};
+function lvItems(s){const T=mStats();return {T,wk:W.filter(w=>w.n||w.brk)}}
+function lvRoad(s){const {T}=lvItems(s);const cw=currentWeek();let i=0;
+  return `<div class="lroad">${W.map(w=>{const sd=dt(w.d);const dd=`${gre(sd)} – ${gre(addD(sd,4))}`;const now=w===cw;i++;
+    if(w.brk)return `<div class="lr brk" style="--i:${i}"><div class="lr-dot">☾</div><div class="lr-c"><small>${dd}</small><b>إجازة: ${w.brk}</b></div></div>`;
+    const st=w.exam?"exm":now?"cur":(w.n&&w.n<T.cn)?"past":"";
+    const body=w.exam?`<b>${w.exam}</b>`:(w[s]||[]).map(x=>x.l?`<a href="#${x.l}">${esc(mT(x))}</a>`:`<a class="rv" href="#${revKey(x,s)}">${esc(x.t||"مراجعة")}</a>`).join("");
+    return `<div class="lr ${st}" style="--i:${i}"><div class="lr-dot">${st==="past"?"✓":ARN(w.n)}</div><div class="lr-c"><small><b>الأسبوع ${ARN(w.n)}</b>${now?' <em>الآن</em>':""}</small><small class="lr-d">${dd}</small>${body}</div></div>`}).join("")}</div>`}
+function lvGal(s){const T=mStats(),seen=new Set(),cards=[];
+  T.wk.forEach(w=>(w[s]||[]).forEach(x=>{if(x.l&&!x.c&&L[x.l]&&!seen.has(x.l)){seen.add(x.l);cards.push({x,n:w.n})}}));
+  return `<div class="lgal">${cards.map(({x,n},i)=>{const img=mHero(x.l),st=n<T.cn?"past":n===T.cn?"cur":"";
+    return `<a href="#${x.l}" class="lg ${st}" style="--i:${i}">${img?`<img src="${img}" alt="" loading="lazy">`:`<span class="lg-ph"></span>`}<span class="lg-n">الأسبوع ${ARN(n)}</span>${st==="past"?'<span class="lg-ok">✓</span>':st==="cur"?'<span class="lg-now">الآن</span>':""}<b>${esc(L[x.l].t)}</b><small>${esc(L[x.l].unit||"")}</small></a>`}).join("")}</div>`}
+function lvWeek(s){const T=mStats(),N=T.wk.length;if(!MAP.wk)MAP.wk=Math.min(Math.max(T.cn,1),N);
+  const w=T.wk.find(x=>x.n===MAP.wk)||T.wk[0],sd=dt(w.d);const it=w[s]||[];
+  const main=it.filter(x=>x.l&&L[x.l]);
+  return `<div class="lweek"><div class="lw-nav"><button data-mwk="${w.n-1}" ${w.n<=1?"disabled":""} aria-label="السابق">›</button><div class="lw-n"><small>${w.n<T.cn?"انتهى":w.n===T.cn?"هذا الأسبوع":"قادم"}</small><b>الأسبوع ${ARN(w.n)}</b><small>${gre(sd)} – ${gre(addD(sd,4))}</small></div><button data-mwk="${w.n+1}" ${w.n>=N?"disabled":""} aria-label="التالي">‹</button></div>
+  <div class="lw-dots">${T.wk.map(x=>`<button data-mwk="${x.n}" class="${x.n===w.n?"on":""} ${x.n===T.cn?"now":""}" aria-label="الأسبوع ${x.n}"></button>`).join("")}</div>
+  ${main.length?main.map(x=>{const l=L[x.l],img=mHero(x.l),ss=((l.img&&l.img.s)||[]).filter(Boolean);
+    return `<a class="lw-hero" href="#${x.l}">${img?`<img src="${img}" alt="">`:""}<span><small>${esc(l.unit||"")}</small><b>${esc(mT(x))}</b></span></a>${ss.length?`<div class="lw-strip">${ss.map(p=>`<img src="${p}" alt="" loading="lazy">`).join("")}</div>`:""}`}).join(""):`<div class="lw-empty">${it.map(x=>`<a class="rv" href="#${revKey(x,s)}">${esc(x.t||"مراجعة")}</a>`).join("")||"لا دروس في هذا الأسبوع"}</div>`}
+  <div class="lw-oth"><small>باقي المواد في هذا الأسبوع</small>${MS.filter(k=>k!==s).map(k=>`<div style="--c:${MCOL[k]}"><i></i><b>${mShort(k)}:</b> ${(w[k]||[]).map(x=>mLink(x,k)).join("، ")||"—"}</div>`).join("")}</div></div>`}
+function lvRing(s){const T=mStats(),q=T.per[s],R=70,C=2*Math.PI*R,p=q.ids.length?q.done.length/q.ids.length:0;
+  const units=q.units.map(u=>{const ids=q.ids.filter(i=>L[i].unit===u),d=ids.filter(i=>q.done.includes(i));return {u,n:ids.length,d:d.length}});
+  const nx=T.wk.filter(w=>w.n>=T.cn).flatMap(w=>(w[s]||[]).filter(x=>x.l&&!x.c).map(x=>({x,n:w.n}))).slice(0,4);
+  return `<div class="lring"><div class="lrg-big"><svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="${R}" class="bg"/><circle cx="85" cy="85" r="${R}" class="fg" style="stroke-dasharray:${C};--off:${C*(1-p)};--full:${C}"/></svg><b>${ARN(Math.round(p*100))}٪</b><span>أُنجز ${ARN(q.done.length)} من ${ARN(q.ids.length)} درساً</span></div>
+  <div class="lrg-units">${units.map((x,i)=>`<div class="lu" style="--i:${i}"><div><b>${esc(x.u)}</b><small>${ARN(x.d)} / ${ARN(x.n)}</small></div><i><u style="--w:${x.n?x.d/x.n*100:0}%"></u></i></div>`).join("")}
+  ${nx.length?`<div class="lrg-next"><small>القادم</small>${nx.map(({x,n})=>`<a href="#${x.l}"><em>${ARN(n)}</em>${esc(mT(x))}</a>`).join("")}</div>`:""}</div></div>
+  <div class="lrg-oth">${MS.filter(k=>k!==s).map(k=>{const r=T.per[k],pp=r.ids.length?Math.round(r.done.length/r.ids.length*100):0;return `<a href="#${k}" style="--c:${MCOL[k]}"><b>${ARN(pp)}٪</b>${mShort(k)}<i><u style="--w:${pp}%"></u></i></a>`}).join("")}</div>`}
+const LV={gal:lvGal,road:lvRoad,week:lvWeek,ring:lvRing};
 function mSelect(sel){
   MAP.sel=sel;const box=$(".smap");if(!box)return;const T=mStats(),N=T.wk.length;
   const k=box.querySelector(".mh-k"),hh=box.querySelector(".mh-h"),ll=box.querySelector(".mh-l"),p=box.querySelector(".mp");
@@ -1638,7 +1730,7 @@ function mapOn(){
     }else if(anim)c.animate([{opacity:0,transform:"scale(.6)"},{opacity:1,transform:"none"}],{duration:500,delay:350+(+c.style.getPropertyValue("--i"))*28+MS.indexOf(c.dataset.s)*60,easing:"cubic-bezier(.2,.7,.2,1)",fill:"backwards"});
   });
   const g0=box.querySelector(".mg,.mview");g0&&g0.scrollIntoView({block:"nearest"});
-  if(MAP.v==="grid")mSelect({t:"all"});
+  mSelect({t:"all"});
 }
 function mapOff(){
   const sh=$(".sheet");if(!sh||!MAP.on)return;mStop();const sub=store("sub")||"sci";
@@ -1659,6 +1751,8 @@ function mPlay(){
   const step=()=>{if(!MAP.on)return mStop();mSelect(seq[i]);i++;if(i<seq.length)MAP.play=setTimeout(step,3200);else mStop()};step();
 }
 document.addEventListener("click",e=>{
+  const lb=e.target.closest("[data-lay]");if(lb){const v=lb.dataset.lay;if(v===lay())return;store("lay",v);const y=scrollY;MAP.wk=0;route();scrollTo(0,y);const lv=$(".lview");if(lv&&lv.firstElementChild&&!matchMedia("(prefers-reduced-motion:reduce)").matches)lv.animate([{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:420,easing:"cubic-bezier(.2,.7,.2,1)"});return}
+  const lw=e.target.closest(".lview [data-mwk]");if(lw&&!lw.disabled){MAP.wk=+lw.dataset.mwk;const lv=$(".lview");lv.innerHTML=lvWeek(store("sub")||"sci");return}
   if(e.target.closest("[data-map]")){MAP.on?mapOff():mapOn();return}
   if(!MAP.on)return;
   if(e.target.closest("[data-mplay]")){MAP.play?mStop():mPlay();return}
