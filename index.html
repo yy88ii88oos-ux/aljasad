@@ -1,6 +1,56 @@
-<!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>فصلي عن بُعد</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
-<title>فصلي عن بُعد</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* ---------- خريطة الفصل ---------- */
+.map-btn{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:0}
+.sheet{transition:background .7s,color .7s,border-color .7s}
+.sheet.mapmode{background:radial-gradient(120% 80% at 20% 0%,color-mix(in srgb,var(--blue) 40%,#0A1220) 0%,#0A1220 70%);border-color:#0A1220;color:#EAF2F8}
+.sheet.mapmode .sheet-head{border-bottom-color:#ffffff22}
+.sheet.mapmode .sheet-head h1{color:#F4FAFF}
+.sheet.mapmode .sheet-head .s2,.sheet.mapmode .side-r,.sheet.mapmode .side-l{color:#B7C6D6}
+.sheet.mapmode .info,.sheet.mapmode .switch,.sheet.mapmode .grid{display:none}
+.sheet.mapmode .sheet-foot{border-top-color:#ffffff22;color:#B7C6D6}.sheet.mapmode .sheet-foot b{color:#EAF2F8}
+.smap{--acc:var(--blue2);padding:14px 0 4px}
+.mh{min-height:112px}
+.mh-k{color:var(--acc);font-weight:700;font-size:.95rem;transition:color .5s}
+.mh-h{margin:.15em 0 .25em;font-size:clamp(1.35rem,4.2vw,2.3rem);line-height:1.25;color:#F4FAFF;font-weight:800}
+.mh-l{margin:0;color:#B7C6D6}
+.mh .fade,.smap .fade{opacity:0;transform:translateY(6px)}
+.mh-k,.mh-h,.mh-l,.mp{transition:opacity .18s,transform .18s,color .5s}
+.mtools{display:flex;align-items:center;gap:12px;margin:10px 0 12px;flex-wrap:wrap}
+.mplay{background:#ffffff14;border:1px solid #ffffff30;color:#EAF2F8;border-radius:999px;padding:6px 16px;font-weight:700}
+.mhint{color:#8FA1B4;font-size:.85rem}
+.mg{position:relative;display:grid;gap:5px;direction:rtl}
+.mg button{font:inherit;cursor:pointer}
+.mg-frame{position:absolute;z-index:2;pointer-events:none;border:2px solid var(--acc);border-radius:14px;box-shadow:0 0 22px color-mix(in srgb,var(--acc) 60%,transparent),inset 0 0 18px color-mix(in srgb,var(--acc) 25%,transparent);opacity:0;transition:left .6s cubic-bezier(.2,.75,.15,1),top .6s cubic-bezier(.2,.75,.15,1),width .6s cubic-bezier(.2,.75,.15,1),height .6s cubic-bezier(.2,.75,.15,1),opacity .4s,border-color .5s}
+.mg-sub{background:none;border:0;border-inline-start:4px solid var(--c);color:#EAF2F8;font-weight:800;font-size:.82rem;text-align:start;padding:4px 8px;border-radius:4px;line-height:1.25;transition:background .3s}
+.mg.v .mg-sub{border-inline-start:0;border-bottom:4px solid var(--c);text-align:center;padding:4px 2px;font-size:.78rem}
+.mg-sub.act{background:color-mix(in srgb,var(--c) 22%,transparent)}
+.mg-wk{background:none;border:0;color:#8FA1B4;font-weight:700;font-size:.8rem;border-radius:8px;transition:background .3s,color .3s}
+.mg-wk.now{color:#fff;background:#ffffff1c}.mg-wk.act{color:#0A1220;background:var(--acc)}
+.mg-c{position:relative;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:10px;padding:5px 6px;color:#DCE7F2;text-align:start;overflow:hidden;
+  background:color-mix(in srgb,var(--c) 14%,transparent);transition:opacity .45s,filter .45s,transform .45s,background .45s,box-shadow .45s}
+.mg-c span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.66rem;line-height:1.3}
+.mg.v .mg-c span{-webkit-line-clamp:2;font-size:.68rem}
+.mg-c.past{background:color-mix(in srgb,var(--c) 42%,#0A1220);border-color:transparent;color:#fff}
+.mg-c.cur{background:var(--c);color:#0A1220;font-weight:700;box-shadow:0 0 16px color-mix(in srgb,var(--c) 70%,transparent)}
+.mg-c.hasrv::after{content:"";position:absolute;top:4px;left:4px;width:7px;height:7px;border-radius:9px;background:#fff;box-shadow:0 0 0 2px var(--c)}
+.mg-c.dim{opacity:.16;filter:saturate(.3)}
+.mg-c:hover{transform:translateY(-2px)}
+.mp{margin-top:16px;min-height:60px}
+.mp-t{color:#8FA1B4;font-size:.85rem;margin:6px 0}
+.mp-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.mp-c{background:#ffffff0c;border:1px solid #ffffff1c;border-top:3px solid var(--c);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.mp-c small{color:var(--c);font-weight:700}.mp-c i{color:#8FA1B4;font-style:normal}
+.smap a{color:#EAF2F8;text-decoration:none;font-weight:600}
+.smap .mp a:not(.mp-go){display:block;padding:3px 0}
+.smap a.rv{color:var(--c)}
+.mp-row{display:flex;flex-wrap:wrap;gap:8px}
+.mp-row a{background:#ffffff10;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);border-radius:999px;padding:6px 14px!important}
+.mp-bar{height:8px;border-radius:9px;background:#ffffff18;overflow:hidden;margin:4px 0 10px}.mp-bar i{display:block;height:100%;border-radius:9px;transition:width .8s}
+.smap .mp-c a.rv{background:none!important;border:0!important;margin:0!important;padding:3px 0!important;color:var(--c)!important;text-align:start;font-size:inherit}
+.mp-go{display:inline-block;margin-top:12px;background:var(--c);color:#0A1220!important;border-radius:999px;padding:7px 16px}
+@media (prefers-reduced-motion:reduce){.smap *,.sheet{transition:none!important}}
+</style></head><body>
+<title>التوزيع الذكي للمنهج</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap">
@@ -198,6 +248,54 @@ textarea,input[type=text]{width:100%;font-family:inherit;font-size:.95rem;border
 @media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet-head{grid-template-columns:1fr}.sheet-head .side-l,.sheet-head .side-r{text-align:center}}
 @media (max-width:360px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== درس بالشكل الجديد (v2) ===== */
+.v2{--c:var(--sci);--cs:var(--sci-soft)}
+.v2.soc{--c:var(--soc);--cs:var(--soc-soft)} .v2.life{--c:var(--life);--cs:var(--life-soft)} .v2.art{--c:var(--art);--cs:var(--art-soft)}
+.ph2{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(135deg,var(--cs),color-mix(in srgb,var(--c) 55%,var(--cs)));display:flex;align-items:center;justify-content:center;aspect-ratio:3/2}
+.ph2>span{font-weight:700;color:var(--c);opacity:.55;font-size:.95rem;padding:12px;text-align:center}
+.ph2>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero2{position:relative;margin:6px 0 14px}
+.hero2 .ph2{aspect-ratio:16/10;border-radius:22px}
+.hero2 .cap{position:absolute;inset:auto 0 0 0;padding:56px 18px 16px;border-radius:0 0 22px 22px;background:linear-gradient(transparent,rgba(5,15,25,.82));color:#fff}
+.hero2 .cap small{display:block;opacity:.85;font-size:.85rem;margin-bottom:4px}
+.hero2 .cap h2{font-family:var(--f-head);font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.2;margin:0;color:#fff}
+.modes{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px}
+.modes button{flex:1 1 0;min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;font:700 .95rem var(--f-body);cursor:pointer}
+.modes button[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.modes .btn{flex:1 1 100%;justify-content:center;min-height:46px;background:var(--stage);border-color:var(--stage);color:#fff}
+.warm2{background:var(--gold-soft);border-radius:16px;padding:14px 16px;margin:4px 0 16px;line-height:1.7}
+.warm2 b{display:block;color:var(--gold);margin-bottom:2px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:12px;margin-bottom:14px;animation:up2 .5s ease-out both}
+.step .ph2{margin-bottom:12px}
+.step h3{display:flex;align-items:center;gap:10px;font-family:var(--f-head);font-size:1.2rem;margin:4px 4px 8px}
+.step h3 i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:.95rem}
+.step .st{padding:0 4px 4px;line-height:1.75}
+.v2 details{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+.v2 summary{cursor:pointer;padding:14px 16px;font-weight:700;font-family:var(--f-head);list-style:none;display:flex;justify-content:space-between}
+.v2 summary::after{content:"+";color:var(--c);font-size:1.3rem;line-height:1}
+.v2 details[open] summary::after{content:"−"}
+.v2 details>div{padding:0 16px 16px;line-height:1.75}
+.fcs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
+.fc{flex:0 0 82%;scroll-snap-align:center;min-width:0;aspect-ratio:3/4;max-height:420px;perspective:900px;border:0;background:none;padding:0;cursor:pointer}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .fa,.fc .fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center}
+.fc .fa{background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));color:#fff;font:800 1.6rem/1.3 var(--f-head)}
+.fc .fa small{font:500 .85rem var(--f-body);opacity:.8;margin-top:14px}
+.fc .fb{background:var(--surface);border:2px solid var(--c);color:var(--ink);transform:rotateY(180deg);font-size:1.15rem;line-height:1.7}
+.fc .fb b{color:var(--c);font-family:var(--f-head);margin-bottom:8px}
+.fnav{display:flex;justify-content:center;gap:10px}
+.fnav button{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.2rem;cursor:pointer}
+.ch{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px}
+.ch .bar2{height:8px;border-radius:9px;background:var(--cs);overflow:hidden;margin-bottom:14px}.ch .bar2 i{display:block;height:100%;background:var(--c);transition:width .4s}
+.ch .qq{font:700 1.25rem/1.6 var(--f-head);margin:6px 0 14px}
+.ch .op{display:block;width:100%;text-align:start;min-height:52px;margin-bottom:10px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 1.05rem var(--f-body);cursor:pointer}
+.ch .op.ok{border-color:var(--ok);background:var(--ok-soft)} .ch .op.no{border-color:var(--bad);opacity:.75}
+.ch .end{text-align:center;padding:16px 0}.ch .end b{display:block;font:800 2.4rem var(--f-head);color:var(--c)}
+.simg{display:block;width:100%;max-height:42vh;object-fit:cover;border-radius:18px;margin:0 0 14px}
+@keyframes up2{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.step{animation:none}.fc .in{transition:none}}
+@media (min-width:760px){.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:center}.step .ph2{margin:0}.fc{flex-basis:300px}}
 </style>
 
 <div id="app" dir="rtl" lang="ar"></div>
@@ -254,6 +352,7 @@ FIG.repeat=`<div class="rep">
 const L={
 /* ================= العلوم ================= */
 "sci-scientist":{s:"sci",unit:"التهيئة: اعمل كالعلماء",t:"الطريقة العلمية والمهارات العلمية",
+img:{hero:"img/sci/method.webp",s:["","img/sci/method.webp","","","","img/sci/tools.webp"]},
 obj:["أتعرّف خطوات الطريقة العلمية وأرتبها.","أميّز مهارات العلم الأساسية وأستخدمها.","أحدّد المتغيرات في تجربة بسيطة.","أصمّم تجربة بسيطة لاختبار فرضية."],
 warm:"وضعنا نبتتين متشابهتين: الأولى قرب النافذة والثانية في خزانة مظلمة. بعد أسبوع ذبلت الثانية. لماذا في رأيك؟ وكيف نتأكد أن إجابتنا صحيحة؟",
 slides:[
@@ -270,6 +369,7 @@ hw:"اختر ظاهرة في بيتك (مثل: ذوبان مكعب ثلج، جف
 enr:{h:"إثراء: ابن الهيثم رائد المنهج التجريبي",b:"<p>العالِم المسلم الحسن بن الهيثم (عاش قبل نحو ألف عام) يُعدّ من أوائل من اعتمدوا على التجربة لإثبات الأفكار. في كتابه «المناظر» درس الضوء والإبصار، وأثبت بالتجربة أن العين ترى لأن الضوء ينعكس عن الأجسام ويدخل إليها.</p>"}},
 
 "sci-safety":{s:"sci",unit:"التهيئة: اعمل كالعلماء",t:"تعليمات السلامة",
+img:{hero:"img/sci/safety.webp",s:["","img/sci/safety.webp","","",""]},
 obj:["أتعرّف قواعد السلامة قبل التجربة وأثناءها وبعدها.","أقرأ رموز السلامة وأفهم معانيها.","أتصرّف بشكل صحيح عند وقوع حادث."],
 warm:"لو انسكب سائل على الطاولة أثناء تجربة، ماذا تفعل أولاً؟",
 slides:[
@@ -285,6 +385,7 @@ hw:"اصنع ملصقاً صغيراً بعنوان «قواعد السلامة 
 enr:{h:"إثراء: أرقام الطوارئ",b:"<p>احفظ أرقام الطوارئ في المملكة: <b>997</b> الهلال الأحمر (الإسعاف)، <b>998</b> الدفاع المدني، <b>999</b> الشرطة، و<b>911</b> الرقم الموحّد في عدد من المناطق.</p>"}},
 
 "sci-classify":{s:"sci",unit:"ممالك المخلوقات الحية",t:"تصنيف المخلوقات الحية",
+img:{hero:"img/live/1.webp",s:["","img/sci/levels.webp","","img/live/1.webp","",""]},
 obj:["أوضّح سبب تصنيف العلماء للمخلوقات الحية.","أرتّب مستويات التصنيف من المملكة إلى النوع.","أذكر ممالك المخلوقات الحية وأهم خصائص كل منها.","أميّز الفقاريات من اللافقاريات.","أستخدم المفتاح الثنائي للتعرّف على المخلوقات."],
 warm:"كيف تُرتَّب الكتب في مكتبة المدرسة أو المنتجات في السوبرماركت؟ ولماذا لا توضع عشوائياً؟",
 slides:[
@@ -301,6 +402,7 @@ hw:"صمّم مفتاحاً ثنائياً من ثلاثة أسئلة للتمي
 enr:{h:"إثراء: النمر العربي",b:"<p>النمر العربي من أندر الحيوانات في العالم ومهدّد بالانقراض. تعمل المملكة على حمايته وإكثاره، وخُصّص يوم <b>10 فبراير</b> يوماً للنمر العربي.</p>"}},
 
 "sci-plants":{s:"sci",unit:"ممالك المخلوقات الحية",t:"النباتات",
+img:{hero:"img/live/3.webp",s:["","img/sci/vascular.webp","img/live/3.webp","img/sci/photosynthesis.webp","","img/live/2.webp"]},
 obj:["أذكر خصائص مملكة النباتات.","أقارن بين النباتات الوعائية واللاوعائية.","أصف وظائف الجذر والساق والورقة.","أشرح عمليتي البناء الضوئي والتنفس."],
 warm:"النبات لا يأكل مثلنا، فمن أين يحصل على غذائه؟",
 slides:[
@@ -317,6 +419,7 @@ hw:"غطِّ ورقة نبات في بيتك بكيس بلاستيكي شفاف 
 enr:{h:"إثراء: النخلة السعودية",b:"<p>في المملكة أكثر من 30 مليون نخلة، وهي من أكبر منتجي التمور في العالم. النخلة نبات زهري وعائي، وتُلقَّح يدوياً منذ القدم بنقل حبوب اللقاح من النخلة الذكر (الفحّال) إلى الأنثى.</p>"}},
 
 "sci-repro":{s:"sci",unit:"الآباء والأبناء",t:"التكاثر",
+img:{hero:"img/live/4.webp",s:["","img/sci/asexual.webp","","img/live/4.webp",""]},
 obj:["أوضّح أهمية التكاثر لاستمرار الحياة.","أصف انقسام الخلايا للنمو والتعويض.","أقارن بين التكاثر الجنسي واللاجنسي.","أذكر طرائق التكاثر اللاجنسي بأمثلة.","أميّز الصفات الموروثة من المكتسبة."],
 warm:"لماذا يشبه بعضكم أباه أو أمه؟ وهل تشبههم في كل شيء؟",
 slides:[
@@ -332,6 +435,7 @@ hw:"اكتب مقارنة في جدول بين التكاثر الجنسي وا�
 enr:{h:"إثراء: لماذا يفضّل المزارعون الفسائل؟",b:"<p>إذا زُرعت نواة التمر فقد تنتج نخلة بصفات مختلفة عن أمها. أما الفسيلة فتنتج نخلة مطابقة تماماً للنخلة الأم، فيضمن المزارع جودة التمر نفسه (سكري، خلاص، عجوة...).</p>"}},
 
 "sci-lifecycle":{s:"sci",unit:"الآباء والأبناء",t:"دورات الحياة",
+img:{hero:"img/live/5.webp",s:["","","img/sci/pollination.webp","img/live/6.webp","img/live/5.webp","img/sci/frog.webp"]},
 obj:["أصف مراحل دورة حياة النبات الزهري.","أحدّد أجزاء الزهرة ووظائفها.","أشرح التلقيح والإخصاب وتكوّن البذرة والثمرة.","أقارن بين التحول الكامل والتحول الناقص.","أصف دورة حياة الضفدع."],
 warm:"ما الذي يحدث لبذرة الفول إذا وضعناها في قطن مبلل لعدة أيام؟",
 slides:[
@@ -348,6 +452,7 @@ hw:"ارسم دورة حياة الفراشة أو الضفدع في شكل دا
 enr:{h:"إثراء: الجراد الصحراوي",b:"<p>الجراد الصحراوي يمر بالتحول الناقص. حين تتجمع الحوريات بأعداد كبيرة تتغير ألوانها وسلوكها وتتحول إلى أسراب ضخمة قد تقطع مئات الكيلومترات. لذلك تراقبه المملكة ضمن جهود دولية لحماية المحاصيل.</p>"}},
 
 "sci-relations":{s:"sci",unit:"التفاعلات في الأنظمة البيئية",t:"العلاقات في الأنظمة البيئية",
+img:{hero:"img/live/7.webp",s:["img/live/7.webp","img/sci/food-web.webp","img/live/8.webp","img/sci/pyramid.webp",""]},
 obj:["أميّز المكونات الحية وغير الحية في النظام البيئي.","أصنّف المخلوقات إلى منتجات ومستهلكات ومحللات.","أتتبع انتقال الطاقة في السلسلة والشبكة الغذائية.","أفسّر هرم الطاقة.","أصف العلاقات بين المخلوقات: التقايض والتعايش والتطفل والتنافس والافتراس."],
 warm:"لو اختفت جميع النباتات من الصحراء، ماذا يحدث للجربوع؟ وللثعلب الذي يأكله؟",
 slides:[
@@ -363,6 +468,7 @@ hw:"ارسم سلسلة غذائية من بيئة بحرية (البحر الأ
 enr:{h:"إثراء: محمية عروق بني معارض",b:"<p>محمية في أطراف الربع الخالي مسجّلة في قائمة التراث العالمي لليونسكو (2023). أُعيد إليها المها العربي والغزلان بعد أن كادت تختفي، فعادت إليها الشبكة الغذائية الطبيعية.</p>"}},
 
 "sci-adapt":{s:"sci",unit:"التفاعلات في الأنظمة البيئية",t:"التكيف والبقاء",
+img:{hero:"img/live/9.webp",s:["img/sci/adaptations.webp","img/sci/camel.webp","img/sci/camouflage.webp","img/live/9.webp","",""]},
 obj:["أعرّف التكيف وأوضح أهميته للبقاء.","أميّز التكيفات التركيبية من السلوكية.","أصف التمويه والمحاكاة.","أعطي أمثلة على تكيفات النباتات والحيوانات في بيئات المملكة."],
 warm:"لماذا يستطيع الجمل أن يمشي في الصحراء أياماً دون ماء، بينما لا يستطيع الحصان ذلك؟",
 slides:[
@@ -379,6 +485,7 @@ hw:"اختر حيواناً من بيئة المملكة (الضب، الوعل�
 enr:{h:"إثراء: الضب",b:"<p>الضب يحفر جحوراً عميقة يحتمي بها من الحرارة، ويحصل على معظم الماء من غذائه، وذيله الشوكي سلاح للدفاع. كما يغير لونه فيصبح أفتح في الحر ليعكس أشعة الشمس.</p>"}},
 
 "sci-cycles":{s:"sci",unit:"الدورات والتغيرات في الأنظمة البيئية",t:"الدورات في الأنظمة البيئية",
+img:{hero:"img/live/10.webp",s:["img/sci/water-cycle.webp","img/live/10.webp","img/sci/o2-co2.webp","","img/sci/decomposers.webp"]},
 obj:["أوضح أن المواد تتنقل في دورات داخل النظام البيئي.","أصف مراحل دورة الماء.","أشرح دورة الأكسجين وثاني أكسيد الكربون.","أصف دورة النيتروجين ودور البكتيريا فيها."],
 warm:"ماء المطر الذي نزل أمس، أين كان قبل شهر؟ وأين سيكون بعد شهر؟",
 slides:[
@@ -394,6 +501,7 @@ hw:"ارسم دورة الماء بأسلوبك مع كتابة المراحل �
 enr:{h:"إثراء: الاستمطار في المملكة",b:"<p>تنفذ المملكة برنامجاً لاستمطار السحب: تُرش مواد خاصة داخل الغيوم المناسبة بالطائرات لتساعد قطرات الماء على التجمع والكبر، فيزيد الهطول. وهو تطبيق علمي على مرحلتي التكاثف والهطول.</p>"}},
 
 "sci-changes1":{s:"sci",unit:"الدورات والتغيرات في الأنظمة البيئية",t:"التغيرات في الأنظمة البيئية (1): الأسباب والتعاقب",
+img:{hero:"img/live/12.webp",s:["img/live/12.webp","","","",""]},
 obj:["أذكر أسباباً طبيعية لتغير الأنظمة البيئية.","أعرّف التعاقب البيئي.","أقارن بين التعاقب الأولي والثانوي.","أصف المجتمع المستقر (الذروة)."],
 warm:"أرض احترقت أعشابها بالكامل. هل ستبقى جرداء إلى الأبد؟ ماذا سيحدث لها بعد سنوات؟",
 slides:[
@@ -409,6 +517,7 @@ hw:"اكتب قصة قصيرة (5 أسطر) بعنوان «أرض بعد الح�
 enr:{h:"إثراء: الحرّات في المملكة",b:"<p>في المملكة حرّات بركانية واسعة مثل حرّة رهط وحرّة خيبر. على صخورها السوداء يمكن ملاحظة بدايات التعاقب الأولي: أشنات ملوّنة على الصخور، ثم نباتات صغيرة في الشقوق.</p>"}},
 
 "sci-changes2":{s:"sci",unit:"الدورات والتغيرات في الأنظمة البيئية",t:"التغيرات في الأنظمة البيئية (2): الإنسان والمحافظة",
+img:{hero:"img/live/11.webp",s:["img/live/11.webp","","","img/live/12.webp",""]},
 obj:["أصف أثر أنشطة الإنسان في الأنظمة البيئية.","أميّز الأنواع المهددة بالانقراض والمنقرضة.","أوضح خطر الأنواع الدخيلة.","أقترح طرقاً للمحافظة على الأنظمة البيئية."],
 warm:"لماذا لا نرى اليوم الأسد العربي أو النعامة العربية في صحرائنا؟",
 slides:[
@@ -424,6 +533,7 @@ hw:"اكتب ثلاث أفعال يومية تستطيع أسرتك القيام
 enr:{h:"إثراء: عودة المها العربي",b:"<p>انقرض المها العربي من البرية في سبعينيات القرن الماضي تقريباً، ثم أُكثر في الأسر وأُعيد إطلاقه في محميات المملكة، فانتقل من «منقرض في البرية» إلى «معرّض للخطر». قصة نجاح تبيّن قيمة المحافظة.</p>"}},
 
 "sci-landforms":{s:"sci",unit:"أرضنا المتغيرة",t:"معالم سطح الأرض",
+img:{hero:"img/sci/volcano.webp",s:["img/earth/s3.webp","img/earth/s0.webp","img/earth/s1.webp","img/sci/topo.webp","img/earth/s4.webp"]},
 obj:["أصف طبقات الأرض.","أتعرّف معالم سطح اليابسة بأمثلة من المملكة.","أصف معالم قاع المحيط.","أقرأ الخريطة الطبوغرافية وأفسّر خطوط الكنتور."],
 warm:"لو حفرنا حفرة عميقة جداً في الأرض، ماذا نتوقع أن نجد؟",
 slides:[
@@ -439,6 +549,7 @@ hw:"ارسم خريطة المملكة البسيطة، وحدد عليها: ج�
 enr:{h:"إثراء: جبل السودة",b:"<p>يقع جبل السودة في منطقة عسير، وتزيد قمته على 3000 متر فوق سطح البحر، فهو من أعلى قمم المملكة. لذلك يكون جوه بارداً ممطراً، وتنمو فيه غابات العرعر.</p>"}},
 
 "sci-processes":{s:"sci",unit:"أرضنا المتغيرة",t:"العمليات المؤثرة في سطح الأرض",
+img:{hero:"img/live/15.webp",s:["img/sci/weathering.webp","img/sci/erosion.webp","img/sci/deposition.webp","img/earth/s5.webp","img/sci/soil.webp"]},
 obj:["أميّز التجوية الميكانيكية من الكيميائية.","أوضح عوامل التعرية.","أصف الترسيب وما ينتج عنه.","أشرح التغيرات السريعة: الزلازل والبراكين والانهيارات الأرضية.","أقترح طرقاً لحماية التربة."],
 warm:"لماذا تبدو الجبال القديمة مستديرة القمم بينما الجبال الحديثة حادة؟",
 slides:[
@@ -454,6 +565,7 @@ hw:"صوّر (أو ارسم) مثالاً على التجوية أو التعر�
 enr:{h:"إثراء: بركان المدينة المنورة",b:"<p>في عام 654هـ ثار بركان في حرّة رهط جنوب شرقي المدينة المنورة، وسالت حممه حتى اقتربت من المدينة ثم توقفت. يراقب العلماء الحرّات في المملكة اليوم بأجهزة رصد الزلازل.</p>"}},
 
 "sci-energy1":{s:"sci",unit:"حماية موارد الأرض",t:"مصادر الطاقة (1): الموارد والوقود الأحفوري",
+img:{hero:"img/earth/s11.webp",s:["img/earth/s13.webp","img/earth/s11.webp","img/live/18.webp","img/earth/s18.webp","img/sci/nuclear.webp"]},
 obj:["أميّز الموارد المتجددة من غير المتجددة.","أصف كيف تكوّن الوقود الأحفوري.","أذكر أنواع الوقود الأحفوري واستخداماته.","أوضح مشكلات استخدام الوقود الأحفوري."],
 warm:"عدّد الأجهزة التي استخدمتها منذ استيقاظك اليوم. من أين جاءت الطاقة التي شغّلتها؟",
 slides:[
@@ -469,6 +581,7 @@ hw:"صمم جدولاً تقارن فيه بين النفط والغاز الط�
 enr:{h:"إثراء: حقل الغوّار",b:"<p>يقع حقل الغوّار في المنطقة الشرقية، وهو أكبر حقل نفط بري في العالم. اكتُشف عام 1948م، ويمتد أكثر من 200 كيلومتر طولاً.</p>"}},
 
 "sci-energy2":{s:"sci",unit:"حماية موارد الأرض",t:"مصادر الطاقة (2): الطاقة المتجددة والترشيد",
+img:{hero:"img/earth/s12.webp",s:["img/earth/s12.webp","","img/sci/ksa-renew.webp","img/earth/s14.webp"]},
 obj:["أصف مصادر الطاقة المتجددة.","أقارن بين مزايا مصادر الطاقة المتجددة وعيوبها.","أتعرّف مشاريع الطاقة المتجددة في المملكة.","أقترح طرقاً لترشيد استهلاك الطاقة."],
 warm:"الشمس تشرق على المملكة معظم أيام السنة. كيف يمكن أن نستفيد من ذلك؟",
 slides:[
@@ -483,6 +596,7 @@ hw:"صمم ملصقاً توعوياً بعنوان «طاقتنا مسؤولي�
 enr:{h:"إثراء: كيف تعمل الخلية الشمسية؟",b:"<p>الخلية الشمسية مصنوعة غالباً من السيليكون المستخرج من الرمل. عندما يسقط الضوء عليها يحرّك جسيمات صغيرة جداً داخلها فيتولد تيار كهربائي. والغبار يقلل كفاءتها، لذلك تُنظف الألواح باستمرار في المناطق الصحراوية.</p>"}},
 
 "sci-air":{s:"sci",unit:"حماية موارد الأرض",t:"الهواء والماء (1): الهواء",
+img:{hero:"img/air/hero.webp",s:["img/air/1.webp","img/air/2.webp","img/air/3.webp","img/air/4.webp","img/air/5.webp"]},
 obj:["أذكر مكونات الهواء.","أحدد مصادر تلوث الهواء.","أصف آثار التلوث: الضباب الدخاني والمطر الحمضي.","أوضح أهمية طبقة الأوزون.","أقترح طرقاً لحماية الهواء."],
 warm:"لماذا يُنصح مرضى الربو بالبقاء في البيت في أيام الغبار؟",
 slides:[
@@ -493,11 +607,12 @@ slides:[
 {h:"كيف نحمي الهواء؟",b:`<ul><li>استخدام <b>النقل العام</b> كقطار الرياض والحافلات.</li><li>التشجير، فالأشجار تنقي الهواء.</li><li>تركيب المرشحات (الفلاتر) في مداخن المصانع.</li><li>عدم حرق النفايات.</li><li>استخدام الطاقة المتجددة وترشيد الكهرباء.</li></ul>`}],
 vocab:[["الغلاف الجوي","طبقة الهواء المحيطة بالأرض."],["تلوث الهواء","دخول مواد ضارة إلى الهواء."],["الضباب الدخاني","خليط من الدخان والضباب."],["المطر الحمضي","مطر اختلط بغازات ملوثة."],["طبقة الأوزون","طبقة تحمي الأرض من الأشعة فوق البنفسجية."]],
 act:{t:"تجربة: صائد الغبار",steps:["الصق قطعة شريط لاصق على بطاقة ووجهها اللاصق للخارج.","ضع واحدة قرب النافذة وأخرى داخل الغرفة لمدة يومين.","افحصهما بعدسة مكبرة.","أي المكانين أكثر تلوثاً؟ لماذا؟"]},
-quiz:[["أكثر غاز في الهواء:","النيتروجين","الأكسجين","ثاني أكسيد الكربون","الأرجون"],["طبقة الأوزون تحمينا من:","الأشعة فوق البنفسجية","المطر","الرياح","الغبار"],["المطر الذي يختلط بغازات المصانع:","المطر الحمضي","الضباب الدخاني","الندى","البَرَد"],["من طرق حماية الهواء:","استخدام النقل العام","حرق النفايات","زيادة عدد السيارات","قطع الأشجار"]],
+quiz:[["أكثر غاز في الهواء:","النيتروجين","الأكسجين","ثاني أكسيد الكربون","الأرجون"],["طبقة الأوزون تحمينا من:","الأشعة فوق البنفسجية","المطر","الرياح","الغبار"],["المطر الذي يختلط بغازات المصانع:","المطر الحمضي","الضباب الدخاني","الندى","البَرَد"],["من طرق حماية الهواء:","استخدام النقل العام","حرق النفايات","زيادة عدد السيارات","قطع الأشجار"],["غاز نتنفسه ونسبته في الهواء نحو 21٪:","الأكسجين","النيتروجين","الأرجون","الهيليوم"],["من المصادر الطبيعية لتلوث الهواء:","العواصف الغبارية","عوادم السيارات","دخان المصانع","حرق النفايات"],["خليط من الدخان والضباب يغطي المدن المزدحمة:","الضباب الدخاني","المطر الحمضي","طبقة الأوزون","بخار الماء"],["طبقة الهواء المحيطة بالأرض تسمى:","الغلاف الجوي","طبقة الأوزون","الضباب الدخاني","القشرة الأرضية"]],
 hw:"اكتب رسالة قصيرة لأهل حيّك تقترح فيها 3 طرق للحد من تلوث الهواء.",
 enr:{h:"إثراء: قطار الرياض",b:"<p>افتُتح مترو الرياض عام 2024م، وهو من أكبر شبكات المترو التي أُنشئت دفعة واحدة في العالم. كل رحلة بالمترو بدلاً من السيارة تعني عوادم أقل وهواء أنقى.</p>"}},
 
 "sci-water":{s:"sci",unit:"حماية موارد الأرض",t:"الهواء والماء (2): الماء",
+img:{hero:"img/earth/s16.webp",s:["img/earth/s15.webp","img/earth/s16.webp","img/sci/water-pollution.webp","img/earth/s17.webp","img/live/20.webp"]},
 obj:["أصف توزيع الماء على الأرض.","أتعرّف مصادر المياه في المملكة.","أحدد مصادر تلوث الماء.","أصف مراحل تنقية مياه الشرب.","أقترح طرقاً للمحافظة على الماء."],
 warm:"المملكة ليس فيها أنهار دائمة. فمن أين يأتي الماء الذي نشربه؟",
 slides:[
@@ -513,7 +628,7 @@ hw:"احسب كمية الماء التي تستهلكها في يوم واحد 
 enr:{h:"إثراء: محطات التحلية",b:"<p>تعمل محطات التحلية بطريقتين رئيستين: <b>التقطير</b> (تسخين ماء البحر ثم تكثيف البخار العذب) و<b>التناضح العكسي</b> (دفع الماء بضغط عالٍ عبر أغشية دقيقة تحجز الأملاح). وتتجه المملكة إلى تشغيل التحلية بالطاقة الشمسية.</p>"}},
 
 /* ================= التربية الفنية ================= */
-"art-materials":{s:"art",unit:"مجال الرسم",t:"الخامات المختلفة",
+"art-materials":{img:{hero:"img/art/art-materials.webp"},s:"art",unit:"مجال الرسم",t:"الخامات المختلفة",
 obj:["أتعرّف خامات الرسم المختلفة وخصائصها.","أجرّب تأثيرات كل خامة.","أميّز الألوان الأساسية والثانوية والحارة والباردة.","أختار الخامة المناسبة لموضوع رسمي."],
 warm:"لو أردت رسم سماء صافية متدرجة، هل تختار ألواناً خشبية أم مائية أم شمعية؟ ولماذا؟",
 slides:[
@@ -528,7 +643,7 @@ quiz:[["قلم الرصاص المناسب للتظليل الداكن:","6B","H
 hw:"ارسم منظراً بسيطاً واستخدم فيه خامتين مختلفتين على الأقل، واكتب اسم كل خامة.",
 enr:{h:"إثراء: الفنان والخامة",b:"<p>يختار الفنانون الخامة بحسب الإحساس الذي يريدونه: الألوان المائية تعطي إحساساً بالخفة والشفافية، والشمعية تعطي قوة وحيوية. جرّب رسم الموضوع نفسه بخامتين ولاحظ كيف يتغير الإحساس.</p>"}},
 
-"art-perspective":{s:"art",unit:"مجال الرسم",t:"المنظور والنسب والتناسب",
+"art-perspective":{img:{hero:"img/art/art-perspective.webp"},s:"art",unit:"مجال الرسم",t:"المنظور والنسب والتناسب",
 obj:["أتعرّف خط الأفق ونقطة التلاشي.","أطبّق قواعد المنظور في رسم منظر.","أتعرّف نسب جسم الإنسان.","أرسم أشكالاً متناسبة الأجزاء."],
 warm:"عندما تقف في شارع طويل، لماذا تبدو أعمدة الإنارة البعيدة أصغر من القريبة مع أنها متساوية؟",
 slides:[
@@ -543,7 +658,7 @@ quiz:[["النقطة التي تلتقي عندها الخطوط المتواز�
 hw:"صوّر أو ارسم منظراً من بيتك يظهر فيه المنظور، وحدد عليه خط الأفق ونقطة التلاشي.",
 enr:{h:"إثراء: المنظور في الفن الإسلامي",b:"<p>لم يهتم كثير من رسامي المخطوطات الإسلامية (المنمنمات) بالمنظور الواقعي، بل رسموا الأشياء من أكثر من زاوية في الصورة نفسها، وكبّروا الشخصيات المهمة لإبرازها. هذا اختيار فني مقصود وليس خطأ.</p>"}},
 
-"art-minarets":{s:"art",unit:"مجال الرسم",t:"المآذن والقباب في العمارة الإسلامية (1): التعرف والتذوق",
+"art-minarets":{img:{hero:"img/art/art-minarets.webp"},s:"art",unit:"مجال الرسم",t:"المآذن والقباب في العمارة الإسلامية (1): التعرف والتذوق",
 obj:["أتعرّف وظيفة المئذنة والقبة في المسجد.","أميّز أشكال المآذن في العمارة الإسلامية.","أميّز أشكال القباب.","أتذوق جمال العناصر المعمارية في مساجد المملكة والعالم الإسلامي."],
 warm:"ما أول شيء تراه من بعيد عندما تقترب من مسجد؟",
 slides:[
@@ -558,7 +673,7 @@ quiz:[["وظيفة المئذنة الأساسية:","رفع الأذان ليُ
 hw:"اجمع صوراً لثلاث مآذن مختلفة الأشكال وصنفها في لوحة صغيرة.",
 enr:{h:"إثراء: مئذنة القيروان",b:"<p>يحمل اسم مدرستنا اسم مدينة القيروان في تونس، وفيها جامع عقبة بن نافع الذي تُعد مئذنته المربعة من أقدم المآذن القائمة في العالم الإسلامي، وقد أثّر شكلها في مآذن المغرب والأندلس.</p>"}},
 
-"art-minarets2":{s:"art",unit:"مجال الرسم",t:"المآذن والقباب في العمارة الإسلامية (2): رسم منظر معماري",
+"art-minarets2":{img:{hero:"img/art/art-minarets2.webp"},s:"art",unit:"مجال الرسم",t:"المآذن والقباب في العمارة الإسلامية (2): رسم منظر معماري",
 obj:["أحلل المسجد إلى أشكال هندسية بسيطة.","أرسم منظراً لمسجد بمئذنة وقبة بنسب مناسبة.","أطبق المنظور والتلوين في منظر معماري.","أضيف عناصر زخرفية معمارية."],
 warm:"لو نظرنا إلى المسجد على أنه مجموعة أشكال هندسية، ما الأشكال التي نراها؟",
 slides:[
@@ -572,7 +687,7 @@ quiz:[["الشكل الهندسي الذي نرسم به القبة:","نصف ا
 hw:"أكمل رسم المسجد ولوّنه، وصوّره وأرسله للمعلم.",
 enr:{h:"إثراء: المعماري المسلم والضوء",b:"<p>صمم المعماريون المسلمون النوافذ أسفل القباب ليدخل الضوء فيبدو كأن القبة معلّقة في الهواء. وتطورت هذه الفكرة إلى المشربيات التي تُدخل الضوء والهواء وتحفظ الخصوصية.</p>"}},
 
-"art-crafts":{s:"art",unit:"مجال الرسم",t:"الحرف الشعبية",
+"art-crafts":{img:{hero:"img/art/art-crafts.webp"},s:"art",unit:"مجال الرسم",t:"الحرف الشعبية",
 obj:["أتعرّف أهم الحرف الشعبية في المملكة.","أقدّر قيمة الحرف التراثية والحرفيين.","أرسم موضوعاً من الحرف الشعبية بأسلوب فني."],
 warm:"هل في بيتكم قطعة تراثية مصنوعة يدوياً (سجادة، مبخرة، سلة)؟ من صنعها؟",
 slides:[
@@ -586,7 +701,7 @@ quiz:[["فن نقش جدران البيوت بألوان زاهية في عسي�
 hw:"اسأل أحد كبار السن في أسرتك عن حرفة شعبية يعرفها، واكتب ثلاث معلومات عنها مع رسمة.",
 enr:{h:"إثراء: ألوان السدو",b:"<p>يرمز كل نقش في السدو إلى شيء من البيئة: المثلثات قد ترمز إلى الجبال، والخطوط المتعرجة إلى الرمال والطريق، والشجرة إلى الحياة. وتُصبغ الخيوط قديماً بأصباغ طبيعية من النباتات كالحناء والكركم.</p>"}},
 
-"art-abstract":{s:"art",unit:"مجال الزخرفة",t:"تجريد وحدة زخرفية نباتية",
+"art-abstract":{img:{hero:"img/art/art-abstract.webp"},s:"art",unit:"مجال الزخرفة",t:"تجريد وحدة زخرفية نباتية",
 obj:["أعرّف الزخرفة وأميز أنواعها في الفن الإسلامي.","أعرّف التجريد (التحوير).","أجرّد عنصراً نباتياً إلى وحدة زخرفية متماثلة.","أطبق أسس التصميم: التماثل والتكرار والتوازن."],
 warm:"انظر إلى ورقة شجر: ما الخطوط والأشكال الأساسية فيها لو أردنا رسمها بأبسط شكل؟",
 slides:[
@@ -601,7 +716,7 @@ quiz:[["تبسيط الشكل الطبيعي وتحويله إلى شكل زخر
 hw:"جرّد زهرة إلى وحدة زخرفية متماثلة ولوّنها بثلاثة ألوان فقط.",
 enr:{h:"إثراء: لماذا جرّد الفنان المسلم؟",b:"<p>اتجه الفنان المسلم إلى تجريد العناصر النباتية وتحويلها إلى أشكال زخرفية بديعة، فأبدع أسلوباً فريداً يُعرف به الفن الإسلامي في كل العالم، يجمع بين الجمال والنظام والدقة الهندسية.</p>"}},
 
-"art-tawriq":{s:"art",unit:"مجال الزخرفة",t:"التوريق في الزخارف الإسلامية",
+"art-tawriq":{img:{hero:"img/art/art-tawriq.webp"},s:"art",unit:"مجال الزخرفة",t:"التوريق في الزخارف الإسلامية",
 obj:["أعرّف التوريق (الأرابيسك).","أحدد عناصر التوريق وخصائصه.","أتعرّف أماكن استخدامه في الفنون الإسلامية.","أنفّذ تصميماً زخرفياً بأسلوب التوريق."],
 warm:"تأمل صورة لباب مسجد قديم أو صفحة مصحف مزخرفة. ما الذي تلاحظه في الأغصان والأوراق؟",
 slides:[
@@ -616,7 +731,7 @@ quiz:[["الاسم الغربي للتوريق:","الأرابيسك","المو�
 hw:"صمّم فاصل كتاب (علامة صفحة) مزخرفاً بالتوريق.",
 enr:{h:"إثراء: كسوة الكعبة",b:"<p>تُزيَّن كسوة الكعبة المشرفة بآيات قرآنية محاطة بزخارف إسلامية مطرّزة بخيوط مطلية بالذهب والفضة، ويعمل عليها حرفيون مهرة في مجمّع الملك عبدالعزيز لكسوة الكعبة المشرفة بمكة المكرمة.</p>"}},
 
-"art-stencil":{s:"art",unit:"مجال الطباعة",t:"مطبوعات بالتفريغ",
+"art-stencil":{img:{hero:"img/art/art-stencil.webp"},s:"art",unit:"مجال الطباعة",t:"مطبوعات بالتفريغ",
 obj:["أعرّف الطباعة وأهميتها.","أتعرّف أنواع الطباعة اليدوية.","أميّز التفريغ الموجب من السالب.","أنفّذ مطبوعة بطريقة التفريغ (الاستنسل) بأمان."],
 warm:"كيف تُكتب أرقام اللوحات على جدران المدارس والمستودعات بشكل متطابق تماماً؟",
 slides:[
@@ -631,7 +746,7 @@ quiz:[["الطباعة التي يمر فيها اللون من فتحات في 
 hw:"اطبع شعاراً بسيطاً لاسمك أو لفصلك بطريقة التفريغ، وصوّره وأرسله.",
 enr:{h:"إثراء: الاستنسل في حياتنا",b:"<p>تُستخدم طريقة التفريغ في رسم الخطوط والأسهم على الطرق ومواقف السيارات، وكتابة الأرقام على الصناديق، وتزيين الجدران والأقمشة، وحتى في تزيين الكعك والقهوة بالسكر أو الكاكاو!</p>"}},
 
-"art-stencilpat":{s:"art",unit:"مجال الطباعة",t:"طباعة زخرفية بالتفريغ",
+"art-stencilpat":{img:{hero:"img/art/art-stencilpat.webp"},s:"art",unit:"مجال الطباعة",t:"طباعة زخرفية بالتفريغ",
 obj:["أصمم وحدة زخرفية مناسبة للطباعة بالتفريغ.","أتعرّف أنظمة تكرار الوحدة الزخرفية.","أطبع شريطاً أو مساحة زخرفية بنظام تكرار.","أطبع بأكثر من لون."],
 warm:"تأمل بلاط أرضية بيتك أو نقوش سجادة: كيف تتكرر الأشكال فيها؟",
 slides:[
@@ -647,6 +762,7 @@ hw:"اطبع ورقة تغليف صغيرة بنظام نصف الإسقاط.",
 enr:{h:"إثراء: البلاط الإسلامي",b:"<p>في قصور الأندلس ومساجد أصفهان وإسطنبول بلاطات زخرفية تتكرر فيها وحدة واحدة آلاف المرات بأنظمة تكرار دقيقة، فتغطي جدراناً كاملة بتصميم متصل. وهو المبدأ نفسه الذي نطبقه في الطباعة بالتفريغ.</p>"}},
 
 "art-relief":{s:"art",unit:"مجال الخزف",t:"زخارف بارزة على المسطحات الطينية",
+img:{hero:"img/art/relief-1.webp",s:["","","","img/art/relief-1.webp",""]},
 obj:["أتعرّف خامة الطين وخصائصها ومراحل جفافها.","أجهّز لوحاً (مسطحاً) طينياً منتظم السمك.","أميز طرق الزخرفة البارزة: الإضافة والحفر والضغط.","أنفّذ لوحة طينية بزخارف بارزة."],
 warm:"لو ضغطت قطعة نقود على صلصال ثم رفعتها، ماذا تلاحظ؟",
 slides:[
@@ -661,7 +777,7 @@ quiz:[["الطين بعد حرقه في الفرن يسمى:","الخزف","ال
 hw:"نفذ بطريقة الضغط بلاطة صغيرة من الصلصال أو عجينة الملح، واستخدم أوراق نباتات من بيتك.",
 enr:{h:"إثراء: فخار الأحساء",b:"<p>تشتهر الأحساء بصناعة الفخار منذ مئات السنين، خصوصاً قرب جبل القارة. ويُصنع فيها الزير (لتبريد الماء) والمباخر والأواني، وتُزيّن بزخارف محفورة ومضغوطة.</p>"}},
 
-"art-slabs":{s:"art",unit:"مجال الخزف",t:"تشكيل المجسم بطريقة الشرائح الطينية",
+"art-slabs":{img:{hero:"img/art/art-slabs.webp"},s:"art",unit:"مجال الخزف",t:"تشكيل المجسم بطريقة الشرائح الطينية",
 obj:["أتعرّف طرق التشكيل بالطين.","أصف طريقة الشرائح الطينية.","أشكّل مجسماً (صندوقاً أو أسطوانة) بالشرائح.","أزخرف المجسم بما تعلمته من زخارف بارزة."],
 warm:"كيف يمكن أن نصنع علبة من الطين إذا كان معنا ألواح طينية مسطحة فقط؟",
 slides:[
@@ -791,249 +907,260 @@ ${[[30,85],[180,25],[330,85],[180,145]].map(([x,y])=>`<g transform="translate(${
 });
 Object.assign(L,{
 /* ===== الدراسات الاجتماعية ===== */
-"soc-solar":C("soc",U1,"المجموعة الشمسية",["أصف مكونات المجموعة الشمسية.","أرتب الكواكب حسب بعدها عن الشمس.","أميز الكواكب الداخلية من الخارجية."],"لماذا نرى الشمس كبيرة مع أن هناك نجوماً أكبر منها بكثير؟",
+"soc-solar":Object.assign(C("soc",U1,"المجموعة الشمسية",["أصف مكونات المجموعة الشمسية.","أرتب الكواكب حسب بعدها عن الشمس.","أميز الكواكب الداخلية من الخارجية."],"لماذا نرى الشمس كبيرة مع أن هناك نجوماً أكبر منها بكثير؟",
 [["الكون والمجرة",`<p>الكون كل ما خلقه الله من أجرام وفضاء. تتجمع النجوم في <b>مجرات</b>، ومجرتنا <b>درب التبانة</b>.</p>${FIG.solar}`],
 ["مكونات المجموعة الشمسية",T([["الشمس","نجم مضيء بذاته، مصدر الضوء والحرارة."],["الكواكب","ثمانية أجرام معتمة تدور حول الشمس."],["الأقمار","تدور حول الكواكب، كالقمر حول الأرض."],["الكويكبات والمذنبات","أجرام صغيرة، أكثر الكويكبات بين المريخ والمشتري."]])],
 ["الكواكب الداخلية والخارجية",T([["الداخلية (صخرية)","عطارد، الزهرة، الأرض، المريخ: صغيرة الحجم وقريبة من الشمس."],["الخارجية (غازية)","المشتري، زحل، أورانوس، نبتون: ضخمة ولها حلقات وأقمار كثيرة."]])+`<div class="hint">الأرض الكوكب الثالث، والوحيد المعروف بوجود الماء السائل والحياة عليه.</div>`]],
 [["المجرة","تجمع هائل من النجوم."],["الكوكب","جرم معتم يدور حول الشمس."],["القمر","تابع يدور حول كوكب."],["المذنب","جرم جليدي له ذيل عند اقترابه من الشمس."]],
 [["أقرب الكواكب إلى الشمس:","عطارد","الأرض","المريخ","نبتون"],["أكبر كواكب المجموعة الشمسية:","المشتري","زحل","الأرض","الزهرة"],["الشمس تُعد:","نجماً","كوكباً","قمراً","مذنباً"],["ترتيب الأرض بعداً عن الشمس:","الثالث","الأول","الرابع","الخامس"]],
-["نشاط: نموذج المجموعة الشمسية","ارسم الشمس في طرف ورقة طويلة.","ارسم الكواكب الثمانية بالترتيب وبأحجام تقريبية.","لوّن الداخلية بلون والخارجية بلون آخر."],"اكتب جملة تساعدك على حفظ ترتيب الكواكب.",["قال تعالى","﴿وَالشَّمْسُ تَجْرِي لِمُسْتَقَرٍّ لَّهَا ذَٰلِكَ تَقْدِيرُ الْعَزِيزِ الْعَلِيمِ﴾ [يس: 38]. الشمس تتحرك مع مجموعتها حول مركز المجرة."]),
-"soc-shape":C("soc",U1,"شكل الأرض",["أصف شكل الأرض.","أذكر الأدلة على كروية الأرض.","أتعرف أبعاد الأرض."],"لو سافرت بالطائرة باتجاه الشرق دون توقف، أين ستصل في النهاية؟",
+["نشاط: نموذج المجموعة الشمسية","ارسم الشمس في طرف ورقة طويلة.","ارسم الكواكب الثمانية بالترتيب وبأحجام تقريبية.","لوّن الداخلية بلون والخارجية بلون آخر."],"اكتب جملة تساعدك على حفظ ترتيب الكواكب.",["قال تعالى","﴿وَالشَّمْسُ تَجْرِي لِمُسْتَقَرٍّ لَّهَا ذَٰلِكَ تَقْدِيرُ الْعَزِيزِ الْعَلِيمِ﴾ [يس: 38]. الشمس تتحرك مع مجموعتها حول مركز المجرة."]), {img:{hero:"img/soc/soc-solar.webp"}}),
+"soc-shape":Object.assign(C("soc",U1,"شكل الأرض",["أصف شكل الأرض.","أذكر الأدلة على كروية الأرض.","أتعرف أبعاد الأرض."],"لو سافرت بالطائرة باتجاه الشرق دون توقف، أين ستصل في النهاية؟",
 [["شكل الأرض",`<p>الأرض <b>كروية</b> الشكل، مع <b>انبعاج</b> قليل عند خط الاستواء و<b>تفلطح</b> عند القطبين؛ لذا يسميها العلماء «الجيود».</p>`],
 ["أدلة كروية الأرض",T([["صور الأقمار الصناعية","تظهر الأرض كرة في الفضاء."],["ظل الأرض على القمر","يظهر مستديراً وقت خسوف القمر."],["السفن القادمة","يظهر أعلى السفينة أولاً ثم بقيتها."],["الدوران حول الأرض","الرحلات حول العالم تعود إلى نقطة البداية."]])],
 ["أبعاد الأرض",T([["المحيط عند الاستواء","نحو 40,075 كم."],["القطر الاستوائي أكبر من القطبي","بفارق نحو 43 كم بسبب التفلطح."]])]],
 [["التفلطح","انضغاط الأرض قليلاً عند القطبين."],["الخسوف","حجب ظل الأرض ضوء الشمس عن القمر."],["الجيود","الشكل الحقيقي للأرض."]],
 [["شكل الأرض:","كروي مفلطح عند القطبين","مسطح","مكعب","بيضاوي تماماً"],["من أدلة كروية الأرض:","ظهور ظل الأرض مستديراً على القمر","ارتفاع الجبال","وجود البحار","هبوب الرياح"],["محيط الأرض عند خط الاستواء تقريباً:","40 ألف كم","4 آلاف كم","400 ألف كم","1000 كم"]],
-["نشاط: السفينة القادمة","ضع كرة كبيرة على الطاولة.","حرّك لعبة صغيرة من خلف الكرة نحوك.","لاحظ أي جزء يظهر أولاً واربط ذلك بكروية الأرض."],"اكتب ثلاثة أدلة على كروية الأرض بأسلوبك.",["البيروني","قاس العالم المسلم البيروني نصف قطر الأرض قبل نحو ألف عام بطريقة رياضية من فوق جبل، وكانت نتيجته قريبة جداً من القياس الحديث."]),
-"soc-coords":C("soc",U1,"خطوط الطول ودوائر العرض",["أميز دوائر العرض من خطوط الطول.","أحدد موقعاً بالإحداثيات.","أربط خطوط الطول بفروق التوقيت."],"كيف تخبر صديقاً بمكان دقيق في وسط المحيط لا توجد فيه عناوين؟",
+["نشاط: السفينة القادمة","ضع كرة كبيرة على الطاولة.","حرّك لعبة صغيرة من خلف الكرة نحوك.","لاحظ أي جزء يظهر أولاً واربط ذلك بكروية الأرض."],"اكتب ثلاثة أدلة على كروية الأرض بأسلوبك.",["البيروني","قاس العالم المسلم البيروني نصف قطر الأرض قبل نحو ألف عام بطريقة رياضية من فوق جبل، وكانت نتيجته قريبة جداً من القياس الحديث."]), {img:{hero:"img/soc/soc-shape.webp"}}),
+"soc-coords":Object.assign(C("soc",U1,"خطوط الطول ودوائر العرض",["أميز دوائر العرض من خطوط الطول.","أحدد موقعاً بالإحداثيات.","أربط خطوط الطول بفروق التوقيت."],"كيف تخبر صديقاً بمكان دقيق في وسط المحيط لا توجد فيه عناوين؟",
 [["الشبكة الجغرافية",FIG.globe],
 ["دوائر العرض",T([["خط الاستواء 0°","يقسم الأرض إلى نصف شمالي وجنوبي."],["عددها","90 شمالاً و90 جنوباً، تصغر كلما اتجهنا نحو القطبين."],["مدار السرطان والجدي","23.5° شمالاً وجنوباً."],["الدائرتان القطبيتان","66.5° شمالاً وجنوباً."]])],
 ["خطوط الطول",T([["خط غرينتش 0°","يقسم الأرض إلى نصف شرقي وغربي."],["عددها","180 شرقاً و180 غرباً، متساوية الطول وتلتقي عند القطبين."],["الوقت","كل 15° فرق ساعة واحدة، فالشرق يسبق الغرب."],["موقع المملكة","تقريباً بين دائرتي عرض 16° و32° شمالاً، وخطي طول 34° و56° شرقاً."]])]],
 [["دائرة العرض","خط وهمي أفقي يوازي خط الاستواء."],["خط الطول","خط وهمي يصل بين القطبين."],["الإحداثيات","تقاطع خط طول ودائرة عرض لتحديد موقع."]],
 [["دائرة العرض صفر هي:","خط الاستواء","خط غرينتش","مدار السرطان","الدائرة القطبية"],["الفرق الزمني لكل 15 درجة طول:","ساعة واحدة","دقيقة","يوم","4 ساعات"],["الخطوط التي تلتقي عند القطبين:","خطوط الطول","دوائر العرض","خط الاستواء","المداران"]],
-["نشاط: أين مدينتي؟","افتح أطلساً أو خريطة رقمية.","حدد دائرة العرض وخط الطول لمدينتك.","قارن بين مدينتك ومكة المكرمة."],"إذا كانت الساعة 12 ظهراً في غرينتش، كم تكون في الرياض (45° شرقاً)؟",["الإدريسي","رسم الجغرافي المسلم الإدريسي خريطة للعالم على قرص من الفضة، وقسّم الأرض إلى أقاليم بحسب دوائر العرض."]),
-"soc-motion":C("soc",U1,"حركة الأرض",["أصف حركتي الأرض اليومية والسنوية.","أفسر تعاقب الليل والنهار.","أفسر حدوث الفصول الأربعة."],"لماذا يكون الجو في الرياض حاراً في يوليو بارداً في يناير؟",
+["نشاط: أين مدينتي؟","افتح أطلساً أو خريطة رقمية.","حدد دائرة العرض وخط الطول لمدينتك.","قارن بين مدينتك ومكة المكرمة."],"إذا كانت الساعة 12 ظهراً في غرينتش، كم تكون في الرياض (45° شرقاً)؟",["الإدريسي","رسم الجغرافي المسلم الإدريسي خريطة للعالم على قرص من الفضة، وقسّم الأرض إلى أقاليم بحسب دوائر العرض."]), {img:{hero:"img/soc/soc-coords.webp"}}),
+"soc-motion":Object.assign(C("soc",U1,"حركة الأرض",["أصف حركتي الأرض اليومية والسنوية.","أفسر تعاقب الليل والنهار.","أفسر حدوث الفصول الأربعة."],"لماذا يكون الجو في الرياض حاراً في يوليو بارداً في يناير؟",
 [["حركتا الأرض",FIG.motion],
 ["الحركة اليومية",`<p>تدور الأرض حول <b>محورها</b> من الغرب إلى الشرق كل <b>24 ساعة</b>.</p>${F(["دوران الأرض","تعاقب الليل والنهار","شروق الشمس من الشرق"])}`],
 ["الحركة السنوية",`<p>تدور الأرض حول <b>الشمس</b> في <b>365 يوماً وربع</b>، ومحورها مائل بزاوية <b>23.5°</b>.</p>${F(["الدوران حول الشمس","+ ميل المحور","الفصول الأربعة"])}<div class="hint">الربع الزائد يتجمع كل 4 سنوات فتصبح السنة الكبيسة 366 يوماً.</div>`]],
 [["المحور","خط وهمي تدور حوله الأرض."],["الحركة اليومية","دوران الأرض حول نفسها."],["الحركة السنوية","دوران الأرض حول الشمس."],["السنة الكبيسة","سنة طولها 366 يوماً."]],
 [["ينتج عن دوران الأرض حول محورها:","الليل والنهار","الفصول الأربعة","الخسوف","المد والجزر"],["مدة دوران الأرض حول الشمس:","365 يوماً وربع","24 ساعة","30 يوماً","12 ساعة"],["سبب الفصول الأربعة:","دوران الأرض حول الشمس مع ميل محورها","دوران القمر","بعد الشمس فقط","الرياح"]],
-["نشاط: المصباح والكرة","في غرفة مظلمة سلّط مصباحاً على كرة.","أدر الكرة ببطء ولاحظ الجزء المضيء والمظلم.","حدد مكان المملكة ومتى يكون فيها ليل."],"ارسم الحركتين واكتب نتيجة كل منهما.",["الحساب الهجري","يعتمد التقويم الهجري على دورة القمر حول الأرض، فالسنة الهجرية نحو 354 يوماً، أقصر من الميلادية بنحو 11 يوماً."]),
-"soc-surface":C("soc",U1,"سطح الأرض",["أصف توزيع اليابسة والماء.","أسمي القارات والمحيطات.","أميز أشكال سطح الأرض."],"لو نظرت إلى الأرض من الفضاء، أيهما ستراه أكثر: اليابسة أم الماء؟",
+["نشاط: المصباح والكرة","في غرفة مظلمة سلّط مصباحاً على كرة.","أدر الكرة ببطء ولاحظ الجزء المضيء والمظلم.","حدد مكان المملكة ومتى يكون فيها ليل."],"ارسم الحركتين واكتب نتيجة كل منهما.",["الحساب الهجري","يعتمد التقويم الهجري على دورة القمر حول الأرض، فالسنة الهجرية نحو 354 يوماً، أقصر من الميلادية بنحو 11 يوماً."]), {img:{hero:"img/soc/soc-motion.webp"}}),
+"soc-surface":Object.assign(C("soc",U1,"سطح الأرض",["أصف توزيع اليابسة والماء.","أسمي القارات والمحيطات.","أميز أشكال سطح الأرض."],"لو نظرت إلى الأرض من الفضاء، أيهما ستراه أكثر: اليابسة أم الماء؟",
 [["اليابسة والماء",`<div class="pyr" style="align-items:stretch"><div style="width:71%">الماء ≈ 71٪</div><div style="width:29%;min-width:120px">اليابسة ≈ 29٪</div></div>`],
 ["القارات والمحيطات",T([["القارات السبع","آسيا (أكبرها)، إفريقيا، أمريكا الشمالية، أمريكا الجنوبية، أنتاركتيكا، أوروبا، أستراليا."],["المحيطات الخمسة","الهادي (أكبرها)، الأطلسي، الهندي، المتجمد الجنوبي، المتجمد الشمالي."]])],
 ["أشكال سطح الأرض",T([["الجبال","مرتفعات شاهقة كجبال السروات."],["الهضاب","مرتفعات مستوية السطح كهضبة نجد."],["السهول","أراضٍ منبسطة منخفضة كسهل تهامة."],["الأودية","مجاري السيول كوادي الدواسر."]])]],
 [["القارة","مساحة كبيرة من اليابسة."],["المحيط","مسطح مائي واسع جداً."],["الهضبة","مرتفع سطحه مستوٍ."]],
 [["أكبر القارات مساحة:","آسيا","إفريقيا","أوروبا","أستراليا"],["أكبر المحيطات:","الهادي","الأطلسي","الهندي","المتجمد الشمالي"],["نسبة الماء على سطح الأرض تقريباً:","71٪","29٪","50٪","90٪"]],
-["نشاط: خريطة صماء","لوّن القارات السبع على خريطة صماء.","اكتب أسماء المحيطات.","حدد موقع المملكة في قارة آسيا."],"اختر قارة واكتب عنها ثلاث معلومات.",["الربع الخالي","أكبر صحراء رملية متصلة في العالم، يقع معظمه في المملكة."]),
-"soc-ancient":C("soc",U2,"الحضارات القديمة",["أعرف الحضارة.","أتعرف أبرز الحضارات القديمة وإنجازاتها.","أتعرف حضارات الجزيرة العربية القديمة."],"لماذا قامت أغلب الحضارات القديمة قرب الأنهار؟",
+["نشاط: خريطة صماء","لوّن القارات السبع على خريطة صماء.","اكتب أسماء المحيطات.","حدد موقع المملكة في قارة آسيا."],"اختر قارة واكتب عنها ثلاث معلومات.",["الربع الخالي","أكبر صحراء رملية متصلة في العالم، يقع معظمه في المملكة."]), {img:{hero:"img/soc/soc-surface.webp"}}),
+"soc-ancient":Object.assign(C("soc",U2,"الحضارات القديمة",["أعرف الحضارة.","أتعرف أبرز الحضارات القديمة وإنجازاتها.","أتعرف حضارات الجزيرة العربية القديمة."],"لماذا قامت أغلب الحضارات القديمة قرب الأنهار؟",
 [["ما الحضارة؟",`<p>الحضارة: ما ينتجه الإنسان من تقدم في جوانب الحياة: العلم، والعمران، والنظم، والفنون.</p>${F(["الماء والأرض الخصبة","الاستقرار والزراعة","بناء المدن","الحضارة"])}`],
 ["حضارات قديمة",T([["حضارة بلاد الرافدين","بين دجلة والفرات: الكتابة المسمارية، وقانون حمورابي في بابل."],["الحضارة المصرية","على نهر النيل: الأهرامات، والكتابة الهيروغليفية."]])],
 ["حضارات الجزيرة العربية",T([["الأنباط","عاصمتهم البتراء، ولهم مدائن صالح (الحِجر) في العلا، أول موقع سعودي في التراث العالمي."],["دادان ولحيان","في العلا، اشتهرت بالتجارة والنقوش."],["كندة","عاصمتها قرية الفاو جنوب المملكة."],["دلمون","في شرق الجزيرة العربية، مركز تجاري بحري."]])]],
 [["الحضارة","تقدم الإنسان في جوانب الحياة."],["المسمارية","كتابة سومرية بأشكال تشبه المسامير."],["الهيروغليفية","كتابة مصرية قديمة بالصور."]],
 [["قامت حضارة بلاد الرافدين بين نهري:","دجلة والفرات","النيل والأردن","السند والغانج","الفرات والنيل"],["أول موقع سعودي في قائمة التراث العالمي:","الحِجر (مدائن صالح)","الدرعية","جدة التاريخية","الأحساء"],["عاصمة مملكة كندة:","قرية الفاو","البتراء","بابل","دادان"]],
-["نشاط: بطاقة حضارة","اختر حضارة.","اكتب: موقعها، أبرز إنجاز، صورة لأثر منها.","اعرضها في دقيقة."],"قارن بين حضارتين في جدول من ثلاثة صفوف.",["العلا","تضم العلا آلاف النقوش والكتابات القديمة، وتعد متحفاً مفتوحاً لحضارات الجزيرة العربية."]),
-"soc-islamic":C("soc",U2,"الحضارة الإسلامية",["أعرف الحضارة الإسلامية.","أذكر مقوماتها وخصائصها.","أحدد أبرز مراكزها."],"ما الذي يميز حضارة يقوم أساسها على القرآن الكريم والسنة؟",
+["نشاط: بطاقة حضارة","اختر حضارة.","اكتب: موقعها، أبرز إنجاز، صورة لأثر منها.","اعرضها في دقيقة."],"قارن بين حضارتين في جدول من ثلاثة صفوف.",["العلا","تضم العلا آلاف النقوش والكتابات القديمة، وتعد متحفاً مفتوحاً لحضارات الجزيرة العربية."]), {img:{hero:"img/soc/soc-ancient.webp"}}),
+"soc-islamic":Object.assign(C("soc",U2,"الحضارة الإسلامية",["أعرف الحضارة الإسلامية.","أذكر مقوماتها وخصائصها.","أحدد أبرز مراكزها."],"ما الذي يميز حضارة يقوم أساسها على القرآن الكريم والسنة؟",
 [["مفهومها ومقوماتها",`<p>الحضارة الإسلامية: ما قدمه المسلمون للبشرية من إنجازات في ظل الإسلام.</p>${T([["المقوم الأول","القرآن الكريم والسنة النبوية."],["اللغة العربية","لغة العلم والتأليف."],["الدولة","رعت العلماء وأقامت المدن."],["التنوع","شارك فيها مسلمون من شعوب مختلفة."]])}`],
 ["خصائصها",T([["الربانية","مصدرها الوحي."],["العالمية","للناس كافة."],["الشمول","تشمل الدين والدنيا."],["التوازن","بين الروح والمادة."]])],
 ["مراكزها",T([["المدينة المنورة","أول عاصمة للدولة الإسلامية."],["دمشق","عاصمة الدولة الأموية."],["بغداد","عاصمة العباسيين ومركز بيت الحكمة."],["قرطبة","منارة الأندلس العلمية."]])]],
 [["الحضارة الإسلامية","إنجازات المسلمين في ظل الإسلام."],["الشمول","شمول الحضارة للدين والدنيا."],["بيت الحكمة","مركز علمي للترجمة والتأليف في بغداد."]],
 [["أول عاصمة للدولة الإسلامية:","المدينة المنورة","بغداد","دمشق","قرطبة"],["من خصائص الحضارة الإسلامية:","العالمية","العنصرية","الانغلاق","الإقليمية"],["عاصمة الدولة العباسية:","بغداد","دمشق","القاهرة","قرطبة"]],
-["نشاط: خريطة المراكز","ارسم خريطة بسيطة للعالم الإسلامي.","حدد عليها أربعة مراكز حضارية.","اكتب أمام كل مركز ما اشتهر به."],"اكتب فقرة عن خاصية من خصائص الحضارة الإسلامية مع مثال.",["الترجمة","ترجم المسلمون كتب اليونان والفرس والهند، ثم طوّروها وأضافوا إليها، فحفظوا المعرفة ونقلوها إلى أوروبا."]),
-"soc-sciences":C("soc",U2,"العلوم والمعارف في الحضارة الإسلامية",["أتعرف إسهامات المسلمين في العلوم.","أذكر علماء مسلمين وإنجازاتهم.","أقدّر أثر العلماء المسلمين في الحضارة الإنسانية."],"هل تعلم أن كلمة «خوارزمية» التي نستخدمها في البرمجة تعود إلى اسم عالم مسلم؟",
+["نشاط: خريطة المراكز","ارسم خريطة بسيطة للعالم الإسلامي.","حدد عليها أربعة مراكز حضارية.","اكتب أمام كل مركز ما اشتهر به."],"اكتب فقرة عن خاصية من خصائص الحضارة الإسلامية مع مثال.",["الترجمة","ترجم المسلمون كتب اليونان والفرس والهند، ثم طوّروها وأضافوا إليها، فحفظوا المعرفة ونقلوها إلى أوروبا."]), {img:{hero:"img/soc/soc-islamic.webp"}}),
+"soc-sciences":Object.assign(C("soc",U2,"العلوم والمعارف في الحضارة الإسلامية",["أتعرف إسهامات المسلمين في العلوم.","أذكر علماء مسلمين وإنجازاتهم.","أقدّر أثر العلماء المسلمين في الحضارة الإنسانية."],"هل تعلم أن كلمة «خوارزمية» التي نستخدمها في البرمجة تعود إلى اسم عالم مسلم؟",
 [["العلوم الشرعية واللغوية",`<p>اهتم المسلمون أولاً بعلوم القرآن والحديث والفقه واللغة العربية، كالإمام البخاري في الحديث، والخليل بن أحمد في العروض والمعاجم.</p>`],
 ["علماء وإنجازات",`<div class="tbl-wrap"><table class="tbl"><tr><th>العالم</th><th>المجال</th><th>الإنجاز</th></tr><tr><td>ابن سينا</td><td>الطب</td><td>كتاب «القانون في الطب»</td></tr><tr><td>الزهراوي</td><td>الجراحة</td><td>اخترع أدوات جراحية</td></tr><tr><td>الخوارزمي</td><td>الرياضيات</td><td>أسس علم الجبر</td></tr><tr><td>ابن الهيثم</td><td>الفيزياء</td><td>علم البصريات</td></tr><tr><td>جابر بن حيان</td><td>الكيمياء</td><td>التقطير والتبلور</td></tr><tr><td>الإدريسي</td><td>الجغرافيا</td><td>خرائط العالم</td></tr></table></div>`],
 ["مؤسسات العلم",T([["المساجد","أول مراكز التعليم."],["المكتبات","كبيت الحكمة في بغداد."],["البيمارستانات","مستشفيات للعلاج وتعليم الطب."],["المدارس","كالمدرسة النظامية في بغداد."]])]],
 [["البيمارستان","مستشفى في الحضارة الإسلامية."],["الجبر","فرع من الرياضيات أسسه الخوارزمي."],["البصريات","علم الضوء والإبصار."]],
 [["صاحب كتاب «القانون في الطب»:","ابن سينا","الخوارزمي","الإدريسي","البيروني"],["مؤسس علم الجبر:","الخوارزمي","ابن الهيثم","الزهراوي","جابر بن حيان"],["المستشفى في الحضارة الإسلامية يسمى:","البيمارستان","الديوان","الخان","الرباط"]],
-["نشاط: بطاقة عالم","اختر عالماً مسلماً.","اكتب: اسمه، مجاله، إنجازه، أثره اليوم.","ارسم أداة أو شكلاً يرتبط بإنجازه."],"ابحث عن عالم مسلم لم يُذكر في الدرس واكتب عنه ثلاثة أسطر.",["الخوارزمية","كلمة Algorithm في لغات العالم مأخوذة من اسم الخوارزمي، وهي أساس كل برنامج حاسوبي اليوم."]),
-"soc-arts":C("soc",U2,"العمارة والفنون في الحضارة الإسلامية",["أتعرف خصائص العمارة الإسلامية.","أذكر نماذج من المنشآت الإسلامية.","أتعرف الفنون الإسلامية."],"ما العناصر التي تجعلك تعرف أن هذا المبنى إسلامي الطراز؟",
+["نشاط: بطاقة عالم","اختر عالماً مسلماً.","اكتب: اسمه، مجاله، إنجازه، أثره اليوم.","ارسم أداة أو شكلاً يرتبط بإنجازه."],"ابحث عن عالم مسلم لم يُذكر في الدرس واكتب عنه ثلاثة أسطر.",["الخوارزمية","كلمة Algorithm في لغات العالم مأخوذة من اسم الخوارزمي، وهي أساس كل برنامج حاسوبي اليوم."]), {img:{hero:"img/soc/soc-sciences.webp"}}),
+"soc-arts":Object.assign(C("soc",U2,"العمارة والفنون في الحضارة الإسلامية",["أتعرف خصائص العمارة الإسلامية.","أذكر نماذج من المنشآت الإسلامية.","أتعرف الفنون الإسلامية."],"ما العناصر التي تجعلك تعرف أن هذا المبنى إسلامي الطراز؟",
 [["العمارة الإسلامية",T([["المساجد","المسجد الحرام، المسجد النبوي، الجامع الأموي بدمشق."],["القصور","قصر الحمراء في غرناطة."],["المدن","بغداد المدورة، القاهرة."],["المنشآت العامة","الأسواق والحمامات والخانات والأسبلة."]])],
 ["عناصر معمارية",T([["القباب","تغطي المساحات الواسعة."],["المآذن","لرفع الأذان."],["العقود (الأقواس)","فوق الأبواب والنوافذ."],["المشربيات","نوافذ خشبية للتهوية والخصوصية."]])],
 ["الفنون الإسلامية",T([["الخط العربي","الكوفي، النسخ، الثلث، الديواني."],["الزخرفة","نباتية وهندسية وكتابية."],["فن الكتاب","تذهيب المصاحف وتجليدها."],["الصناعات الفنية","الخزف والسجاد والمعادن."]])]],
 [["المشربية","نافذة خشبية مزخرفة."],["العقد","قوس يحمل البناء."],["التذهيب","تزيين الكتب بماء الذهب."]],
 [["من أنواع الخط العربي:","الثلث","الهيروغليفي","المسماري","اللاتيني"],["قصر الحمراء يقع في:","غرناطة","بغداد","دمشق","القاهرة"],["النافذة الخشبية للتهوية والخصوصية:","المشربية","المئذنة","القبة","المحراب"]],
-["نشاط: صورة وتحليل","اختر صورة لمبنى إسلامي.","حدد فيها ثلاثة عناصر معمارية.","اكتب وظيفة كل عنصر."],"اكتب اسمك بخط عربي تختاره وزيّنه بزخرفة.",["جدة التاريخية","تشتهر بيوت جدة التاريخية بالرواشين الخشبية، وهي مسجلة في قائمة التراث العالمي."]),
-"soc-economy":C("soc",U2,"الجوانب الاقتصادية في الحضارة الإسلامية",["أصف النشاط الزراعي والصناعي والتجاري.","أتعرف نظام الحسبة.","أوضح دور النقود في الحضارة الإسلامية."],"من أين جاء الورق الذي نكتب عليه اليوم إلى أوروبا؟",
+["نشاط: صورة وتحليل","اختر صورة لمبنى إسلامي.","حدد فيها ثلاثة عناصر معمارية.","اكتب وظيفة كل عنصر."],"اكتب اسمك بخط عربي تختاره وزيّنه بزخرفة.",["جدة التاريخية","تشتهر بيوت جدة التاريخية بالرواشين الخشبية، وهي مسجلة في قائمة التراث العالمي."]), {img:{hero:"img/soc/soc-arts.webp"}}),
+"soc-economy":Object.assign(C("soc",U2,"الجوانب الاقتصادية في الحضارة الإسلامية",["أصف النشاط الزراعي والصناعي والتجاري.","أتعرف نظام الحسبة.","أوضح دور النقود في الحضارة الإسلامية."],"من أين جاء الورق الذي نكتب عليه اليوم إلى أوروبا؟",
 [["الزراعة والصناعة",T([["الزراعة","طوّر المسلمون أنظمة الري كالنواعير والقنوات، ونقلوا محاصيل جديدة كقصب السكر والأرز."],["الصناعة","الورق في بغداد، والنسيج في دمشق، والزجاج والسيوف والخزف."]])],
 ["التجارة",T([["الأسواق","لكل حرفة سوق خاص."],["القوافل والسفن","طريق الحرير وطرق البحر الهندي."],["الحسبة","مراقبة الأسواق ومنع الغش، يقوم بها المحتسب."],["الأمانة","التجار المسلمون نشروا الإسلام بأخلاقهم في آسيا وإفريقيا."]])],
 ["النقود",`<p>استخدم المسلمون <b>الدينار</b> الذهبي و<b>الدرهم</b> الفضي، وعرّب الخليفة <b>عبدالملك بن مروان</b> النقود وجعلها إسلامية.</p>`]],
 [["الحسبة","مراقبة الأسواق ومنع الغش."],["الدينار","عملة ذهبية."],["الناعورة","آلة لرفع الماء للري."]],
 [["من يراقب الأسواق ويمنع الغش:","المحتسب","القاضي","الوالي","الكاتب"],["الخليفة الذي عرّب النقود:","عبدالملك بن مروان","هارون الرشيد","المأمون","معاوية بن أبي سفيان"],["العملة الذهبية في الحضارة الإسلامية:","الدينار","الدرهم","الفلس","الريال"]],
-["نشاط: سوق إسلامي","صمم مخططاً لسوق فيه 5 حرف.","حدد دور المحتسب في السوق.","اكتب قاعدة تجارية مستمدة من الإسلام."],"اذكر صناعة إسلامية قديمة ما زالت مستخدمة اليوم.",["الورق","تعلم المسلمون صناعة الورق وأنشؤوا أول مصنع له في بغداد، ومنها انتقل إلى الأندلس ثم أوروبا."]),
-"soc-plan":C("soc",U3,"التخطيط وأهدافه",["أعرف التخطيط.","أذكر أهمية التخطيط.","أطبق خطوات التخطيط.","أصوغ هدفاً ذكياً."],"لو أردت تجهيز رحلة للعائلة، ماذا تفعل قبل يوم السفر؟",
+["نشاط: سوق إسلامي","صمم مخططاً لسوق فيه 5 حرف.","حدد دور المحتسب في السوق.","اكتب قاعدة تجارية مستمدة من الإسلام."],"اذكر صناعة إسلامية قديمة ما زالت مستخدمة اليوم.",["الورق","تعلم المسلمون صناعة الورق وأنشؤوا أول مصنع له في بغداد، ومنها انتقل إلى الأندلس ثم أوروبا."]), {img:{hero:"img/soc/soc-economy.webp"}}),
+"soc-plan":Object.assign(C("soc",U3,"التخطيط وأهدافه",["أعرف التخطيط.","أذكر أهمية التخطيط.","أطبق خطوات التخطيط.","أصوغ هدفاً ذكياً."],"لو أردت تجهيز رحلة للعائلة، ماذا تفعل قبل يوم السفر؟",
 [["ما التخطيط؟",`<p>التخطيط: تحديد ما نريد تحقيقه، وطريقة تحقيقه، والوقت اللازم له، قبل البدء بالعمل.</p>${T([["أهميته","توفير الوقت والجهد والمال، وتقليل المفاجآت."],["رؤية 2030","مثال على التخطيط الوطني بعيد المدى."]])}`],
 ["خطوات التخطيط",F(["تحديد الهدف","جمع المعلومات","وضع البدائل واختيار الأفضل","التنفيذ","المتابعة والتقويم"])],
 ["الهدف الذكي",T([["محدد","واضح غير عام."],["قابل للقياس","نعرف متى تحقق."],["واقعي","يمكن تحقيقه."],["محدد بزمن","له موعد."]])+`<div class="tile"><b>مثال</b>«أحفظ جزء عمّ قبل نهاية الفصل الدراسي» بدلاً من «أحفظ القرآن».</div>`]],
 [["التخطيط","تحديد الأهداف والوسائل والزمن قبل العمل."],["الهدف","ما نسعى لتحقيقه."],["التقويم","قياس مدى تحقق الهدف."]],
 [["أول خطوات التخطيط:","تحديد الهدف","التنفيذ","التقويم","جمع البدائل"],["الهدف الذكي يكون:","محدداً وقابلاً للقياس","عاماً وغامضاً","بلا موعد","مستحيلاً"],["رؤية المملكة 2030 مثال على:","التخطيط الوطني","تنظيم الوقت اليومي","الحسبة","الحضارة القديمة"]],
-["نشاط: خطتي للفصل","اكتب هدفاً دراسياً ذكياً.","حدد ثلاث خطوات لتحقيقه.","حدد موعد المتابعة."],"خطط لعمل تطوعي صغير باتباع خطوات التخطيط.",["قال ﷺ","«إن الله يحب إذا عمل أحدكم عملاً أن يتقنه». والتخطيط أول طرق الإتقان."]),
-"soc-time":C("soc",U3,"تنظيم الوقت",["أبين أهمية الوقت في الإسلام.","أحدد مضيعات الوقت.","أستخدم أدوات تنظيم الوقت."],"كم ساعة تقضيها يومياً أمام الشاشات؟ هل تعرف بالضبط؟",
+["نشاط: خطتي للفصل","اكتب هدفاً دراسياً ذكياً.","حدد ثلاث خطوات لتحقيقه.","حدد موعد المتابعة."],"خطط لعمل تطوعي صغير باتباع خطوات التخطيط.",["قال ﷺ","«إن الله يحب إذا عمل أحدكم عملاً أن يتقنه». والتخطيط أول طرق الإتقان."]), {img:{hero:"img/soc/soc-plan.webp"}}),
+"soc-time":Object.assign(C("soc",U3,"تنظيم الوقت",["أبين أهمية الوقت في الإسلام.","أحدد مضيعات الوقت.","أستخدم أدوات تنظيم الوقت."],"كم ساعة تقضيها يومياً أمام الشاشات؟ هل تعرف بالضبط؟",
 [["أهمية الوقت",`<p>الوقت هو العمر، وما مضى منه لا يعود. قال ﷺ: «لا تزول قدما عبدٍ يوم القيامة حتى يُسأل عن عمره فيما أفناه...».</p>`],
 ["مضيعات الوقت",T([["الاستخدام المفرط للأجهزة","الألعاب ومواقع التواصل."],["التسويف","تأجيل عمل اليوم إلى الغد."],["عدم التخطيط","العمل دون ترتيب."],["الانشغال بغير المهم","الزيارات والمكالمات الطويلة دون حاجة."]])],
 ["أدوات تنظيم الوقت",T([["الجدول اليومي","توزيع الساعات على المهام."],["قائمة المهام","وأشطب ما أنجزته."],["ترتيب الأولويات","المهم العاجل أولاً."],["التطبيقات","التقويم والتذكير في الجوال."]])]],
 [["التسويف","تأجيل الأعمال دون سبب."],["الأولويات","ترتيب المهام حسب أهميتها."],["قائمة المهام","ورقة أو تطبيق لتسجيل الأعمال المطلوبة."]],
 [["تأجيل عمل اليوم إلى الغد يسمى:","التسويف","التخطيط","التقويم","الأولوية"],["نبدأ بالمهام:","المهمة العاجلة","غير المهمة","الأسهل دائماً","المسلية"],["من أدوات تنظيم الوقت:","الجدول اليومي","السهر","الألعاب","التسويف"]],
-["نشاط: يومي بالدقائق","سجل ما تفعله في يوم كامل.","احسب الوقت لكل نشاط.","حدد مضيعة وقت واقترح بديلاً."],"صمم جدولاً أسبوعياً للمذاكرة والراحة.",["الصلوات الخمس","تنظم الصلوات الخمس يوم المسلم وتوزعه إلى فترات، فهي درس يومي في إدارة الوقت."]),
-"soc-arabia":C("soc",U4,"شبه الجزيرة العربية قبل ظهور الإسلام",["أصف موقع الجزيرة العربية.","أتعرف الحياة الدينية والاجتماعية والاقتصادية قبل الإسلام.","أذكر الصفات الحميدة عند العرب."],"لماذا اختار الله مكة المكرمة لتكون مهبط الوحي؟",
+["نشاط: يومي بالدقائق","سجل ما تفعله في يوم كامل.","احسب الوقت لكل نشاط.","حدد مضيعة وقت واقترح بديلاً."],"صمم جدولاً أسبوعياً للمذاكرة والراحة.",["الصلوات الخمس","تنظم الصلوات الخمس يوم المسلم وتوزعه إلى فترات، فهي درس يومي في إدارة الوقت."]), {img:{hero:"img/soc/soc-time.webp"}}),
+"soc-arabia":Object.assign(C("soc",U4,"شبه الجزيرة العربية قبل ظهور الإسلام",["أصف موقع الجزيرة العربية.","أتعرف الحياة الدينية والاجتماعية والاقتصادية قبل الإسلام.","أذكر الصفات الحميدة عند العرب."],"لماذا اختار الله مكة المكرمة لتكون مهبط الوحي؟",
 [["الموقع",`<p>تقع شبه الجزيرة العربية في جنوب غرب آسيا، يحيط بها البحر الأحمر والبحر العربي والخليج العربي، وتتوسط قارات العالم القديم.</p>`],
 ["الحياة قبل الإسلام",T([["الدينية","انتشرت عبادة الأصنام، وبقي قليل على الحنيفية دين إبراهيم عليه السلام."],["الاجتماعية","حياة قبلية، بادية وحاضرة، وانتشرت عادات سيئة كوأد البنات."],["الاقتصادية","التجارة (رحلتا الشتاء والصيف)، والرعي، والزراعة في الواحات."],["الثقافية","الشعر والأسواق الأدبية: عكاظ ومجنة وذو المجاز."]])],
 ["صفات حميدة",T([["الكرم","إكرام الضيف."],["الوفاء","حفظ العهد."],["الشجاعة","الدفاع عن الضعيف."],["الفصاحة","قوة اللغة والبيان."]])]],
 [["الحنيفية","دين إبراهيم عليه السلام، توحيد الله."],["سوق عكاظ","أشهر أسواق العرب قبل الإسلام."],["الوأد","دفن البنات أحياء، حرّمه الإسلام."]],
 [["رحلتا قريش التجاريتان:","الشتاء والصيف","الربيع والخريف","الشرق والغرب","البر والبحر"],["أشهر أسواق العرب قبل الإسلام:","عكاظ","الحسبة","البتراء","الفاو"],["الحنيفية هي دين:","إبراهيم عليه السلام","الأنباط","حمورابي","الفرس"]],
-["نشاط: خريطة الجزيرة","ارسم خريطة شبه الجزيرة العربية.","حدد البحار المحيطة بها.","حدد مكة المكرمة والمدينة المنورة وسوق عكاظ."],"اكتب عادتين حسنتين أبقاهما الإسلام، وعادتين سيئتين أبطلهما.",["سوق عكاظ اليوم","يُقام سوق عكاظ في الطائف سنوياً احتفاءً بالشعر والتراث."]),
-"soc-before":C("soc",U4,"حياة النبي ﷺ قبل البعثة",["أذكر نسب النبي ﷺ ومولده.","أتتبع مراحل حياته ﷺ قبل البعثة.","أستنتج صفاته ﷺ قبل البعثة."],"بماذا كانت قريش تلقب النبي ﷺ قبل البعثة؟ ولماذا؟",
+["نشاط: خريطة الجزيرة","ارسم خريطة شبه الجزيرة العربية.","حدد البحار المحيطة بها.","حدد مكة المكرمة والمدينة المنورة وسوق عكاظ."],"اكتب عادتين حسنتين أبقاهما الإسلام، وعادتين سيئتين أبطلهما.",["سوق عكاظ اليوم","يُقام سوق عكاظ في الطائف سنوياً احتفاءً بالشعر والتراث."]), {img:{hero:"img/soc/soc-arabia.webp"}}),
+"soc-before":Object.assign(C("soc",U4,"حياة النبي ﷺ قبل البعثة",["أذكر نسب النبي ﷺ ومولده.","أتتبع مراحل حياته ﷺ قبل البعثة.","أستنتج صفاته ﷺ قبل البعثة."],"بماذا كانت قريش تلقب النبي ﷺ قبل البعثة؟ ولماذا؟",
 [["النسب والمولد",`<p>هو محمد بن عبدالله بن عبدالمطلب بن هاشم، من قريش. وُلد في مكة <b>عام الفيل</b> (571م تقريباً)، يوم الاثنين. توفي والده قبل ولادته، وأمه <b>آمنة بنت وهب</b>.</p>`],
 ["الطفولة والشباب",F(["الرضاعة في بني سعد عند حليمة السعدية","وفاة أمه وعمره 6 سنوات","كفالة جده عبدالمطلب","كفالة عمه أبي طالب وعمره 8 سنوات"])],
 ["قبل البعثة",T([["العمل","رعى الغنم، ثم تاجر بمال خديجة إلى الشام."],["الزواج","تزوج خديجة رضي الله عنها وعمره 25 سنة."],["حلف الفضول","شهده لنصرة المظلوم."],["وضع الحجر الأسود","حكم بين قريش بحكمة وعمره 35 سنة."]])+`<div class="hint">لقبته قريش بـ«الصادق الأمين».</div>`]],
 [["عام الفيل","العام الذي وُلد فيه النبي ﷺ."],["حلف الفضول","اتفاق لنصرة المظلوم في مكة."],["الصادق الأمين","لقب النبي ﷺ قبل البعثة."]],
 [["مرضعة النبي ﷺ في بني سعد:","حليمة السعدية","آمنة بنت وهب","خديجة","أم أيمن"],["كفل النبي ﷺ بعد جده:","عمه أبو طالب","عمه حمزة","عمه العباس","أبو بكر"],["عمر النبي ﷺ عند زواجه من خديجة:","25 سنة","40 سنة","35 سنة","20 سنة"]],
-["نشاط: خط زمني","ارسم خطاً زمنياً من الولادة إلى سن 40.","ضع عليه خمسة أحداث بالترتيب.","اكتب صفة نبوية أمام كل حدث."],"اكتب موقفاً من حياته ﷺ قبل البعثة يدل على حكمته.",["حادثة الحجر الأسود","اقترح ﷺ وضع الحجر في رداء تمسك كل قبيلة بطرفه، ثم وضعه بيده، فمنع قتالاً بين القبائل."]),
-"soc-wahy":C("soc",U4,"نزول الوحي والدعوة",["أصف بداية نزول الوحي.","أميز مرحلتي الدعوة السرية والجهرية.","أذكر أوائل من أسلموا."],"ما أول كلمة نزلت من القرآن الكريم؟ وماذا تدل عليه؟",
+["نشاط: خط زمني","ارسم خطاً زمنياً من الولادة إلى سن 40.","ضع عليه خمسة أحداث بالترتيب.","اكتب صفة نبوية أمام كل حدث."],"اكتب موقفاً من حياته ﷺ قبل البعثة يدل على حكمته.",["حادثة الحجر الأسود","اقترح ﷺ وضع الحجر في رداء تمسك كل قبيلة بطرفه، ثم وضعه بيده، فمنع قتالاً بين القبائل."]), {img:{hero:"img/soc/soc-before.webp"}}),
+"soc-wahy":Object.assign(C("soc",U4,"نزول الوحي والدعوة",["أصف بداية نزول الوحي.","أميز مرحلتي الدعوة السرية والجهرية.","أذكر أوائل من أسلموا."],"ما أول كلمة نزلت من القرآن الكريم؟ وماذا تدل عليه؟",
 [["نزول الوحي",`<p>كان ﷺ يتعبد في <b>غار حراء</b>، فنزل عليه جبريل عليه السلام وعمره <b>40 سنة</b> بقوله تعالى: ﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾.</p>`],
 ["مراحل الدعوة",T([["الدعوة السرية","نحو ثلاث سنوات، في دار الأرقم بن أبي الأرقم."],["الدعوة الجهرية","بدأت بقوله تعالى ﴿فَاصْدَعْ بِمَا تُؤْمَرُ﴾، ودعا ﷺ قريشاً من جبل الصفا."]])],
 ["أوائل من أسلموا",T([["من النساء","خديجة بنت خويلد رضي الله عنها."],["من الرجال","أبو بكر الصديق رضي الله عنه."],["من الصبيان","علي بن أبي طالب رضي الله عنه."],["من الموالي","زيد بن حارثة رضي الله عنه."]])+`<p>وتحمّل المسلمون الأذى بصبر، وهاجر بعضهم إلى الحبشة.</p>`]],
 [["الوحي","إبلاغ الله رسوله ما يريد بواسطة جبريل."],["غار حراء","مكان تعبد النبي ﷺ ونزول الوحي."],["دار الأرقم","مقر الدعوة السرية."]],
 [["أول ما نزل من القرآن:","اقرأ","الفاتحة","المدثر","الإخلاص"],["مقر الدعوة السرية:","دار الأرقم","غار ثور","دار الندوة","المسجد النبوي"],["أول من أسلم من الرجال:","أبو بكر الصديق","عمر بن الخطاب","عثمان بن عفان","حمزة بن عبدالمطلب"]],
-["نشاط: مقارنة","قارن في جدول بين الدعوة السرية والجهرية.","حدد: المدة، المكان، الأسلوب.","اكتب درساً مستفاداً."],"اكتب موقفاً لصحابي صبر على الأذى في سبيل دينه.",["الهجرة إلى الحبشة","هاجر بعض الصحابة إلى الحبشة لأن ملكها النجاشي لا يُظلم عنده أحد، فكانت أول هجرة في الإسلام."]),
-"soc-hijra":C("soc",U4,"هجرة النبي ﷺ",["أوضح أسباب الهجرة.","أتتبع أحداث الهجرة.","أذكر أعمال النبي ﷺ في المدينة."],"لماذا بدأ التقويم الهجري بحدث الهجرة وليس بمولد النبي ﷺ؟",
+["نشاط: مقارنة","قارن في جدول بين الدعوة السرية والجهرية.","حدد: المدة، المكان، الأسلوب.","اكتب درساً مستفاداً."],"اكتب موقفاً لصحابي صبر على الأذى في سبيل دينه.",["الهجرة إلى الحبشة","هاجر بعض الصحابة إلى الحبشة لأن ملكها النجاشي لا يُظلم عنده أحد، فكانت أول هجرة في الإسلام."]), {img:{hero:"img/soc/soc-wahy.webp"}}),
+"soc-hijra":Object.assign(C("soc",U4,"هجرة النبي ﷺ",["أوضح أسباب الهجرة.","أتتبع أحداث الهجرة.","أذكر أعمال النبي ﷺ في المدينة."],"لماذا بدأ التقويم الهجري بحدث الهجرة وليس بمولد النبي ﷺ؟",
 [["أسباب الهجرة",T([["اشتداد الأذى","على المسلمين في مكة."],["بيعتا العقبة","بايع الأنصار النبي ﷺ على النصرة."],["إقامة الدولة","البحث عن مكان آمن لنشر الدعوة."]])],
 ["أحداث الهجرة",F(["خروج النبي ﷺ مع أبي بكر","الاختباء في غار ثور 3 أيام","الوصول إلى قباء وبناء مسجدها","دخول المدينة"])+`<p>كانت الهجرة سنة 622م، وأصبحت بداية التقويم الهجري في عهد عمر بن الخطاب رضي الله عنه.</p>`],
 ["أعمال النبي ﷺ في المدينة",T([["بناء المسجد النبوي","مركز العبادة والحكم والتعليم."],["المؤاخاة","بين المهاجرين والأنصار."],["وثيقة المدينة","نظّمت العلاقات بين سكانها."]])]],
 [["الهجرة","انتقال النبي ﷺ من مكة إلى المدينة."],["المؤاخاة","ربط المهاجرين والأنصار برابطة الأخوة."],["غار ثور","الغار الذي اختبأ فيه النبي ﷺ وأبو بكر."]],
 [["رافق النبي ﷺ في الهجرة:","أبو بكر الصديق","علي بن أبي طالب","عمر بن الخطاب","زيد بن حارثة"],["أول مسجد بناه النبي ﷺ في الهجرة:","مسجد قباء","المسجد النبوي","المسجد الحرام","مسجد القبلتين"],["جُعلت الهجرة بداية التقويم في عهد:","عمر بن الخطاب","أبي بكر الصديق","عثمان بن عفان","علي بن أبي طالب"]],
-["نشاط: مسار الهجرة","ارسم خريطة بسيطة بين مكة والمدينة.","حدد غار ثور وقباء.","اكتب حدثاً عند كل محطة."],"اكتب ثلاثة دروس مستفادة من الهجرة.",["طريق الهجرة","تعمل المملكة على مشاريع لإحياء طريق الهجرة النبوية ليتعرف الزوار على محطاته."]),
-"soc-ghazawat":C("soc",U4,"غزوات النبي ﷺ",["أعرف الغزوة.","أرتب أبرز الغزوات زمنياً.","أستنتج الدروس المستفادة منها."],"ما الفرق بين الغزوة والسرية؟",
+["نشاط: مسار الهجرة","ارسم خريطة بسيطة بين مكة والمدينة.","حدد غار ثور وقباء.","اكتب حدثاً عند كل محطة."],"اكتب ثلاثة دروس مستفادة من الهجرة.",["طريق الهجرة","تعمل المملكة على مشاريع لإحياء طريق الهجرة النبوية ليتعرف الزوار على محطاته."]), {img:{hero:"img/soc/soc-hijra.webp"}}),
+"soc-ghazawat":Object.assign(C("soc",U4,"غزوات النبي ﷺ",["أعرف الغزوة.","أرتب أبرز الغزوات زمنياً.","أستنتج الدروس المستفادة منها."],"ما الفرق بين الغزوة والسرية؟",
 [["مفهوم الغزوة",`<p><b>الغزوة</b>: معركة خرج فيها النبي ﷺ بنفسه، و<b>السرية</b>: ما أرسل فيها جيشاً ولم يخرج معه.</p>`],
 ["أبرز الغزوات",`<div class="tbl-wrap"><table class="tbl"><tr><th>الغزوة</th><th>السنة</th><th>من أحداثها</th></tr><tr><td>بدر</td><td>2هـ</td><td>أول انتصار كبير للمسلمين، في رمضان</td></tr><tr><td>أحد</td><td>3هـ</td><td>مخالفة الرماة لأمر النبي ﷺ</td></tr><tr><td>الخندق (الأحزاب)</td><td>5هـ</td><td>حفر الخندق بمشورة سلمان الفارسي</td></tr><tr><td>صلح الحديبية</td><td>6هـ</td><td>هدنة بين المسلمين وقريش</td></tr><tr><td>فتح مكة</td><td>8هـ</td><td>العفو العام عن أهل مكة</td></tr><tr><td>تبوك</td><td>9هـ</td><td>آخر غزوات النبي ﷺ</td></tr></table></div>`],
 ["دروس مستفادة",T([["الشورى","كما في الخندق."],["الطاعة","درس أحد."],["العفو","يوم فتح مكة."],["التوكل مع الأخذ بالأسباب","في كل غزوة."]])]],
 [["الغزوة","معركة خرج فيها النبي ﷺ بنفسه."],["السرية","جيش أرسله النبي ﷺ ولم يخرج معه."],["الشورى","تبادل الرأي قبل القرار."]],
 [["أول انتصار كبير للمسلمين:","غزوة بدر","غزوة أحد","غزوة تبوك","غزوة الخندق"],["صاحب فكرة حفر الخندق:","سلمان الفارسي","خالد بن الوليد","أبو بكر الصديق","سعد بن أبي وقاص"],["كان فتح مكة سنة:","8هـ","2هـ","5هـ","10هـ"]],
-["نشاط: خط زمني للغزوات","رتب الغزوات على خط زمني.","اكتب أمام كل غزوة درساً واحداً.","ناقش زملاءك في أهم درس."],"اختر غزوة واكتب عنها فقرة من خمسة أسطر.",["العفو عند المقدرة","قال ﷺ لأهل مكة يوم الفتح: «اذهبوا فأنتم الطلقاء»، فدخل كثير منهم في الإسلام."]),
-"soc-shamail":C("soc",U4,"شمائل نبينا محمد ﷺ",["أعرف الشمائل.","أذكر من صفاته الخَلقية والخُلقية ﷺ.","أقتدي به ﷺ في حياتي."],"لو سألك صديق غير مسلم: كيف كانت أخلاق نبيكم؟ بماذا تجيب؟",
+["نشاط: خط زمني للغزوات","رتب الغزوات على خط زمني.","اكتب أمام كل غزوة درساً واحداً.","ناقش زملاءك في أهم درس."],"اختر غزوة واكتب عنها فقرة من خمسة أسطر.",["العفو عند المقدرة","قال ﷺ لأهل مكة يوم الفتح: «اذهبوا فأنتم الطلقاء»، فدخل كثير منهم في الإسلام."]), {img:{hero:"img/soc/soc-ghazawat.webp"}}),
+"soc-shamail":Object.assign(C("soc",U4,"شمائل نبينا محمد ﷺ",["أعرف الشمائل.","أذكر من صفاته الخَلقية والخُلقية ﷺ.","أقتدي به ﷺ في حياتي."],"لو سألك صديق غير مسلم: كيف كانت أخلاق نبيكم؟ بماذا تجيب؟",
 [["مفهوم الشمائل",`<p>الشمائل: صفات النبي ﷺ الخَلقية (هيئته) والخُلقية (أخلاقه). قال تعالى: ﴿وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ﴾.</p>`],
 ["صفاته الخَلقية",`<p>كان ﷺ مربوع القامة، أبيض مشرباً بحمرة، حسن الوجه، واسع العينين، طيب الرائحة، إذا مشى كأنما ينحدر من صبب.</p>`],
 ["صفاته الخُلقية",T([["الصدق والأمانة","حتى مع أعدائه."],["الرحمة","بالصغير والكبير والحيوان."],["التواضع","يخدم أهله ويجالس الفقراء."],["الحلم والعفو","يعفو عمن أساء إليه."]])]],
 [["الشمائل","صفات النبي ﷺ الخَلقية والخُلقية."],["الخُلق","السلوك والطبع."],["القدوة","من نقتدي به في أفعاله."]],
 [["قال تعالى في وصف نبيه ﷺ:","وإنك لعلى خلق عظيم","وكان الإنسان عجولاً","ولا تمش في الأرض مرحاً","إن الإنسان لفي خسر"],["من صفاته الخُلقية ﷺ:","التواضع","الكبر","الغضب الدائم","البخل"],["الشمائل تعني:","صفات النبي ﷺ","غزوات النبي ﷺ","أسماء الصحابة","أحكام الصلاة"]],
-["نشاط: تحدي القدوة","اختر صفة من شمائله ﷺ.","طبقها أسبوعاً كاملاً.","سجل موقفاً طبقتها فيه."],"اكتب حديثاً يدل على رحمته ﷺ.",["الشمائل المحمدية","ألّف الإمام الترمذي كتاب «الشمائل المحمدية» جمع فيه الأحاديث الواردة في صفاته ﷺ."]),
-"soc-wada":C("soc",U4,"حجة الوداع ووفاة النبي ﷺ",["أصف حجة الوداع.","أذكر من وصايا خطبة الوداع.","أتعرف وفاة النبي ﷺ."],"لماذا سُميت حجة الوداع بهذا الاسم؟",
+["نشاط: تحدي القدوة","اختر صفة من شمائله ﷺ.","طبقها أسبوعاً كاملاً.","سجل موقفاً طبقتها فيه."],"اكتب حديثاً يدل على رحمته ﷺ.",["الشمائل المحمدية","ألّف الإمام الترمذي كتاب «الشمائل المحمدية» جمع فيه الأحاديث الواردة في صفاته ﷺ."]), {img:{hero:"img/soc/soc-shamail.webp"}}),
+"soc-wada":Object.assign(C("soc",U4,"حجة الوداع ووفاة النبي ﷺ",["أصف حجة الوداع.","أذكر من وصايا خطبة الوداع.","أتعرف وفاة النبي ﷺ."],"لماذا سُميت حجة الوداع بهذا الاسم؟",
 [["حجة الوداع",`<p>حج النبي ﷺ سنة <b>10هـ</b> مع أكثر من مئة ألف مسلم، ولم يحج غيرها، وسميت بحجة الوداع لأنه ودّع فيها الناس.</p>`],
 ["من وصايا خطبة الوداع",T([["حرمة الدماء والأموال","«إن دماءكم وأموالكم عليكم حرام»."],["الوصية بالنساء","خيراً."],["الاعتصام بكتاب الله","طريق النجاة."],["المساواة","لا فضل لعربي على أعجمي إلا بالتقوى."]])+`<p>ونزل فيها قوله تعالى: ﴿الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ﴾.</p>`],
 ["وفاة النبي ﷺ",`<p>توفي ﷺ في المدينة يوم الاثنين في ربيع الأول سنة <b>11هـ</b> وعمره <b>63 سنة</b>، ودُفن في حجرة عائشة رضي الله عنها، وتولى الخلافة بعده أبو بكر الصديق رضي الله عنه.</p>`]],
 [["حجة الوداع","الحجة الوحيدة للنبي ﷺ سنة 10هـ."],["خطبة الوداع","خطبة النبي ﷺ في عرفة."],["الخلافة","تولي أمر المسلمين بعد النبي ﷺ."]],
 [["كانت حجة الوداع سنة:","10هـ","8هـ","11هـ","2هـ"],["عمر النبي ﷺ عند وفاته:","63 سنة","60 سنة","40 سنة","70 سنة"],["تولى الخلافة بعد النبي ﷺ:","أبو بكر الصديق","عمر بن الخطاب","عثمان بن عفان","علي بن أبي طالب"]],
-["نشاط: وصايا خالدة","اختر وصية من خطبة الوداع.","اكتب كيف نطبقها اليوم.","صمم بطاقة بها."],"اكتب ثلاث وصايا من خطبة الوداع.",["حقوق الإنسان","سبقت خطبة الوداع المواثيق الحديثة في تقرير حرمة النفس والمال والمساواة بين الناس بقرون."]),
+["نشاط: وصايا خالدة","اختر وصية من خطبة الوداع.","اكتب كيف نطبقها اليوم.","صمم بطاقة بها."],"اكتب ثلاث وصايا من خطبة الوداع.",["حقوق الإنسان","سبقت خطبة الوداع المواثيق الحديثة في تقرير حرمة النفس والمال والمساواة بين الناس بقرون."]), {img:{hero:"img/soc/soc-wada.webp"}}),
 /* ===== المهارات الحياتية والأسرية ===== */
-"life-weight":C("life",H1,"السمنة والنحافة وفقر الدم",["أحسب مؤشر كتلة الجسم.","أذكر أسباب السمنة والنحافة وأضرارهما.","أتعرف فقر الدم وطرق الوقاية منه."],"هل الوزن المثالي واحد لكل الناس؟ ولماذا؟",
+"life-weight":Object.assign(C("life",H1,"السمنة والنحافة وفقر الدم",["أحسب مؤشر كتلة الجسم.","أذكر أسباب السمنة والنحافة وأضرارهما.","أتعرف فقر الدم وطرق الوقاية منه."],"هل الوزن المثالي واحد لكل الناس؟ ولماذا؟",
 [["مؤشر كتلة الجسم",`<p>يقيس العلاقة بين الوزن والطول:</p>${P("BMI = الوزن (كجم) ÷ (الطول بالمتر × الطول بالمتر)")}${T([["أقل من 18.5","نحافة"],["18.5 – 24.9","وزن طبيعي"],["25 – 29.9","زيادة وزن"],["30 فأكثر","سمنة"]])}<div class="hint">للأطفال والمراهقين تُقرأ النتيجة بجداول النمو حسب العمر، فاستشر الطبيب.</div>`],
 ["السمنة والنحافة",T([["أسباب السمنة","الإفراط في الوجبات السريعة والحلويات، قلة الحركة، السهر."],["أضرارها","أمراض القلب والسكري وآلام المفاصل."],["أسباب النحافة","قلة الأكل، إهمال الإفطار، بعض الأمراض."],["العلاج","غذاء متوازن، ونشاط بدني 60 دقيقة يومياً، ونوم كافٍ."]])],
 ["فقر الدم (الأنيميا)",`<p>نقص في الهيموجلوبين في الدم، وأشهر أسبابه <b>نقص الحديد</b>.</p>${T([["الأعراض","شحوب، تعب سريع، دوخة، ضعف التركيز."],["مصادر الحديد","اللحوم الحمراء، الكبد، العدس، السبانخ، التمر."],["نصيحة","تناول فيتامين C (البرتقال، الليمون) مع الحديد يزيد امتصاصه."],["تجنب","الشاي مباشرة بعد الوجبة لأنه يقلل امتصاص الحديد."]])}`]],
 [["مؤشر كتلة الجسم","مقياس العلاقة بين الوزن والطول."],["السمنة","زيادة الدهون في الجسم بشكل يضر الصحة."],["فقر الدم","نقص الهيموجلوبين في الدم."]],
 [["مؤشر كتلة الجسم الطبيعي للبالغين:","18.5 – 24.9","أقل من 15","30 فأكثر","40 – 50"],["أشهر أسباب فقر الدم:","نقص الحديد","زيادة الماء","كثرة الرياضة","النوم المبكر"],["يزيد امتصاص الحديد عند تناوله مع:","فيتامين C","الشاي","المشروبات الغازية","الحلويات"]],
-["نشاط: احسب مؤشرك","قِس وزنك وطولك.","احسب المؤشر بالآلة الحاسبة.","اكتب ثلاث عادات تحافظ بها على وزن صحي."],"صمم وجبة غداء غنية بالحديد.",["قال تعالى","﴿وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا﴾ [الأعراف: 31]، قاعدة ذهبية للوزن الصحي."]),
-"life-body":C("life",H1,"العناية بالجسم",["أذكر طرق العناية بالجسم.","أطبق العناية بالأسنان والشعر والأظافر.","أربط النظافة الشخصية بسنن الفطرة."],"لماذا يحب الناس الجلوس مع الشخص النظيف الأنيق؟",
+["نشاط: احسب مؤشرك","قِس وزنك وطولك.","احسب المؤشر بالآلة الحاسبة.","اكتب ثلاث عادات تحافظ بها على وزن صحي."],"صمم وجبة غداء غنية بالحديد.",["قال تعالى","﴿وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا﴾ [الأعراف: 31]، قاعدة ذهبية للوزن الصحي."]), {img:{hero:"img/life/life-weight.webp"}}),
+"life-body":Object.assign(C("life",H1,"العناية بالجسم",["أذكر طرق العناية بالجسم.","أطبق العناية بالأسنان والشعر والأظافر.","أربط النظافة الشخصية بسنن الفطرة."],"لماذا يحب الناس الجلوس مع الشخص النظيف الأنيق؟",
 [["النظافة الشخصية",`<p>قال ﷺ: «الطهور شطر الإيمان». والعناية بالجسم تحمي من الأمراض وتمنح الثقة بالنفس.</p>${T([["الاستحمام","يومياً أو عند الحاجة، خاصة بعد الرياضة."],["مزيل العرق","يمنع الرائحة في سن البلوغ."],["غسل اليدين","40 ثانية بالماء والصابون."],["الملابس","نظيفة ومناسبة للجو."]])}`],
 ["الأسنان والشعر والأظافر",T([["الأسنان","التفريش مرتين يومياً، والسواك، والخيط، وزيارة الطبيب كل 6 أشهر."],["الشعر","غسله وتمشيطه، وقصه بشكل مناسب."],["الأظافر","تقليمها أسبوعياً."],["البشرة","غسل الوجه وشرب الماء والوقاية من الشمس."]])],
 ["سنن الفطرة",`<p>قال ﷺ: «الفطرة خمس: الختان، والاستحداد، وقص الشارب، وتقليم الأظفار، ونتف الآباط».</p>`]],
 [["النظافة الشخصية","العناية بنظافة الجسم والملابس."],["سنن الفطرة","سنن نبوية في نظافة الجسم."],["السواك","عود من شجر الأراك لتنظيف الأسنان."]],
 [["عدد مرات تفريش الأسنان يومياً على الأقل:","مرتان","مرة كل أسبوع","مرة شهرياً","لا حاجة"],["مدة غسل اليدين الصحيحة:","40 ثانية","5 ثوانٍ","دقيقة كاملة","ثانيتان"],["من سنن الفطرة:","تقليم الأظفار","إطالة الأظافر","ترك الشعر بلا تمشيط","النوم المتأخر"]],
-["نشاط: جدول عنايتي","صمم جدولاً أسبوعياً للعناية بجسمك.","ضع علامة كل يوم تطبق فيه العادة.","راجع الجدول بعد أسبوع."],"اكتب خطوات تفريش الأسنان الصحيحة.",["شجرة الأراك","ينمو الأراك في المملكة، وثبت علمياً أن السواك يحتوي مواد تقاوم البكتيريا وتقوي اللثة."]),
-"life-app1":C("life",H1,"تطبيقات التوعية الصحية",["أطبق مهارات التوعية الصحية عملياً."],"",
+["نشاط: جدول عنايتي","صمم جدولاً أسبوعياً للعناية بجسمك.","ضع علامة كل يوم تطبق فيه العادة.","راجع الجدول بعد أسبوع."],"اكتب خطوات تفريش الأسنان الصحيحة.",["شجرة الأراك","ينمو الأراك في المملكة، وثبت علمياً أن السواك يحتوي مواد تقاوم البكتيريا وتقوي اللثة."]), {img:{hero:"img/life/life-body.webp"}}),
+"life-app1":Object.assign(C("life",H1,"تطبيقات التوعية الصحية",["أطبق مهارات التوعية الصحية عملياً."],"",
 [["تطبيق 1: حقيبة النظافة",`<p>جهز حقيبة صغيرة تحمل فيها: فرشاة ومعجون، مشط، مناديل، معقم يدين، مقص أظافر.</p>`],["تطبيق 2: يوم صحي",T([["الإفطار","لا تهمله."],["الماء","6 – 8 أكواب."],["الحركة","60 دقيقة."],["النوم","9 – 11 ساعة لعمرك."]])]],
 [["العادة الصحية","سلوك يومي يحافظ على الصحة."]],
 [["عدد أكواب الماء المقترحة يومياً:","6 – 8","1 – 2","15 – 20","لا حاجة"],["الوجبة التي يجب ألا تُهمل:","الإفطار","العشاء المتأخر","الوجبة السريعة","الحلوى"]],
-["خطوات التطبيق","صوّر حقيبتك أو جدول يومك الصحي.","اكتب عادتين ستلتزم بهما.","سلّم على منصة مدرستي."],"طبق اليوم الصحي وسجل ملاحظاتك.",["المشي","10 آلاف خطوة يومياً هدف شائع للحفاظ على اللياقة."]),
-"life-deal":C("life",H2,"فن التعامل",["أوضح مفهوم فن التعامل.","أتعامل بلباقة مع الوالدين والمعلمين والزملاء.","أطبق آداب الحوار."],"كيف تعترض على رأي شخص دون أن تجرحه؟",
+["خطوات التطبيق","صوّر حقيبتك أو جدول يومك الصحي.","اكتب عادتين ستلتزم بهما.","سلّم على منصة مدرستي."],"طبق اليوم الصحي وسجل ملاحظاتك.",["المشي","10 آلاف خطوة يومياً هدف شائع للحفاظ على اللياقة."]), {img:{hero:"img/life/life-app1.webp"}}),
+"life-deal":Object.assign(C("life",H2,"فن التعامل",["أوضح مفهوم فن التعامل.","أتعامل بلباقة مع الوالدين والمعلمين والزملاء.","أطبق آداب الحوار."],"كيف تعترض على رأي شخص دون أن تجرحه؟",
 [["ما فن التعامل؟",`<p>القدرة على التعامل مع الناس بأسلوب يكسب محبتهم واحترامهم. قال ﷺ: «تبسمك في وجه أخيك صدقة».</p>`],
 ["مع من نتعامل؟",T([["الوالدان","البر، خفض الصوت، الطاعة بالمعروف."],["المعلمون","الاحترام والاستئذان."],["الزملاء","التعاون والعدل وعدم السخرية."],["الجيران وكبار السن","السلام والمساعدة والتوقير."]])],
 ["آداب الحوار",T([["الإنصات","لا تقاطع المتحدث."],["الهدوء","صوت معتدل وكلمات طيبة."],["احترام الرأي","«رأيي صواب يحتمل الخطأ»."],["الاعتذار","عند الخطأ دون تردد."]])]],
 [["فن التعامل","أسلوب حسن في معاملة الناس."],["الإنصات","الاستماع باهتمام للمتحدث."],["اللباقة","حسن اختيار الكلمات والتصرفات."]],
 [["من آداب الحوار:","الإنصات وعدم المقاطعة","رفع الصوت","السخرية","فرض الرأي"],["«تبسمك في وجه أخيك...»:","صدقة","عادة","واجب","مكروه"],["عند الخطأ في حق أحد:","أعتذر","أتجاهل","أبرر دائماً","أغضب"]],
-["نشاط: موقف وحل","اقرأ موقفاً: زميل أخذ قلمك دون إذن.","اكتب ردين: غير لبق ولبق.","مثّل الرد اللبق مع زميل."],"طبق ثلاث عبارات لطيفة مع أسرتك وسجل ردود أفعالهم.",["الذكاء الاجتماعي","يرى المختصون أن مهارات التعامل من أهم أسباب النجاح في الدراسة والعمل."]),
-"life-friend":C("life",H2,"اختيار الصديق",["أبين أهمية اختيار الصديق.","أذكر صفات الصديق الصالح.","أتعرف حقوق الصداقة."],"قال المثل: «قل لي من تصاحب أقل لك من أنت». هل توافق؟",
+["نشاط: موقف وحل","اقرأ موقفاً: زميل أخذ قلمك دون إذن.","اكتب ردين: غير لبق ولبق.","مثّل الرد اللبق مع زميل."],"طبق ثلاث عبارات لطيفة مع أسرتك وسجل ردود أفعالهم.",["الذكاء الاجتماعي","يرى المختصون أن مهارات التعامل من أهم أسباب النجاح في الدراسة والعمل."]), {img:{hero:"img/life/life-deal.webp"}}),
+"life-friend":Object.assign(C("life",H2,"اختيار الصديق",["أبين أهمية اختيار الصديق.","أذكر صفات الصديق الصالح.","أتعرف حقوق الصداقة."],"قال المثل: «قل لي من تصاحب أقل لك من أنت». هل توافق؟",
 [["أهمية الاختيار",`<p>قال ﷺ: «المرء على دين خليله، فلينظر أحدكم من يخالل». الصديق يؤثر في أخلاقك ودراستك وعاداتك.</p>`],
 ["صفات الصديق الصالح",T([["الأخلاق الحسنة","صادق أمين."],["يعينك على الخير","يذكّرك بالصلاة والمذاكرة."],["الوفاء","يحفظ سرك ويقف معك."],["النصيحة","يخبرك بخطئك بلطف."]])+`<div class="hint">احذر صديقاً يدعوك لما يغضب الله أو يضرك، أو يطلب أسرارك وصورك عبر الإنترنت.</div>`],
 ["حقوق الصداقة",T([["السلام والتحية","عند اللقاء."],["الزيارة والسؤال","عند المرض والغياب."],["الستر","لا تفضح عيبه."],["الدعاء له","بظهر الغيب."]])]],
 [["الصديق الصالح","من يعينك على الخير."],["الخليل","الصديق المقرب."],["الوفاء","الثبات على العهد والود."]],
 [["«المرء على دين...»:","خليله","أبيه","جاره","معلمه"],["من صفات الصديق الصالح:","يعينك على الخير","يدعوك للسهر الدائم","يفشي أسرارك","يطلب صورك"],["من حقوق الصداقة:","الدعاء له بظهر الغيب","فضح أخطائه","تجاهله عند مرضه","السخرية منه"]],
-["نشاط: بطاقة صديقي","اكتب خمس صفات تبحث عنها في صديقك.","اكتب صفتين تقدمهما أنت لأصدقائك.","زيّن البطاقة."],"اكتب رسالة شكر لصديق ساعدك.",["مثل الجليس الصالح","شبه النبي ﷺ الجليس الصالح بحامل المسك، والجليس السوء بنافخ الكير."]),
-"life-time":C("life",H2,"تنظيم الوقت",["أبين أهمية الوقت.","أحدد مضيعات الوقت.","أصمم جدولاً لتنظيم وقتي."],"لو كان يومك 25 ساعة، ماذا ستفعل بالساعة الإضافية؟",
+["نشاط: بطاقة صديقي","اكتب خمس صفات تبحث عنها في صديقك.","اكتب صفتين تقدمهما أنت لأصدقائك.","زيّن البطاقة."],"اكتب رسالة شكر لصديق ساعدك.",["مثل الجليس الصالح","شبه النبي ﷺ الجليس الصالح بحامل المسك، والجليس السوء بنافخ الكير."]), {img:{hero:"img/life/life-friend.webp"}}),
+"life-time":Object.assign(C("life",H2,"تنظيم الوقت",["أبين أهمية الوقت.","أحدد مضيعات الوقت.","أصمم جدولاً لتنظيم وقتي."],"لو كان يومك 25 ساعة، ماذا ستفعل بالساعة الإضافية؟",
 [["قيمة الوقت",`<p>قال ﷺ: «نعمتان مغبون فيهما كثير من الناس: الصحة والفراغ».</p>`],
 ["مضيعات الوقت",T([["الشاشات","الإفراط في الألعاب ومواقع التواصل."],["التسويف","التأجيل."],["الفوضى","البحث عن الأشياء."],["السهر","يضيع الصباح."]])],
 ["خطوات التنظيم",F(["حدد مهامك","رتبها حسب الأهمية","ضع لكل مهمة وقتاً","نفّذ وراجع"])]],
 [["التسويف","تأجيل العمل دون سبب."],["الأولوية","المهمة الأهم."]],
 [["«نعمتان مغبون فيهما كثير من الناس»:","الصحة والفراغ","المال والجاه","الأكل والنوم","اللعب والسفر"],["أول خطوة في تنظيم الوقت:","تحديد المهام","التنفيذ","المراجعة","اللعب"],["من مضيعات الوقت:","التسويف","التخطيط","القراءة المفيدة","الرياضة"]],
-["نشاط: ساعتي الذهبية","حدد ساعة في يومك تضيع دون فائدة.","اقترح نشاطاً مفيداً لها.","طبقه أسبوعاً."],"صمم جدولاً لعطلة نهاية الأسبوع.",["تقنية البومودورو","اعمل 25 دقيقة بتركيز ثم استرح 5 دقائق، طريقة فعالة للمذاكرة."]),
-"life-app2":C("life",H2,"تطبيقات المهارات الحياتية",["أطبق فن التعامل واختيار الصديق وتنظيم الوقت في مواقف عملية."],"",
+["نشاط: ساعتي الذهبية","حدد ساعة في يومك تضيع دون فائدة.","اقترح نشاطاً مفيداً لها.","طبقه أسبوعاً."],"صمم جدولاً لعطلة نهاية الأسبوع.",["تقنية البومودورو","اعمل 25 دقيقة بتركيز ثم استرح 5 دقائق، طريقة فعالة للمذاكرة."]), {img:{hero:"img/life/life-time.webp"}}),
+"life-app2":Object.assign(C("life",H2,"تطبيقات المهارات الحياتية",["أطبق فن التعامل واختيار الصديق وتنظيم الوقت في مواقف عملية."],"",
 [["مواقف للتمثيل",T([["موقف 1","زميل جديد في الفصل لا يعرف أحداً."],["موقف 2","صديق يدعوك للغياب عن المدرسة."],["موقف 3","عندك اختبار وواجب وزيارة عائلية في يوم واحد."]])]],
 [["التطبيق","تحويل المعرفة إلى سلوك."]],
 [["زميل جديد في الفصل، التصرف الأفضل:","الترحيب به ومساعدته","تجاهله","السخرية منه","انتظار أن يبدأ هو"],["صديق يدعوك للغياب:","أرفض بلطف وأنصحه","أوافق","أخبر الجميع","أقاطعه نهائياً"]],
-["خطوات التطبيق","اختر موقفاً.","اكتب تصرفك المناسب.","مثّله مع زملائك في الحصة."],"اكتب موقفاً حقيقياً طبقت فيه مهارة تعلمتها.",["المهارات الناعمة","تطلب الجامعات والشركات اليوم مهارات التعامل والتنظيم إلى جانب الدرجات."]),
-"life-protect":C("life",H3,"الحماية من الإيذاء",["أتعرف أنواع الإيذاء.","أطبق قواعد حماية نفسي.","أعرف الجهات التي أطلب منها المساعدة."],"لو أرسل لك شخص غريب رسالة في لعبة إلكترونية يطلب صورتك، ماذا تفعل؟",
+["خطوات التطبيق","اختر موقفاً.","اكتب تصرفك المناسب.","مثّله مع زملائك في الحصة."],"اكتب موقفاً حقيقياً طبقت فيه مهارة تعلمتها.",["المهارات الناعمة","تطلب الجامعات والشركات اليوم مهارات التعامل والتنظيم إلى جانب الدرجات."]), {img:{hero:"img/life/life-app2.webp"}}),
+"life-protect":Object.assign(C("life",H3,"الحماية من الإيذاء",["أتعرف أنواع الإيذاء.","أطبق قواعد حماية نفسي.","أعرف الجهات التي أطلب منها المساعدة."],"لو أرسل لك شخص غريب رسالة في لعبة إلكترونية يطلب صورتك، ماذا تفعل؟",
 [["أنواع الإيذاء",T([["الجسدي","الضرب أو أي أذى للجسم."],["اللفظي والنفسي","الشتم والتهديد والسخرية."],["الإهمال","عدم توفير الرعاية."],["الإلكتروني","التنمر والابتزاز عبر الإنترنت."]])],
 ["قاعدة الحماية",F(["قل: لا","ابتعد فوراً","أخبر شخصاً تثق به"])+`<div class="hint">جسدك ملكك، ولا يحق لأحد لمسه بطريقة تزعجك. والسر الذي يؤذيك ليس سراً يجب حفظه.</div>`],
 ["الأمان الرقمي",T([["لا تشارك","صورك وعنوانك وكلمات مرورك."],["لا تقبل","طلبات الغرباء."],["احظر وأبلغ","عن أي رسالة مزعجة."],["خط مساندة الطفل","116111 مجاني."]])]],
 [["الإيذاء","أي فعل يسبب ضرراً جسدياً أو نفسياً."],["التنمر الإلكتروني","الإساءة عبر الإنترنت."],["الابتزاز","التهديد للحصول على شيء."]],
 [["عند تعرضك لموقف مزعج من شخص:","أقول لا وأبتعد وأخبر من أثق به","أسكت","أحتفظ بالسر","أرد بالإساءة"],["رقم خط مساندة الطفل:","116111","999","997","911"],["طلب غريب صورتك في لعبة إلكترونية:","أرفض وأحظره وأخبر والدي","أرسلها","أتجاهل وأكمل معه","أعطيه رقمي"]],
-["نشاط: دائرة الثقة","ارسم دائرة واكتب داخلها 5 أشخاص تثق بهم.","اكتب رقم خط مساندة الطفل.","علّقها في غرفتك."],"ناقش مع أسرتك قواعد استخدام الإنترنت في البيت.",["برنامج الأمان الأسري","يعمل البرنامج الوطني للأمان الأسري على حماية الأطفال، ويدير خط مساندة الطفل 116111."]),
-"life-app3":C("life",H3,"تطبيقات المهارات الاجتماعية",["أطبق مهارات الحماية في مواقف افتراضية."],"",
+["نشاط: دائرة الثقة","ارسم دائرة واكتب داخلها 5 أشخاص تثق بهم.","اكتب رقم خط مساندة الطفل.","علّقها في غرفتك."],"ناقش مع أسرتك قواعد استخدام الإنترنت في البيت.",["برنامج الأمان الأسري","يعمل البرنامج الوطني للأمان الأسري على حماية الأطفال، ويدير خط مساندة الطفل 116111."]), {img:{hero:"img/life/life-protect.webp"}}),
+"life-app3":Object.assign(C("life",H3,"تطبيقات المهارات الاجتماعية",["أطبق مهارات الحماية في مواقف افتراضية."],"",
 [["مواقف",T([["موقف 1","شخص يسخر منك كل يوم في الطريق."],["موقف 2","رسالة تهديد على جوالك."],["موقف 3","زميلك يتعرض للتنمر أمامك."]])]],
 [["المساندة","الوقوف مع من يتعرض للأذى."]],
 [["إذا رأيت زميلاً يتعرض للتنمر:","أسانده وأبلغ المعلم","أضحك","أصور الموقف","أنشر الصورة"],["رسالة تهديد على الجوال:","لا أرد وأحتفظ بها وأخبر والدي","أحذفها فوراً وأسكت","أرد بتهديد","أرسل ما يطلبه"]],
-["خطوات التطبيق","اختر موقفاً.","طبق قاعدة: لا، ابتعد، أخبر.","مثّل الموقف."],"صمم ملصقاً عن الأمان الرقمي.",["كن بطلاً","الطالب الذي يساند زميله ضد التنمر يصنع بيئة آمنة للجميع."]),
-"life-sew":C("life",H4,"ضم الفتحات",["أتعرف أدوات الخياطة اليدوية.","أميز طرق ضم الفتحات في الملابس.","أثبت زراً بطريقة صحيحة."],"لو سقط زر قميصك قبل خروجك إلى المدرسة، ماذا تفعل؟",
+["خطوات التطبيق","اختر موقفاً.","طبق قاعدة: لا، ابتعد، أخبر.","مثّل الموقف."],"صمم ملصقاً عن الأمان الرقمي.",["كن بطلاً","الطالب الذي يساند زميله ضد التنمر يصنع بيئة آمنة للجميع."]), {img:{hero:"img/life/life-app3.webp"}}),
+"life-sew":Object.assign(C("life",H4,"ضم الفتحات",["أتعرف أدوات الخياطة اليدوية.","أميز طرق ضم الفتحات في الملابس.","أثبت زراً بطريقة صحيحة."],"لو سقط زر قميصك قبل خروجك إلى المدرسة، ماذا تفعل؟",
 [["أدوات الخياطة",T([["الإبرة والخيط","بلون مناسب للقماش."],["الكشتبان","يحمي الإصبع."],["المقص","خاص بالقماش."],["الدبابيس","تثبيت القماش مؤقتاً."]])],
 ["طرق ضم الفتحات",T([["الأزرار","ذات ثقبين أو أربعة، أو ذات ساق."],["الكبسون (الطقطق)","قطعتان تُضغطان معاً."],["السحّاب","للبناطيل والحقائب."],["اللاصق (الفيلكرو)","سهل للأطفال والأحذية."]])],
 ["تثبيت الزر",F(["اعقد طرف الخيط","حدد مكان الزر","مرر الإبرة من الثقوب 4 – 5 مرات","لف الخيط تحت الزر","اعقد من الخلف"])+`<div class="hint">السلامة: أعد الإبرة إلى علبتها، ولا تضعها في فمك.</div>`]],
 [["الكشتبان","غطاء يحمي الإصبع أثناء الخياطة."],["الكبسون","أداة ضم بالضغط."],["الفيلكرو","شريط لاصق لضم الفتحات."]],
 [["أداة تحمي الإصبع أثناء الخياطة:","الكشتبان","الدبوس","المقص","البكرة"],["أداة ضم تُغلق بالضغط:","الكبسون","السحاب","الزر","الحزام"],["الطريقة الأنسب لحذاء طفل صغير:","اللاصق (الفيلكرو)","الأزرار الصغيرة","الكبسون","الخياطة"]],
-["تطبيق: ثبّت زراً","أحضر قطعة قماش وزراً.","ثبّته بإشراف ولي الأمر.","صوّر النتيجة."],"ثبت كبسوناً على قطعة قماش.",["الثوب السعودي","تتنوع طرق إغلاق الثوب: أزرار ظاهرة، أو مخفية، أو كبك في الأكمام."]),
-"life-app4":C("life",H4,"تطبيقات العناية الملبسية",["أطبق ضم الفتحات عملياً."],"",
+["تطبيق: ثبّت زراً","أحضر قطعة قماش وزراً.","ثبّته بإشراف ولي الأمر.","صوّر النتيجة."],"ثبت كبسوناً على قطعة قماش.",["الثوب السعودي","تتنوع طرق إغلاق الثوب: أزرار ظاهرة، أو مخفية، أو كبك في الأكمام."]), {img:{hero:"img/life/life-sew.webp"}}),
+"life-app4":Object.assign(C("life",H4,"تطبيقات العناية الملبسية",["أطبق ضم الفتحات عملياً."],"",
 [["مشروع صغير",`<p>صمم محفظة قماشية صغيرة تُغلق بزر أو كبسون أو لاصق.</p>${F(["قص مستطيلاً من القماش","اطوِه وخِط الجانبين","ثبّت وسيلة الإغلاق","زيّن المحفظة"])}`]],
 [["الإتقان","أداء العمل بدقة وجودة."]],
 [["لإغلاق محفظة قماشية يمكن استخدام:","الكبسون أو اللاصق","الصمغ فقط","الدبابيس","الشريط اللاصق الورقي"],["قبل القص نستخدم الدبابيس لـ:","تثبيت القماش","الخياطة النهائية","التزيين","الكي"]],
-["خطوات التطبيق","اختر القماش.","نفذ الخطوات.","سلّم صورة المحفظة."],"أصلح زراً في ملابس أحد أفراد أسرتك.",["إعادة التدوير","يمكن صنع المحفظة من قميص قديم بدلاً من رميه."]),
-"life-soup":C("life",H5,"الحساء",["أتعرف أنواع الحساء وقيمته الغذائية.","أطبق قواعد السلامة في المطبخ.","أحضّر حساءً بسيطاً."],"لماذا تحرص الأسر على الحساء في رمضان؟",
+["خطوات التطبيق","اختر القماش.","نفذ الخطوات.","سلّم صورة المحفظة."],"أصلح زراً في ملابس أحد أفراد أسرتك.",["إعادة التدوير","يمكن صنع المحفظة من قميص قديم بدلاً من رميه."]), {img:{hero:"img/life/life-app4.webp"}}),
+"life-soup":Object.assign(C("life",H5,"الحساء",["أتعرف أنواع الحساء وقيمته الغذائية.","أطبق قواعد السلامة في المطبخ.","أحضّر حساءً بسيطاً."],"لماذا تحرص الأسر على الحساء في رمضان؟",
 [["أنواع الحساء",T([["الحساء الصافي","مرق خفيف من اللحم أو الدجاج أو الخضار."],["الحساء الكثيف","شوربة العدس، شوربة الخضار المهروسة."],["القيمة الغذائية","سوائل وفيتامينات ومعادن وبروتين، سهل الهضم."]])],
 ["سلامة المطبخ",T([["قبل الطبخ","غسل اليدين وربط الشعر."],["أثناء الطبخ","مقابض القدور للداخل، والحذر من البخار."],["الأدوات الحادة","بإشراف الكبار."],["بعد الطبخ","إطفاء الموقد وتنظيف المكان."]])],
 ["شوربة العدس",F(["اغسل كوب عدس","أضف بصلة وجزرة مقطعة","أضف 5 أكواب ماء وملحاً وكموناً","اطبخ 30 دقيقة","اهرسها وقدمها بالليمون"])]],
 [["الحساء","طعام سائل من الماء مع مكونات مطبوخة."],["المرق","حساء صافٍ."]],
 [["شوربة العدس من الحساء:","الكثيف","الصافي","البارد","المجمد"],["مقابض القدور تكون:","للداخل","للخارج","فوق النار","لا يهم"],["يضاف الليمون إلى شوربة العدس لأنه:","يزيد امتصاص الحديد","يزيد الدهون","يبرّدها","يغير لونها فقط"]],
-["تطبيق منزلي","حضّر شوربة العدس بإشراف أسرتك.","صوّر خطوات العمل.","اكتب رأي أسرتك."],"اكتب وصفة حساء تحبه.",["الحساء في رمضان","يبدأ الصائم بالتمر والماء ثم الحساء، لأنه يهيئ المعدة بعد الصيام."]),
-"life-salad":C("life",H5,"السلطات",["أتعرف أجزاء السلطة وأنواعها.","أطبق سلامة الغذاء في تحضير الخضار.","أحضّر سلطة متوازنة."],"كيف تجعل السلطة طبقاً جذاباً يحبه الجميع؟",
+["تطبيق منزلي","حضّر شوربة العدس بإشراف أسرتك.","صوّر خطوات العمل.","اكتب رأي أسرتك."],"اكتب وصفة حساء تحبه.",["الحساء في رمضان","يبدأ الصائم بالتمر والماء ثم الحساء، لأنه يهيئ المعدة بعد الصيام."]), {img:{hero:"img/life/life-soup.webp"}}),
+"life-salad":Object.assign(C("life",H5,"السلطات",["أتعرف أجزاء السلطة وأنواعها.","أطبق سلامة الغذاء في تحضير الخضار.","أحضّر سلطة متوازنة."],"كيف تجعل السلطة طبقاً جذاباً يحبه الجميع؟",
 [["أجزاء السلطة",T([["القاعدة","أوراق الخس أو الجرجير."],["الجسم","المكون الرئيس: خضار، فواكه، بقول."],["الصلصة (التتبيلة)","زيت زيتون وليمون."],["التزيين","ألوان جذابة: طماطم، بقدونس."]])],
 ["أنواع السلطات",T([["سلطة خضار","الخضراء، التبولة، الفتوش."],["سلطة فواكه","تحلية صحية."],["سلطة بروتين","تونة، دجاج، حمص."]])],
 ["سلامة الغذاء",F(["اغسل الخضار جيداً","استخدم لوح تقطيع نظيفاً","أضف الصلصة عند التقديم","احفظ الباقي في الثلاجة"])]],
 [["القاعدة","الطبقة السفلية في السلطة."],["الصلصة","سائل يضفي النكهة."]],
 [["المكون الذي يوضع أسفل السلطة:","القاعدة","التزيين","الصلصة","الجسم"],["تضاف الصلصة إلى السلطة:","عند التقديم","قبل يوم","قبل الغسل","لا تضاف"],["الفتوش والتبولة من سلطات:","الخضار","الفواكه","البروتين","الحلويات"]],
-["تطبيق منزلي","اختر نوع سلطة.","حضّرها مع مراعاة السلامة.","صوّر الطبق."],"صمم بطاقة وصفة لسلطة صحية.",["ألوان الطبق","كلما تنوعت ألوان الخضار في الطبق تنوعت الفيتامينات والمعادن."]),
-"life-drinks":C("life",H5,"المشروبات",["أميز المشروبات الصحية من غير الصحية.","أبين أهمية الماء.","أحضّر مشروباً صحياً."],"ماذا تختار بعد مباراة كرة قدم: ماء أم مشروب غازي؟ ولماذا؟",
+["تطبيق منزلي","اختر نوع سلطة.","حضّرها مع مراعاة السلامة.","صوّر الطبق."],"صمم بطاقة وصفة لسلطة صحية.",["ألوان الطبق","كلما تنوعت ألوان الخضار في الطبق تنوعت الفيتامينات والمعادن."]), {img:{hero:"img/life/life-salad.webp"}}),
+"life-drinks":Object.assign(C("life",H5,"المشروبات",["أميز المشروبات الصحية من غير الصحية.","أبين أهمية الماء.","أحضّر مشروباً صحياً."],"ماذا تختار بعد مباراة كرة قدم: ماء أم مشروب غازي؟ ولماذا؟",
 [["الماء أولاً",`<p>يشكل الماء نحو <b>60٪</b> من الجسم، وينظم حرارته وينقل الغذاء. قال تعالى: ﴿وَجَعَلْنَا مِنَ الْمَاءِ كُلَّ شَيْءٍ حَيٍّ﴾.</p>`],
 ["مشروبات صحية وغير صحية",T([["صحية","الماء، الحليب، اللبن، العصائر الطازجة دون سكر."],["باعتدال","العصائر المعلبة، الشاي."],["تجنبها","المشروبات الغازية ومشروبات الطاقة: سكر وكافيين عاليان."]])],
 ["مشروب صحي: عصير الموز بالحليب",F(["قطّع موزة","أضف كوب حليب","اخلط بالخلاط","قدّمه بارداً"])]],
 [["الجفاف","نقص الماء في الجسم."],["الكافيين","منبه في القهوة والشاي ومشروبات الطاقة."]],
 [["أفضل مشروب بعد الرياضة:","الماء","المشروب الغازي","مشروب الطاقة","القهوة"],["المشروبات التي يجب تجنبها:","مشروبات الطاقة","الحليب","الماء","اللبن"],["نسبة الماء في جسم الإنسان تقريباً:","60٪","10٪","90٪","30٪"]],
-["تطبيق منزلي","حضّر مشروباً صحياً.","اكتب مكوناته وفائدته.","قارنه بمشروب غازي من حيث السكر."],"سجل كمية الماء التي تشربها يومين متتاليين.",["علبة المشروب الغازي","تحتوي علبة المشروب الغازي الواحدة على نحو 8 – 10 ملاعق صغيرة من السكر."]),
-"life-dates":C("life",H5,"التمور",["أتعرف القيمة الغذائية للتمر.","أذكر أصناف التمور ومراحل نضجها.","أحضّر طبقاً من التمر."],"لماذا كان النبي ﷺ يفطر على التمر؟",
+["تطبيق منزلي","حضّر مشروباً صحياً.","اكتب مكوناته وفائدته.","قارنه بمشروب غازي من حيث السكر."],"سجل كمية الماء التي تشربها يومين متتاليين.",["علبة المشروب الغازي","تحتوي علبة المشروب الغازي الواحدة على نحو 8 – 10 ملاعق صغيرة من السكر."]), {img:{hero:"img/life/life-drinks.webp"}}),
+"life-dates":Object.assign(C("life",H5,"التمور",["أتعرف القيمة الغذائية للتمر.","أذكر أصناف التمور ومراحل نضجها.","أحضّر طبقاً من التمر."],"لماذا كان النبي ﷺ يفطر على التمر؟",
 [["القيمة الغذائية",T([["سكريات طبيعية","طاقة سريعة."],["ألياف","تسهل الهضم."],["معادن","البوتاسيوم والحديد والمغنيسيوم."],["حديث","«بيت لا تمر فيه جياع أهله»."]])],
 ["الأصناف ومراحل النضج",F(["طلع","خلال (بسر)","رطب","تمر"])+T([["أصناف مشهورة","السكري، الخلاص، العجوة، الصقعي، البرحي، المجدول."],["المملكة","من أكبر منتجي التمور ومصدّريها في العالم."]])],
 ["طبق: كرات التمر",F(["افرم كوب تمر منزوع النوى","أضف ملعقة طحينة","شكّلها كرات","غلّفها بالسمسم أو جوز الهند"])]],
 [["الرطب","مرحلة نضج طرية قبل التمر."],["الخلال","مرحلة البسر الصلبة الملونة."]],
 [["المرحلة التي تسبق التمر مباشرة:","الرطب","الطلع","الخلال","البذرة"],["من المعادن في التمر:","البوتاسيوم والحديد","الرصاص","الزئبق","الكلور"],["صنف تمر مشهور في المدينة المنورة:","العجوة","البرحي","الخلاص","المجدول"]],
-["تطبيق منزلي","حضّر كرات التمر بإشراف أسرتك.","قدّمها لضيوفكم.","صوّر الطبق."],"اكتب أصناف التمور المتوفرة في منطقتك.",["مهرجانات التمور","تقام مهرجانات للتمور في القصيم والأحساء والمدينة كل موسم، وتباع فيها آلاف الأطنان."]),
-"life-app5":C("life",H5,"تطبيقات الغذاء والتغذية",["أخطط لوجبة متكاملة من الحساء والسلطة والمشروب والتمر."],"",
+["تطبيق منزلي","حضّر كرات التمر بإشراف أسرتك.","قدّمها لضيوفكم.","صوّر الطبق."],"اكتب أصناف التمور المتوفرة في منطقتك.",["مهرجانات التمور","تقام مهرجانات للتمور في القصيم والأحساء والمدينة كل موسم، وتباع فيها آلاف الأطنان."]), {img:{hero:"img/life/life-dates.webp"}}),
+"life-home":Object.assign(C("life",H5,"الإدارة المنزلية والإسهام في أعمال المنزل",["أوضح مفهوم الإدارة المنزلية وعناصرها.","أبين أهمية مشاركتي في أعمال المنزل.","أوزّع المهام المنزلية بعدل بين أفراد الأسرة.","أطبّق مهمة منزلية فعلية وأقيّم أدائي."],"لو غابت الأم أسبوعاً كاملاً عن البيت، من سيطبخ ويرتّب ويشتري الحاجات؟ وكيف سيبدو البيت؟",
+[["البيت فريق واحد",`<p><b>الإدارة المنزلية</b>: حسن استخدام موارد الأسرة (الوقت، والجهد، والمال، والأدوات) لتحقيق راحة جميع أفرادها.</p><p>البيت مثل الفريق: لكل لاعب دور، ولا يفوز الفريق إذا لعب لاعب واحد وحده.</p><div class="hint">كان النبي ﷺ «يكون في مهنة أهله» أي يساعدهم في أعمال البيت (رواه البخاري).</div>`],
+["عناصر الإدارة المنزلية",F(["التخطيط","التنظيم","التنفيذ","المتابعة والتقييم"])+T([["الوقت","جدول يومي للمهام."],["الجهد","توزيع العمل حتى لا يتعب شخص واحد."],["المال","ميزانية ومشتريات حسب الحاجة."],["الأدوات","استخدامها بعناية وإعادتها لمكانها."]])],
+["مهام تناسب عمري",T([["كل يوم","ترتيب سريري، حمل صحني للمطبخ، إغلاق الأنوار غير المستخدمة."],["كل أسبوع","ري النباتات، ترتيب غرفتي، إخراج النفايات."],["مع والديّ","التسوّق بقائمة، مساعدة إخوتي في الواجبات، استقبال الضيوف."],["في المطبخ","غسل الخضار، تجهيز السفرة، تنظيفها بعد الأكل."]])],
+["ميزانية الأسرة",`<p>الأسرة الذكية تعرف: كم تدخل؟ وكم تصرف؟ وكم تدّخر؟</p>${F(["الدخل","الضروريات","الادخار","الكماليات"])}<div class="hint">قاعدة بسيطة: أكتب قائمة المشتريات قبل الذهاب للسوق، ولا أشتري ما ليس فيها.</div>`],
+["الترشيد: بطل البيت الحقيقي",T([["الماء","أغلق الصنبور أثناء تفريش الأسنان؛ قد توفّر عدة لترات كل مرة."],["الكهرباء","أطفئ الإنارة والمكيّف عند الخروج من الغرفة."],["الطعام","آخذ في صحني ما أحتاجه فقط، وأحفظ الباقي."],["الأغراض","أصلح قبل أن أرمي، وأتبرّع بما لا أحتاجه."]])],
+["تحدّي الأسبوع: ساعد أهلك",`<p>اختر <b>مهمة واحدة</b> من القائمة ونفّذها كل يوم حتى نهاية الأسبوع، واطلب من ولي أمرك تقييمك:</p>${T([["⭐","بدأتها ولم أكملها"],["⭐⭐","أكملتها بتذكير"],["⭐⭐⭐","أكملتها بنفسي ودون تذكير"]])}<div class="hint">الطالب الذي يجمع 3 نجوم أكثر أيام الأسبوع يُعلن اسمه «بطل البيت» في الحصة القادمة.</div>`]],
+[["الإدارة المنزلية","حسن استخدام موارد الأسرة لتحقيق راحتها."],["الموارد","الوقت والجهد والمال والأدوات."],["الميزانية","خطة توزّع دخل الأسرة على حاجاتها."],["الترشيد","الاستخدام المعتدل دون إسراف."],["الادخار","حفظ جزء من المال للمستقبل."]],
+[["الإدارة المنزلية تعني:","حسن استخدام موارد الأسرة لراحتها","أن تقوم الأم بكل الأعمال","شراء كل ما نريده","ترك الأعمال للعمالة المنزلية"],["أول خطوة في الإدارة المنزلية:","التخطيط","التقييم","التنفيذ","الشراء"],["من مهام الطالب اليومية المناسبة:","ترتيب سريره","دفع فاتورة الكهرباء","قيادة السيارة","إصلاح المكيّف"],["قبل الذهاب للتسوّق أكتب:","قائمة المشتريات","رسالة لصديقي","واجبي المدرسي","جدول المباريات"],["من صور الترشيد:","إطفاء الإنارة عند الخروج من الغرفة","ترك الصنبور مفتوحاً","رمي الطعام الزائد","تشغيل المكيّف والنوافذ مفتوحة"],["كان النبي ﷺ في بيته:","يكون في مهنة أهله ويساعدهم","يترك الأعمال كلها لغيره","لا يدخل المطبخ","يكتفي بالأوامر"]],
+["تحدّي «بطل البيت»","اجلس مع أسرتك واكتبوا جدول مهام الأسبوع على ورقة تُعلّق على الثلاجة.","اختر مهمة يومية لك ونفّذها حتى نهاية الأسبوع.","اطلب من ولي أمرك تقييمك بالنجوم كل يوم.","صوّر جدولكم (دون صور أشخاص) وشاركه في الحصة القادمة."],"اكتب ثلاث مهام ساعدت بها أهلك هذا الأسبوع، وكيف شعروا بعدها.",["بيت النبي ﷺ","سُئلت عائشة رضي الله عنها: ما كان النبي ﷺ يصنع في بيته؟ قالت: كان يكون في مهنة أهله، فإذا حضرت الصلاة خرج إلى الصلاة. (رواه البخاري)"]),
+{img:{hero:"img/life/home-hero.webp",s:["img/life/home-hero.webp","","img/life/home-chores.webp","img/life/home-budget.webp","img/life/home-save.webp",""]}}),
+"life-app5":Object.assign(C("life",H5,"تطبيقات الغذاء والتغذية",["أخطط لوجبة متكاملة من الحساء والسلطة والمشروب والتمر."],"",
 [["مائدة الأسرة",`<p>خطط مائدة إفطار رمضاني أو عشاء عائلي صحي:</p>${F(["تمر وماء","حساء","سلطة","طبق رئيس","مشروب صحي"])}`],["معايير التقييم",T([["التوازن","تنوع المجموعات الغذائية."],["السلامة","تطبيق قواعد المطبخ."],["التقديم","ترتيب وتزيين."],["التعاون","المشاركة مع الأسرة."]])]],
 [["الوجبة المتوازنة","وجبة تجمع المجموعات الغذائية."]],
 [["تبدأ مائدة الإفطار عادة بـ:","التمر والماء","الحلويات","المشروب الغازي","الطبق الرئيس"],["من معايير الوجبة الجيدة:","التوازن والسلامة","كثرة الدهون","الألوان الصناعية","السرعة فقط"]],
-["خطوات التطبيق","اكتب قائمة المائدة.","حضّر طبقين منها مع أسرتك.","صوّر المائدة وسلّمها."],"اكتب تقريراً قصيراً عن تجربتك.",["التغذية المدرسية","تحرص المدارس على مقاصف صحية تتبع اشتراطات وزارة الصحة."]),
+["خطوات التطبيق","اكتب قائمة المائدة.","حضّر طبقين منها مع أسرتك.","صوّر المائدة وسلّمها."],"اكتب تقريراً قصيراً عن تجربتك.",["التغذية المدرسية","تحرص المدارس على مقاصف صحية تتبع اشتراطات وزارة الصحة."]), {img:{hero:"img/life/life-app5.webp"}}),
 });
 const SUBX={soc:[
 [lsn("soc-solar")],[lsn("soc-shape")],[lsn("soc-coords")],[lsn("soc-motion"),rev(["soc-solar","soc-shape","soc-coords","soc-motion"]),lsn("soc-surface")],[lsn("soc-ancient")],[lsn("soc-islamic")],[lsn("soc-sciences")],
 [lsn("soc-arts"),rev(["soc-ancient","soc-islamic","soc-sciences","soc-arts"]),lsn("soc-economy")],[lsn("soc-plan"),rev(["soc-plan"]),lsn("soc-time")],[lsn("soc-arabia")],[lsn("soc-before")],[lsn("soc-wahy")],[lsn("soc-hijra")],
 [lsn("soc-ghazawat")],[lsn("soc-shamail")],[lsn("soc-wada"),rev(["soc-arabia","soc-before","soc-wahy","soc-hijra","soc-ghazawat","soc-shamail","soc-wada"])],[cont("soc-wada"),rev("all","مراجعة عامة")]],
 life:[[lsn("life-weight")],[lsn("life-body")],[lsn("life-app1"),rev(["life-weight","life-body","life-app1"])],[lsn("life-deal")],[lsn("life-friend")],[lsn("life-time")],[lsn("life-app2"),rev(["life-deal","life-friend","life-time"])],
-[lsn("life-protect")],[lsn("life-app3"),rev(["life-protect"])],[lsn("life-sew")],[lsn("life-app4"),rev(["life-sew"])],[lsn("life-soup")],[lsn("life-salad")],[lsn("life-drinks")],[lsn("life-dates")],
+[lsn("life-protect")],[lsn("life-app3"),rev(["life-protect"])],[lsn("life-sew")],[lsn("life-app4"),rev(["life-sew"])],[lsn("life-soup")],[lsn("life-salad")],[lsn("life-drinks"),lsn("life-home")],[lsn("life-dates")],
 [lsn("life-app5"),rev(["life-soup","life-salad","life-drinks","life-dates"])],[cont("life-app5"),rev("all","مراجعة عامة")]]};
 
 for(const w of W)if(w.n&&w.n<=17){w.soc=SUBX.soc[w.n-1];w.life=SUBX.life[w.n-1]}
@@ -1062,6 +1189,45 @@ Object.assign(BOOK,{
 Object.assign(BOOKREV,{"soc-motion":["تقويم الوحدة الأولى","39–43"],"soc-arts":["تقويم الوحدة الثانية","73–75"],"soc-plan":["تقويم الوحدة الثالثة","86–89"],"soc-wada":["تقويم الوحدة الرابعة","143"]});
 for(const [k,t] of [["soc-before","حياة النبي محمد ﷺ قبل البعثة"],["soc-hijra","هجرة النبي محمد ﷺ"],["soc-ghazawat","غزوات النبي محمد ﷺ"],["soc-shamail","شمائل النبي محمد ﷺ"],["soc-wada","حجة الوداع ووفاة النبي محمد ﷺ"]])L[k].t=t;
 
+/* صور الفنية المضافة */
+(function(){const im=L["art-abstract"].img=L["art-abstract"].img||{};const s=im.s=im.s||[];s[2]="img/art/art-abstract-3.webp";s[1]="img/art/art-abstract-2.webp";s[3]="img/art/art-abstract-4.webp";s[4]="img/art/art-abstract-5.webp";})();
+(function(){const im=L["art-relief"].img=L["art-relief"].img||{};const s=im.s=im.s||[];s[0]="img/art/art-relief-1.webp";})();
+(function(){const im=L["art-minarets2"].img=L["art-minarets2"].img||{};const s=im.s=im.s||[];s[0]="img/art/art-minarets2-1.webp";})();
+(function(){const im=L["art-stencil"].img=L["art-stencil"].img||{};const s=im.s=im.s||[];s[0]="img/art/art-stencil-1.webp";s[1]="img/art/art-stencil-2.webp";s[3]="img/art/art-stencil-4.webp";})();
+(function(){const im=L["art-stencilpat"].img=L["art-stencilpat"].img||{};const s=im.s=im.s||[];s[0]="img/art/art-stencilpat-1.webp";})();
+(function(){const im=L["art-crafts"].img=L["art-crafts"].img||{};const s=im.s=im.s||[];s[1]="img/art/art-crafts-2.webp";s[3]="img/art/art-crafts-4.webp";})();
+(function(){const im=L["art-tawriq"].img=L["art-tawriq"].img||{};const s=im.s=im.s||[];s[1]="img/art/art-tawriq-2.webp";})();
+(function(){const im=L["art-materials"].img=L["art-materials"].img||{};const s=im.s=im.s||[];s[0]="img/art/art-materials-1.webp";s[1]="img/art/art-materials-2.webp";s[2]="img/art/art-materials-3.webp";s[4]="img/art/art-materials-5.webp";})();
+(function(){const im=L["art-perspective"].img=L["art-perspective"].img||{};const s=im.s=im.s||[];s[0]="img/art/art-perspective-1.webp";s[1]="img/art/art-perspective-2.webp";})();
+(function(){L["art-materials"].img.s[3]="img/art/art-materials-4.svg";const m=L["art-minarets"].img;m.s=m.s||[];m.s[1]="img/art/art-minarets-2.svg";m.s[2]="img/art/art-minarets-3.svg";m.s[3]="img/art/art-minarets-4.svg"})();
+(function(){const im=L["art-perspective"].img=L["art-perspective"].img||{};const s=im.s=im.s||[];s[2]="img/art/art-perspective-3.svg";})();
+(function(){const im=L["art-perspective"].img=L["art-perspective"].img||{};const s=im.s=im.s||[];s[3]="img/art/art-perspective-4.svg";})();
+(function(){const im=L["art-perspective"].img=L["art-perspective"].img||{};const s=im.s=im.s||[];s[4]="img/art/art-perspective-5.svg";})();
+(function(){const im=L["art-minarets2"].img=L["art-minarets2"].img||{};const s=im.s=im.s||[];s[1]="img/art/art-minarets2-2.svg";})();
+(function(){const im=L["art-minarets2"].img=L["art-minarets2"].img||{};const s=im.s=im.s||[];s[2]="img/art/art-minarets2-3.svg";})();
+(function(){const im=L["art-minarets2"].img=L["art-minarets2"].img||{};const s=im.s=im.s||[];s[3]="img/art/art-minarets2-4.svg";})();
+(function(){const im=L["art-abstract"].img=L["art-abstract"].img||{};const s=im.s=im.s||[];s[0]="img/art/art-abstract-1.svg";})();
+(function(){const im=L["art-tawriq"].img=L["art-tawriq"].img||{};const s=im.s=im.s||[];s[0]="img/art/art-tawriq-1.svg";})();
+(function(){const im=L["art-tawriq"].img=L["art-tawriq"].img||{};const s=im.s=im.s||[];s[2]="img/art/art-tawriq-3.svg";})();
+(function(){const im=L["art-tawriq"].img=L["art-tawriq"].img||{};const s=im.s=im.s||[];s[3]="img/art/art-tawriq-4.svg";})();
+(function(){const im=L["art-tawriq"].img=L["art-tawriq"].img||{};const s=im.s=im.s||[];s[4]="img/art/art-tawriq-5.svg";})();
+(function(){const im=L["art-stencil"].img=L["art-stencil"].img||{};const s=im.s=im.s||[];s[2]="img/art/art-stencil-3.svg";})();
+(function(){const im=L["art-stencil"].img=L["art-stencil"].img||{};const s=im.s=im.s||[];s[4]="img/art/art-stencil-5.svg";})();
+(function(){const im=L["art-stencilpat"].img=L["art-stencilpat"].img||{};const s=im.s=im.s||[];s[2]="img/art/art-stencilpat-3.svg";})();
+(function(){const im=L["art-stencilpat"].img=L["art-stencilpat"].img||{};const s=im.s=im.s||[];s[3]="img/art/art-stencilpat-4.svg";})();
+(function(){const im=L["art-stencilpat"].img=L["art-stencilpat"].img||{};const s=im.s=im.s||[];s[4]="img/art/art-stencilpat-5.svg";})();
+(function(){const im=L["art-relief"].img=L["art-relief"].img||{};const s=im.s=im.s||[];s[1]="img/art/art-relief-2.svg";})();
+(function(){const im=L["art-slabs"].img=L["art-slabs"].img||{};const s=im.s=im.s||[];s[0]="img/art/art-slabs-1.svg";})();
+(function(){const im=L["art-slabs"].img=L["art-slabs"].img||{};const s=im.s=im.s||[];s[1]="img/art/art-slabs-2.svg";})();
+(function(){const im=L["art-slabs"].img=L["art-slabs"].img||{};const s=im.s=im.s||[];s[4]="img/art/art-slabs-5.svg";})();
+(function(){const im=L["art-minarets"].img=L["art-minarets"].img||{};const s=im.s=im.s||[];s[4]="img/art/art-minarets-5.webp";})();
+(function(){const im=L["art-crafts"].img=L["art-crafts"].img||{};const s=im.s=im.s||[];s[0]="img/art/art-crafts-1.webp";})();
+(function(){const im=L["art-crafts"].img=L["art-crafts"].img||{};const s=im.s=im.s||[];s[2]="img/art/art-crafts-3.webp";})();
+(function(){const im=L["art-relief"].img=L["art-relief"].img||{};const s=im.s=im.s||[];s[2]="img/art/art-relief-3.webp";})();
+(function(){const im=L["art-relief"].img=L["art-relief"].img||{};const s=im.s=im.s||[];s[4]="img/art/art-relief-5.webp";})();
+(function(){const im=L["art-slabs"].img=L["art-slabs"].img||{};const s=im.s=im.s||[];s[3]="img/art/art-slabs-4.webp";})();
+(function(){const A=(k,i,p)=>{const im=L[k].img=L[k].img||{};(im.s=im.s||[])[i]=p};A("sci-energy2",1,"img/sci/sci-energy2-2.svg");["ghazawat","shamail","wada"].forEach(k=>[0,1,2].forEach(i=>A("soc-"+k,i,"img/soc/soc-"+k+"-"+(i+1)+".svg")));})();
+(function(){[["sci-scientist", 0, "img/sci/sci-scientist-1.svg"], ["sci-scientist", 2, "img/sci/sci-scientist-3.svg"], ["sci-scientist", 3, "img/sci/sci-scientist-4.svg"], ["sci-scientist", 4, "img/sci/sci-scientist-5.svg"], ["sci-safety", 0, "img/sci/sci-safety-1.svg"], ["sci-safety", 2, "img/sci/sci-safety-3.svg"], ["sci-safety", 3, "img/sci/sci-safety-4.svg"], ["sci-safety", 4, "img/sci/sci-safety-5.svg"], ["sci-classify", 0, "img/sci/sci-classify-1.svg"], ["sci-classify", 2, "img/sci/sci-classify-3.svg"], ["sci-classify", 4, "img/sci/sci-classify-5.svg"], ["sci-classify", 5, "img/sci/sci-classify-6.svg"], ["sci-plants", 0, "img/sci/sci-plants-1.svg"], ["sci-plants", 4, "img/sci/sci-plants-5.svg"], ["sci-repro", 0, "img/sci/sci-repro-1.svg"], ["sci-repro", 2, "img/sci/sci-repro-3.svg"], ["sci-repro", 4, "img/sci/sci-repro-5.svg"], ["sci-lifecycle", 0, "img/sci/sci-lifecycle-1.svg"], ["sci-lifecycle", 1, "img/sci/sci-lifecycle-2.svg"], ["sci-relations", 4, "img/sci/sci-relations-5.svg"], ["sci-adapt", 4, "img/sci/sci-adapt-5.svg"], ["sci-adapt", 5, "img/sci/sci-adapt-6.svg"], ["sci-cycles", 3, "img/sci/sci-cycles-4.svg"], ["sci-changes1", 1, "img/sci/sci-changes1-2.svg"], ["sci-changes1", 2, "img/sci/sci-changes1-3.svg"], ["sci-changes1", 3, "img/sci/sci-changes1-4.svg"], ["sci-changes1", 4, "img/sci/sci-changes1-5.svg"], ["sci-changes2", 1, "img/sci/sci-changes2-2.svg"], ["sci-changes2", 2, "img/sci/sci-changes2-3.svg"], ["sci-changes2", 4, "img/sci/sci-changes2-5.svg"], ["art-minarets", 0, "img/art/art-minarets-1.svg"], ["art-stencilpat", 1, "img/art/art-stencilpat-2.svg"], ["art-slabs", 2, "img/art/art-slabs-3.svg"], ["soc-solar", 0, "img/soc/soc-solar-1.svg"], ["soc-solar", 1, "img/soc/soc-solar-2.svg"], ["soc-solar", 2, "img/soc/soc-solar-3.svg"], ["soc-shape", 0, "img/soc/soc-shape-1.svg"], ["soc-shape", 1, "img/soc/soc-shape-2.svg"], ["soc-shape", 2, "img/soc/soc-shape-3.svg"], ["soc-coords", 0, "img/soc/soc-coords-1.svg"], ["soc-coords", 1, "img/soc/soc-coords-2.svg"], ["soc-coords", 2, "img/soc/soc-coords-3.svg"], ["soc-motion", 0, "img/soc/soc-motion-1.svg"], ["soc-motion", 1, "img/soc/soc-motion-2.svg"], ["soc-motion", 2, "img/soc/soc-motion-3.svg"], ["soc-surface", 0, "img/soc/soc-surface-1.svg"], ["soc-surface", 1, "img/soc/soc-surface-2.svg"], ["soc-surface", 2, "img/soc/soc-surface-3.svg"], ["soc-ancient", 0, "img/soc/soc-ancient-1.svg"], ["soc-ancient", 1, "img/soc/soc-ancient-2.svg"], ["soc-ancient", 2, "img/soc/soc-ancient-3.svg"], ["soc-islamic", 0, "img/soc/soc-islamic-1.svg"], ["soc-islamic", 1, "img/soc/soc-islamic-2.svg"], ["soc-islamic", 2, "img/soc/soc-islamic-3.svg"], ["soc-sciences", 0, "img/soc/soc-sciences-1.svg"], ["soc-sciences", 1, "img/soc/soc-sciences-2.svg"], ["soc-sciences", 2, "img/soc/soc-sciences-3.svg"], ["soc-arts", 0, "img/soc/soc-arts-1.svg"], ["soc-arts", 1, "img/soc/soc-arts-2.svg"], ["soc-arts", 2, "img/soc/soc-arts-3.svg"], ["soc-economy", 0, "img/soc/soc-economy-1.svg"], ["soc-economy", 1, "img/soc/soc-economy-2.svg"], ["soc-economy", 2, "img/soc/soc-economy-3.svg"], ["soc-plan", 0, "img/soc/soc-plan-1.svg"], ["soc-plan", 1, "img/soc/soc-plan-2.svg"], ["soc-plan", 2, "img/soc/soc-plan-3.svg"], ["soc-time", 0, "img/soc/soc-time-1.svg"], ["soc-time", 1, "img/soc/soc-time-2.svg"], ["soc-time", 2, "img/soc/soc-time-3.svg"], ["soc-arabia", 0, "img/soc/soc-arabia-1.svg"], ["soc-arabia", 1, "img/soc/soc-arabia-2.svg"], ["soc-arabia", 2, "img/soc/soc-arabia-3.svg"], ["soc-before", 0, "img/soc/soc-before-1.svg"], ["soc-before", 1, "img/soc/soc-before-2.svg"], ["soc-before", 2, "img/soc/soc-before-3.svg"], ["soc-wahy", 0, "img/soc/soc-wahy-1.svg"], ["soc-wahy", 1, "img/soc/soc-wahy-2.svg"], ["soc-wahy", 2, "img/soc/soc-wahy-3.svg"], ["soc-hijra", 0, "img/soc/soc-hijra-1.svg"], ["soc-hijra", 1, "img/soc/soc-hijra-2.svg"], ["soc-hijra", 2, "img/soc/soc-hijra-3.svg"], ["life-weight", 0, "img/life/life-weight-1.svg"], ["life-weight", 1, "img/life/life-weight-2.svg"], ["life-weight", 2, "img/life/life-weight-3.svg"], ["life-body", 0, "img/life/life-body-1.svg"], ["life-body", 1, "img/life/life-body-2.svg"], ["life-body", 2, "img/life/life-body-3.svg"], ["life-app1", 0, "img/life/life-app1-1.svg"], ["life-app1", 1, "img/life/life-app1-2.svg"], ["life-deal", 0, "img/life/life-deal-1.svg"], ["life-deal", 1, "img/life/life-deal-2.svg"], ["life-deal", 2, "img/life/life-deal-3.svg"], ["life-friend", 0, "img/life/life-friend-1.svg"], ["life-friend", 1, "img/life/life-friend-2.svg"], ["life-friend", 2, "img/life/life-friend-3.svg"], ["life-time", 0, "img/life/life-time-1.svg"], ["life-time", 1, "img/life/life-time-2.svg"], ["life-time", 2, "img/life/life-time-3.svg"], ["life-app2", 0, "img/life/life-app2-1.svg"], ["life-protect", 0, "img/life/life-protect-1.svg"], ["life-protect", 1, "img/life/life-protect-2.svg"], ["life-protect", 2, "img/life/life-protect-3.svg"], ["life-app3", 0, "img/life/life-app3-1.svg"], ["life-sew", 0, "img/life/life-sew-1.svg"], ["life-sew", 1, "img/life/life-sew-2.svg"], ["life-sew", 2, "img/life/life-sew-3.svg"], ["life-app4", 0, "img/life/life-app4-1.svg"], ["life-soup", 0, "img/life/life-soup-1.svg"], ["life-soup", 1, "img/life/life-soup-2.svg"], ["life-soup", 2, "img/life/life-soup-3.svg"], ["life-salad", 0, "img/life/life-salad-1.svg"], ["life-salad", 1, "img/life/life-salad-2.svg"], ["life-salad", 2, "img/life/life-salad-3.svg"], ["life-drinks", 0, "img/life/life-drinks-1.svg"], ["life-drinks", 1, "img/life/life-drinks-2.svg"], ["life-drinks", 2, "img/life/life-drinks-3.svg"], ["life-dates", 0, "img/life/life-dates-1.svg"], ["life-dates", 1, "img/life/life-dates-2.svg"], ["life-dates", 2, "img/life/life-dates-3.svg"], ["life-home", 1, "img/life/life-home-2.svg"], ["life-home", 5, "img/life/life-home-6.svg"], ["life-app5", 0, "img/life/life-app5-1.svg"], ["life-app5", 1, "img/life/life-app5-2.svg"]].forEach(([k,i,p])=>{const im=L[k].img=L[k].img||{};(im.s=im.s||[])[i]=p});})();
 /* ---------- helpers ---------- */
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1107,11 +1273,11 @@ function plan(sub){
     if(w.exam)return `<div class="wk exm${now}"><div class="wk-h">الأسبوع ${w.n}</div>${d}<div class="wk-b"><b>${w.exam}</b><a class="rv" href="#rev-${sub}-all">مراجعة الأسئلة</a></div></div>`;
     const items=w[sub].map(x=>x.l?`<a class="ls" href="#${x.l}">${esc(L[x.l].t)}${x.c?"<small>استكمال</small>":""}</a>`:`<a class="rv" href="#${revKey(x,sub)}">${esc(x.t)}</a>`).join("");
     const tag=(w.tag&&w.tag[sub]?`<span class="tg">${w.tag[sub]}</span>`:"")+(w.note?`<span class="tg">${w.note}</span>`:"");
-    return `<div class="wk${now}"><div class="wk-h">الأسبوع ${w.n}</div>${d}<div class="wk-b">${tag}${items}</div></div>`}).join("");
-  return `<div class="sheet ${sub}"><div class="sheet-head"><div class="side-r">${SCHOOL.school}</div><div><h1>توزيع المنهج</h1><div class="s2">لمادة: ${SUB[sub]}</div></div><div class="side-l"><button class="theme-btn" data-theme-open><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--gold));margin-inline-end:6px"></span>الألوان</button> <a href="#tools" style="color:var(--blue);font-size:.85rem">أدوات الحصة</a></div></div>
+    return `<div class="wk${now}" data-n="${w.n}"><div class="wk-h">الأسبوع ${w.n}</div>${d}<div class="wk-b">${tag}${items}</div></div>`}).join("");
+  return `<div class="sheet ${sub}"><div class="sheet-head"><div class="side-r">${SCHOOL.school}</div><div><h1>التوزيع الذكي للمنهج</h1><div class="s2">لمادة: ${SUB[sub]}</div></div><div class="side-l"><button class="theme-btn" data-theme-open><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--gold));margin-inline-end:6px"></span>الألوان</button> <button class="theme-btn map-btn" data-map aria-pressed="false">✦ الخريطة التفاعلية</button> <a href="#tools" style="color:var(--blue);font-size:.85rem">أدوات الحصة</a></div></div>
   <div class="info"><span>المادة: <b>${SUB[sub]}</b></span><span>الصف: <b>${GRADE[sub]}</b></span><span>الفصل: <b>${SCHOOL.term}</b></span><span>للعام: <b>${SCHOOL.year}</b></span></div>
   <nav class="switch">${["sci","art","soc","life"].map(s=>`<a href="#${s}" ${s===sub?'aria-current="page"':""}>${SUB[s]}</a>`).join("")}</nav>
-  <div class="grid">${cards}</div>
+  <div class="smap" hidden></div><div class="grid">${cards}</div>
   <div class="sheet-foot"><span>معلم المادة: <b>${SCHOOL.teacher}</b></span><span>مدير المدرسة: <b>${SCHOOL.principal}</b></span></div></div>`+footer();
 }
 function lessonPage(id){
@@ -1181,7 +1347,7 @@ function buildDeck(key){
   S.push({title:1,k:`${SUB[l.s]} · ${l.unit}`,h:l.t,b:`<p>${GRADE[l.s]} · ${SCHOOL.school}</p>${BOOK[key]?`<p class="kicker">كتاب الطالب ص ${BOOK[key][1]}</p>`:""}`});
   S.push({k:"أهداف الدرس",h:"في نهاية الدرس سأكون قادراً على",b:`<ul>${l.obj.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`});
   S.push({k:"أتهيأ",h:"فكّر وشارك",b:`<p style="font-size:1.2em">${esc(l.warm)}</p>`});
-  l.slides.forEach((s,i)=>S.push({k:`الشرح ${i+1}/${l.slides.length}`,h:s.h,b:`<div class="sb">${s.b}</div>`}));
+  l.slides.forEach((s,i)=>S.push({k:`الشرح ${i+1}/${l.slides.length}`,h:s.h,b:`${l.img&&l.img.s&&l.img.s[i]?`<img class="simg" src="${l.img.s[i]}" alt="" onerror="this.remove()">`:""}<div class="sb">${s.b}</div>`}));
   S.push({k:"المفردات",h:"مفردات الدرس",b:`<div class="vocab">${l.vocab.map(v=>`<div><b>${esc(v[0])}</b>${esc(v[1])}</div>`).join("")}</div>`});
   S.push({k:"النشاط",h:l.act.t,b:`<ol>${l.act.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`});
   l.quiz.forEach((q,i)=>S.push({k:`التقويم: سؤال ${i+1} من ${l.quiz.length}`,h:"",b:`<div class="sb">${quizHTML([q]).replace('<p class="score" data-score aria-live="polite"></p>',"")}</div>`}));
@@ -1234,9 +1400,52 @@ document.addEventListener("click",e=>{
   if(pop&&!e.target.closest(".theme-pop"))pop.remove();
 });
 /* ---------- router ---------- */
+/* ===== درس بالشكل الجديد (v2): اقرأ / بطاقات / تحدّي / اعرض ===== */
+const ARN=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const pic2=(src,alt)=>`<div class="ph2"><span>${esc(alt)}</span>${src?`<img src="${src}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">`:""}</div>`;
+function lessonPage2(id){
+  const l=L[id],sub=l.s,im=l.img||{},s=im.s||[];
+  const det=(h,body,open)=>`<details${open?" open":""}><summary>${h}</summary><div>${body}</div></details>`;
+  const read=`<p class="warm2"><b>سؤال البداية</b>${esc(l.warm)}</p>`+
+    l.slides.map((x,i)=>`<article class="step" style="animation-delay:${i*.08}s">${pic2(s[i],x.h)}<div><h3><i>${ARN(i+1)}</i>${esc(x.h)}</h3><div class="st">${x.b}</div></div></article>`).join("")+
+    det("أهداف الدرس",`<ul class="obj">${l.obj.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`)+
+    det(l.act.t,`<ol style="margin:0;padding-inline-start:22px">${l.act.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`)+
+    det("الواجب",esc(l.hw))+det(l.enr.h,l.enr.b);
+  const cards=`<div class="fcs" data-fcs>${l.vocab.map(v=>`<button class="fc" type="button" aria-label="${esc(v[0])}: اضغط لقلب البطاقة"><div class="in"><div class="fa">${esc(v[0])}<small>اضغط لترى المعنى</small></div><div class="fb"><b>${esc(v[0])}</b>${esc(v[1])}</div></div></button>`).join("")}</div>
+    <div class="fnav"><button type="button" data-fgo="1" aria-label="السابقة">→</button><button type="button" data-fgo="-1" aria-label="التالية">←</button></div>`;
+  return nav(sub)+`<div class="v2 ${sub}">
+  <header class="hero2">${pic2(im.hero,l.t)}<div class="cap"><small>${SUB[sub]} · ${esc(l.unit)} · الأسبوع ${weeksOf(id).join("، ")}</small><h2>${esc(l.t)}</h2></div></header>
+  ${bookChip(id)}
+  <div class="modes" role="tablist"><button role="tab" aria-selected="true" data-mode="read">اقرأ</button><button role="tab" aria-selected="false" data-mode="cards">بطاقات</button><button role="tab" aria-selected="false" data-mode="quiz">تحدّي</button><button class="btn" data-present="${id}">اعرض الدرس على الطلاب</button></div>
+  <div data-m="read">${read}</div>
+  <div data-m="cards" hidden>${cards}</div>
+  <div data-m="quiz" hidden><div class="ch" data-ch="${id}"></div></div>
+  </div>`+footer();
+}
+function chRender(box,st){
+  const qs=st.qs,i=st.i;
+  if(i>=qs.length){box.innerHTML=`<div class="end">نتيجتك<b>${ARN(st.ok)} / ${ARN(qs.length)}</b>${st.ok===qs.length?"ممتاز! أجبت عن الكل صحيحًا.":"جرّب مرة ثانية لتصل للعلامة الكاملة."}<p><button class="btn" data-chre>أعد التحدّي</button></p></div>`;return}
+  const q=qs[i],ops=shuffle(q.slice(1).map((o,j)=>({o,ok:j===0})));
+  box.innerHTML=`<div class="bar2"><i style="width:${i/qs.length*100}%"></i></div><small>سؤال ${ARN(i+1)} من ${ARN(qs.length)}</small><div class="qq">${esc(q[0])}</div>${ops.map(o=>`<button class="op" data-ok="${o.ok?1:0}">${esc(o.o)}</button>`).join("")}`;
+}
+function chStart(box){box._st={qs:shuffle(L[box.dataset.ch].quiz.slice()),i:0,ok:0};chRender(box,box._st)}
+document.addEventListener("click",e=>{
+  const m=e.target.closest("[data-mode]");
+  if(m){const v=m.closest(".v2");v.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-selected",b===m));
+    v.querySelectorAll("[data-m]").forEach(d=>d.hidden=d.dataset.m!==m.dataset.mode);
+    if(m.dataset.mode==="quiz"){const b=v.querySelector("[data-ch]");if(!b._st)chStart(b)}return}
+  const f=e.target.closest(".fc");if(f){f.classList.toggle("flip");return}
+  const g=e.target.closest("[data-fgo]");if(g){const r=g.closest(".v2").querySelector("[data-fcs]");r.scrollBy({left:r.clientWidth*.85*(+g.dataset.fgo),behavior:"smooth"});return}
+  const o=e.target.closest(".ch .op");if(o){const box=o.closest("[data-ch]"),st=box._st;if(st.lock)return;st.lock=1;
+    const ok=o.dataset.ok==="1";o.classList.add(ok?"ok":"no");if(!ok)box.querySelector('.op[data-ok="1"]').classList.add("ok");else st.ok++;
+    setTimeout(()=>{st.i++;st.lock=0;chRender(box,st)},ok?700:1500);return}
+  const r=e.target.closest("[data-chre]");if(r){chStart(r.closest("[data-ch]"))}
+});
+
 function route(){
+  mStop();MAP.on=false;
   const h=decodeURIComponent(location.hash.slice(1));let html;
-  if(L[h])html=lessonPage(h);
+  if(L[h])html=L[h].img?lessonPage2(h):lessonPage(h);
   else if(/^rev-(sci|art|soc|life)-/.test(h))html=reviewPage(h);
   else if(SUB[h])html=plan(h);
   else if(h==="bank")html=bank();
@@ -1246,8 +1455,132 @@ function route(){
   const t=$("#names");if(t)t.value=store("names")||"";tShow();
   window.scrollTo(0,0);
 }
+/* ---------- خريطة الفصل: الشكل التفاعلي لصفحة الخطة (يقرأ بياناته من الموقع نفسه) ---------- */
+const MS=["sci","art","soc","life"];
+const MCOL={sci:"#3FC3AE",art:"#E784B3",soc:"#EBA758",life:"#9FB4FF"};
+let MAP={on:false,sel:{t:"all"},play:null};
+const mob=()=>matchMedia("(max-width:700px)").matches;
+function pl(n,one,two,few,many){n=+n;if(n===0)return "لا شيء";if(n===1)return one;if(n===2)return two;return ARN(n)+" "+(n<=10?few:many)}
+function mStats(){
+  const wk=W.filter(w=>w.n&&!w.exam);const cw=currentWeek();
+  const cn=cw&&cw.n?Math.min(cw.n,wk.length):(cw&&cw.exam?wk.length+1:0);
+  const per={};
+  for(const s of MS){
+    const items=wk.flatMap(w=>(w[s]||[]).map(x=>({...x,n:w.n})));
+    const ids=[...new Set(items.filter(x=>x.l&&!x.c&&L[x.l]).map(x=>x.l))];
+    const done=[...new Set(items.filter(x=>x.l&&!x.c&&L[x.l]&&x.n<cn).map(x=>x.l))];
+    per[s]={ids,done,units:[...new Set(ids.map(i=>L[i].unit))],revs:items.filter(x=>x.r).length,revW:new Set(items.filter(x=>x.r).map(x=>x.n))};
+  }
+  return {wk,cn,per,lessons:MS.reduce((a,s)=>a+per[s].ids.length,0),done:MS.reduce((a,s)=>a+per[s].done.length,0)};
+}
+const mT=x=>x.l&&L[x.l]?L[x.l].t+(x.c?" (استكمال)":""):(x.t||"مراجعة");
+function mItems(w,s){return (w&&w[s])||[]}
+function mLink(x,s){return x.l?`<a href="#${x.l}" style="--c:${MCOL[s]}">${esc(mT(x))}</a>`:`<a href="#${revKey(x,s)}" class="rv" style="--c:${MCOL[s]}">${esc(x.t||"مراجعة")}</a>`}
+function mapHTML(){
+  const T=mStats(),m=mob(),N=T.wk.length;
+  const pos=(si,wi)=>m?`grid-row:${wi+2};grid-column:${si+2}`:`grid-row:${si+2};grid-column:${wi+2}`;
+  let h=`<div class="mg-frame"></div>`;
+  MS.forEach((s,si)=>{h+=`<button class="mg-sub" data-msel="sub:${s}" style="${m?`grid-row:1;grid-column:${si+2}`:`grid-row:${si+2};grid-column:1`};--c:${MCOL[s]}">${SUB[s].replace("المهارات الحياتية والأسرية","المهارات الحياتية").replace("الدراسات الاجتماعية","الاجتماعيات")}</button>`});
+  T.wk.forEach((w,wi)=>{h+=`<button class="mg-wk${w.n===T.cn?" now":""}" data-msel="wk:${w.n}" style="${m?`grid-row:${wi+2};grid-column:1`:`grid-row:1;grid-column:${wi+2}`}">${ARN(w.n)}</button>`;
+    MS.forEach((s,si)=>{const it=mItems(w,s),first=it.find(x=>x.l)||it[0];
+      const st=w.n<T.cn?"past":w.n===T.cn?"cur":"fut";
+      h+=`<button class="mg-c ${st}${T.per[s].revW.has(w.n)?" hasrv":""}" data-s="${s}" data-n="${w.n}" data-msel="c:${s}:${w.n}" style="${pos(si,wi)};--c:${MCOL[s]};--i:${wi}"><span>${first?esc(mT(first)):""}</span></button>`})});
+  return `<div class="mh"><div class="mh-k"></div><h2 class="mh-h"></h2><p class="mh-l"></p></div>
+  <div class="mtools"><button class="mplay" data-mplay>▶ تشغيل العرض</button><span class="mhint">اضغط مادة أو أسبوعاً أو خانة</span></div>
+  <div class="mg ${m?"v":"h"}" style="${m?`grid-template-columns:44px repeat(4,1fr);grid-template-rows:40px repeat(${N},50px)`:`grid-template-columns:96px repeat(${N},1fr);grid-template-rows:34px repeat(4,74px)`}">${h}</div>
+  <div class="mp"></div>`;
+}
+function mSelect(sel){
+  MAP.sel=sel;const box=$(".smap");if(!box)return;const T=mStats(),N=T.wk.length;
+  const k=box.querySelector(".mh-k"),hh=box.querySelector(".mh-h"),ll=box.querySelector(".mh-l"),p=box.querySelector(".mp");
+  let K="",H="",Lx="",P="",acc="var(--blue2)",match=()=>true;
+  const wkOf=n=>T.wk.find(w=>w.n===n);
+  if(sel.t==="all"){
+    const rem=Math.max(0,N-T.cn);K=T.cn&&T.cn<=N?`الأسبوع ${ARN(T.cn)} من ${ARN(N)}`:"الفصل الدراسي";
+    H=T.cn>N?"انتهت الأسابيع الدراسية":rem===0?"هذا آخر أسبوع دراسي":`بقي ${pl(rem,"أسبوع واحد","أسبوعان","أسابيع","أسبوعاً")} على نهاية الفصل`;
+    Lx=`أُنجز ${ARN(T.done)} من ${ARN(T.lessons)} درساً في المواد الأربع`;
+    const w=wkOf(T.cn);if(w)P=`<div class="mp-t">دروس هذا الأسبوع</div><div class="mp-g">${MS.map(s=>`<div class="mp-c" style="--c:${MCOL[s]}"><small>${SUB[s]}</small>${mItems(w,s).map(x=>mLink(x,s)).join("")||"<i>—</i>"}</div>`).join("")}</div>`;
+    match=c=>true;
+  }else if(sel.t==="sub"){
+    const s=sel.s,q=T.per[s],r=q.ids.length-q.done.length;acc=MCOL[s];
+    K=`${SUB[s]} · ${GRADE[s]}`;H=r===0?`اكتمل منهج ${SUB[s]}`:`${SUB[s]}: بقي ${pl(r,"درس واحد","درسان","دروس","درساً")} على نهاية المنهج`;
+    Lx=`${pl(q.units.length,"وحدة واحدة","وحدتان","وحدات","وحدة")} · ${pl(q.revs,"مراجعة واحدة","مراجعتان","مراجعات","مراجعة")} · أُنجز ${ARN(q.done.length)} من ${ARN(q.ids.length)} درساً`;
+    const nx=T.wk.filter(w=>w.n>=T.cn).flatMap(w=>mItems(w,s).filter(x=>x.l&&!x.c)).slice(0,3);
+    P=`<div class="mp-bar"><i style="width:${q.ids.length?q.done.length/q.ids.length*100:0}%;background:${acc}"></i></div>${nx.length?`<div class="mp-t">الدروس القادمة</div><div class="mp-row">${nx.map(x=>mLink(x,s)).join("")}</div>`:""}<a class="mp-go" href="#${s}" style="--c:${acc}">افتح خطة ${SUB[s]} الرسمية</a>`;
+    match=c=>c.dataset.s===s;
+  }else if(sel.t==="wk"){
+    const n=sel.n,w=wkOf(n),d=w?dt(w.d):null;
+    K=`الأسبوع ${ARN(n)}${d?" · "+hij(d):""}`;H=n===T.cn?"هذا الأسبوع":n<T.cn?`الأسبوع ${ARN(n)}: تمّ`:`الأسبوع ${ARN(n)}: بعد ${pl(n-T.cn,"أسبوع واحد","أسبوعين","أسابيع","أسبوعاً")}`;
+    Lx=w&&w.note?w.note:"دروس المواد الأربع في هذا الأسبوع";
+    P=`<div class="mp-g">${MS.map(s=>`<div class="mp-c" style="--c:${MCOL[s]}"><small>${SUB[s]}</small>${mItems(w,s).map(x=>mLink(x,s)).join("")||"<i>—</i>"}</div>`).join("")}</div>`;
+    match=c=>+c.dataset.n===n;
+  }else if(sel.t==="c"){
+    const {s,n}=sel,w=wkOf(n),it=mItems(w,s);acc=MCOL[s];
+    K=`${SUB[s]} · الأسبوع ${ARN(n)}`;H=it.length?mT(it.find(x=>x.l)||it[0]):"لا درس";Lx=GRADE[s];
+    P=`<div class="mp-row">${it.map(x=>mLink(x,s)).join("")}</div>`;
+    match=c=>c.dataset.s===s&&+c.dataset.n===n;
+  }
+  box.style.setProperty("--acc",acc);
+  const swap=(el,v,html)=>{if(el._v===v)return;el._v=v;el.classList.add("fade");setTimeout(()=>{html?el.innerHTML=v:el.textContent=v;el.classList.remove("fade")},180)};
+  swap(k,K);swap(hh,H);swap(ll,Lx);swap(p,P,1);
+  const cells=[...box.querySelectorAll(".mg-c")],on=cells.filter(match);
+  cells.forEach(c=>c.classList.toggle("dim",sel.t!=="all"&&!on.includes(c)));
+  box.querySelectorAll("[data-msel]").forEach(b=>b.classList.toggle("act",b.dataset.msel===(sel.t==="sub"?"sub:"+sel.s:sel.t==="wk"?"wk:"+sel.n:"")));
+  mFrame(sel.t==="all"?cells.filter(c=>c.classList.contains("cur")):on);
+}
+function mFrame(els){
+  const g=$(".smap .mg"),f=g&&g.querySelector(".mg-frame");if(!f)return;
+  if(!els.length){f.style.opacity=0;return}
+  let l=1e9,t=1e9,r=-1e9,b=-1e9;
+  els.forEach(e=>{l=Math.min(l,e.offsetLeft);t=Math.min(t,e.offsetTop);r=Math.max(r,e.offsetLeft+e.offsetWidth);b=Math.max(b,e.offsetTop+e.offsetHeight)});
+  Object.assign(f.style,{opacity:1,left:l-5+"px",top:t-5+"px",width:r-l+10+"px",height:b-t+10+"px"});
+}
+function mapOn(){
+  const sh=$(".sheet");if(!sh||MAP.on)return;const sub=store("sub")||"sci";
+  const src={};sh.querySelectorAll(".grid .wk[data-n]").forEach(e=>src[e.dataset.n]=e.getBoundingClientRect());
+  const box=sh.querySelector(".smap");box.innerHTML=mapHTML();
+  sh.classList.add("mapmode");box.hidden=false;MAP.on=true;mBtn();
+  const anim=matchMedia("(prefers-reduced-motion:reduce)").matches?0:1;
+  box.querySelectorAll(".mg-c").forEach(c=>{
+    const r0=src[c.dataset.n];
+    if(anim&&c.dataset.s===sub&&r0){const r1=c.getBoundingClientRect();
+      c.animate([{transform:`translate(${r0.left-r1.left}px,${r0.top-r1.top}px) scale(${r0.width/r1.width},${r0.height/r1.height})`,transformOrigin:"0 0",borderRadius:"14px"},{transform:"none",transformOrigin:"0 0"}],{duration:850,easing:"cubic-bezier(.2,.75,.15,1)",delay:+c.style.getPropertyValue("--i")*12});
+    }else if(anim)c.animate([{opacity:0,transform:"scale(.6)"},{opacity:1,transform:"none"}],{duration:500,delay:350+(+c.style.getPropertyValue("--i"))*28+MS.indexOf(c.dataset.s)*60,easing:"cubic-bezier(.2,.7,.2,1)",fill:"backwards"});
+  });
+  box.querySelector(".mg").scrollIntoView({block:"nearest"});
+  mSelect({t:"all"});
+}
+function mapOff(){
+  const sh=$(".sheet");if(!sh||!MAP.on)return;mStop();const sub=store("sub")||"sci";
+  const box=sh.querySelector(".smap"),src={};
+  box.querySelectorAll(`.mg-c[data-s="${sub}"]`).forEach(c=>src[c.dataset.n]=c.getBoundingClientRect());
+  const anim=matchMedia("(prefers-reduced-motion:reduce)").matches?0:1;
+  const finish=()=>{box.hidden=true;box.innerHTML="";sh.classList.remove("mapmode");MAP.on=false;mBtn();
+    if(!anim)return;sh.querySelectorAll(".grid .wk").forEach(e=>{const r0=src[e.dataset.n];
+      if(r0){const r1=e.getBoundingClientRect();e.animate([{transform:`translate(${r0.left-r1.left}px,${r0.top-r1.top}px) scale(${r0.width/r1.width},${r0.height/r1.height})`,transformOrigin:"0 0",opacity:.6},{transform:"none",transformOrigin:"0 0",opacity:1}],{duration:750,easing:"cubic-bezier(.2,.75,.15,1)"})}
+      else e.animate([{opacity:0},{opacity:1}],{duration:500,delay:300})})};
+  if(anim){box.querySelectorAll(`.mg-c:not([data-s="${sub}"]),.mh,.mp,.mtools,.mg-sub,.mg-wk,.mg-frame`).forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:220,fill:"forwards"}));setTimeout(finish,230)}else finish();
+}
+function mBtn(){const b=$("[data-map]");if(b){b.setAttribute("aria-pressed",MAP.on);b.innerHTML=MAP.on?"الشكل الرسمي":"✦ الخريطة التفاعلية"}}
+function mStop(){if(MAP.play){clearTimeout(MAP.play);MAP.play=null;const b=$("[data-mplay]");if(b)b.textContent="▶ تشغيل العرض"}}
+function mPlay(){
+  const T=mStats(),seq=[{t:"all"},...MS.map(s=>({t:"sub",s})),...(T.cn?[{t:"wk",n:T.cn}]:[]),...(T.cn&&T.cn<T.wk.length?[{t:"wk",n:T.cn+1}]:[]),{t:"all"}];
+  let i=0;const b=$("[data-mplay]");if(b)b.textContent="■ إيقاف";
+  const step=()=>{if(!MAP.on)return mStop();mSelect(seq[i]);i++;if(i<seq.length)MAP.play=setTimeout(step,3200);else mStop()};step();
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-map]")){MAP.on?mapOff():mapOn();return}
+  if(!MAP.on)return;
+  if(e.target.closest("[data-mplay]")){MAP.play?mStop():mPlay();return}
+  const b=e.target.closest(".smap [data-msel]");if(b){mStop();const [t,a,c]=b.dataset.msel.split(":");
+    const sel=t==="sub"?{t,s:a}:t==="wk"?{t,n:+a}:{t,s:a,n:+c};
+    const same=JSON.stringify(sel)===JSON.stringify(MAP.sel);mSelect(same?{t:"all"}:sel);return}
+  if(e.target.closest(".smap a"))mStop();
+});
+addEventListener("resize",()=>{if(!MAP.on)return;const box=$(".smap"),g=box&&box.querySelector(".mg");if(!g)return;
+  if(g.classList.contains("v")!==mob()){box.innerHTML=mapHTML();const s=MAP.sel;MAP.sel=null;mSelect(s||{t:"all"})}else mSelect(MAP.sel)});
+
 window.addEventListener("hashchange",route);route();
 </script>
 
 </body></html>
-<!-- fasli 2026-11-30 -->
