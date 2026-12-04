@@ -33,7 +33,7 @@
 .lg img,.lg-ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:linear-gradient(135deg,var(--blue),var(--gold))}
 .lg b{padding:8px 10px 2px;font-size:.9rem;line-height:1.35}.lg small{padding:0 10px 9px;color:var(--muted);font-size:.75rem}
 .lg.past img{filter:saturate(.6)}.lg.cur{border:2px solid var(--blue)}
-.lg-n{position:absolute;top:8px;inset-inline-start:8px;background:#fffffff0;color:var(--blue);font-size:.72rem;font-weight:800;border-radius:8px;padding:2px 8px}
+.lg-sum{margin:0 0 10px;color:#5a6478;font-size:.9rem}.lg-n{position:absolute;top:8px;inset-inline-start:8px;background:#fffffff0;color:var(--blue);font-size:.72rem;font-weight:800;border-radius:8px;padding:2px 8px}
 .lg-ok,.lg-now{position:absolute;top:8px;inset-inline-end:8px;border-radius:999px;font-size:.72rem;font-weight:800;padding:2px 8px;color:#fff;background:#2e9e5b}.lg-now{background:var(--blue)}
 .lroad{position:relative;max-width:760px;margin:0 auto;padding:4px 0}
 .lroad:before{content:"";position:absolute;top:10px;bottom:10px;right:50%;border-right:3px dashed var(--line)}
@@ -1653,9 +1653,9 @@ function lvRoad(s){const {T}=lvItems(s);const cw=currentWeek();let i=0;
     const body=w.exam?`<b>${w.exam}</b>`:(w[s]||[]).map(x=>x.l?`<a href="#${x.l}">${esc(mT(x))}</a>`:`<a class="rv" href="#${revKey(x,s)}">${esc(x.t||"مراجعة")}</a>`).join("");
     return `<div class="lr ${st}" style="--i:${i}"><div class="lr-dot">${st==="past"?"✓":ARN(w.n)}</div><div class="lr-c"><small><b>الأسبوع ${ARN(w.n)}</b>${now?' <em>الآن</em>':""}</small><small class="lr-d">${dd}</small>${body}</div></div>`}).join("")}</div>`}
 function lvGal(s){const T=mStats(),seen=new Set(),cards=[];
-  T.wk.forEach(w=>(w[s]||[]).forEach(x=>{if(x.l&&!x.c&&L[x.l]&&!seen.has(x.l)){seen.add(x.l);cards.push({x,n:w.n})}}));
-  return `<div class="lgal">${cards.map(({x,n},i)=>{const img=mHero(x.l),st=n<T.cn?"past":n===T.cn?"cur":"";
-    return `<a href="#${x.l}" class="lg ${st}" style="--i:${i}">${img?`<img src="${img}" alt="" loading="lazy">`:`<span class="lg-ph"></span>`}<span class="lg-n">الأسبوع ${ARN(n)}</span>${st==="past"?'<span class="lg-ok">✓</span>':st==="cur"?'<span class="lg-now">الآن</span>':""}<b>${esc(L[x.l].t)}</b><small>${esc(L[x.l].unit||"")}</small></a>`}).join("")}</div>`}
+  const last={};T.wk.forEach(w=>(w[s]||[]).forEach(x=>{if(x.l)last[x.l]=w.n;if(x.l&&!x.c&&L[x.l]&&!seen.has(x.l)){seen.add(x.l);cards.push({x,n:w.n})}}));
+  return `<p class="lg-sum">${pl(cards.length,"درس واحد","درسان","دروس","درساً")} موزّعة على ${pl(T.wk.length,"أسبوع واحد","أسبوعين","أسابيع","أسبوعاً")}، وبعض الدروس يمتد أكثر من أسبوع.</p><div class="lgal">${cards.map(({x,n},i)=>{const img=mHero(x.l),e=last[x.l]||n,st=e<T.cn?"past":(n<=T.cn&&T.cn<=e)?"cur":"";
+    return `<a href="#${x.l}" class="lg ${st}" style="--i:${i}">${img?`<img src="${img}" alt="" loading="lazy">`:`<span class="lg-ph"></span>`}<span class="lg-n">${e>n?`الأسابيع ${ARN(n)}–${ARN(e)}`:`الأسبوع ${ARN(n)}`}</span>${st==="past"?'<span class="lg-ok">✓</span>':st==="cur"?'<span class="lg-now">الآن</span>':""}<b>${esc(L[x.l].t)}</b><small>${esc(L[x.l].unit||"")}</small></a>`}).join("")}</div>`}
 function lvWeek(s){const T=mStats(),N=T.wk.length;if(!MAP.wk)MAP.wk=Math.min(Math.max(T.cn,1),N);
   const w=T.wk.find(x=>x.n===MAP.wk)||T.wk[0],sd=dt(w.d);const it=w[s]||[];
   const main=it.filter(x=>x.l&&L[x.l]);
