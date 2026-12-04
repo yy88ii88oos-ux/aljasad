@@ -172,11 +172,24 @@ b += palmate(330, 300, 120, -20, "#E8590C") + leaf(900, 600, 180, 80, -30, "#F5B
 save("leaves", b)
 
 b = title("أشكال الأوراق")
-items = [("بيضاوية", lambda x,y: leaf(x, y, 200, 70, 0, "#4CAF50")),("قلبية", lambda x,y: leaf(x, y, 200, 90, 0, "#7CB342", kind="heart")),
-         ("كفّية", lambda x,y: palmate(x, y+60, 110, 0, "#E8590C")),("إبرية", lambda x,y: ''.join(leaf(x-30+i*20, y, 200, 14, -15+i*10, "#2E8B57", kind="needle", veins=False) for i in range(4)))]
+def pinnate(x,y):
+    o=f'<path d="M{x},{y+110} L{x},{y-110}" {ST}/>'
+    for k in range(6):
+        yy=y+80-k*35
+        o+=leaf(x+28,yy-8,60,14,60,"#2E8B57",kind="needle",veins=False)+leaf(x-28,yy-8,60,14,-60,"#2E8B57",kind="needle",veins=False)
+    return o
+def serrated(x,y):
+    pts=[]
+    for i in range(41):
+        t=i/40*2*math.pi; r=1+(0.08 if i%2 else 0)
+        pts.append((x+60*r*math.sin(t), y-100*r*math.cos(t)*0.95))
+    return poly(pts,"#7CB342")+f'<path d="M{x},{y+100} L{x},{y-90}" stroke="{INK}" stroke-width="3"/>'
+items = [("بيضاوية", lambda x,y: leaf(x, y, 190, 66, 0, "#4CAF50")),("قلبية", lambda x,y: leaf(x, y, 190, 86, 0, "#7CB342", kind="heart")),
+         ("كفّية", lambda x,y: palmate(x, y+50, 95, 0, "#E8590C")),("إبرية", lambda x,y: ''.join(leaf(x-30+i*20, y, 190, 14, -15+i*10, "#2E8B57", kind="needle", veins=False) for i in range(4))),
+         ("ريشية", pinnate),("مسننة الحافة", serrated)]
 for i,(lab,fn) in enumerate(items):
-    x = 1020 - i*270
-    b += fn(x, 380) + T(x, 600, lab)
+    x = 1020 - (i%3)*340; y = 270 + (i//3)*285
+    b += fn(x, y) + T(x, y+140, lab, 28)
 save("leaves-1", b)
 
 b = title("أجزاء الورقة") + leaf(560, 420, 420, 150, 0, "#7CB342")
@@ -250,7 +263,9 @@ b = title("الوحدة الزخرفية والتكرار")
 b += f'<rect x="980" y="170" width="140" height="140" fill="#FFFFFF" {ST}/>' + unit(1050, 240, 50) + T(1050, 350, "الوحدة", 26)
 b += T(940, 262, "تكرار عادي", 28, anchor="end") + ''.join(unit(130+i*105, 250, 42) for i in range(6))
 b += T(940, 442, "تكرار متبادل", 28, anchor="end") + ''.join(unit(130+i*105, 430, 42, flip=i%2==1) for i in range(6))
-b += f'<rect x="80" y="560" width="1040" height="160" rx="16" fill="#E7F0FA" {ST}/>' + ''.join(unit(150+i*112, 640, 48, flip=i%2==1) for i in range(9))
+def munit(x,y,s,m):
+    return f'<g transform="translate({x},{y}) scale({-1 if m else 1},1)">'+poly([(-s,s),(s*0.6,-s),(s,s)], "#1971C2")+f'<circle cx="{-s*0.2}" cy="{s*0.4}" r="{s*0.3}" fill="#F5B83D" {ST}/></g>'
+b += T(940, 622, "تكرار متناظر", 28, anchor="end") + f'<path d="M392,560 L392,700" stroke="#E03131" stroke-width="3" stroke-dasharray="8 6"/>' + ''.join(munit(130+i*105, 630, 42, i>=3) for i in range(6))
 save("geo-3", b)
 
 b = title("أدوات الرسم الدقيق")
