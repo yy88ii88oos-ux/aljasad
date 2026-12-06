@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta charset=utf8><meta name="author" content="سند عمر حقوي"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* ---------- خريطة الفصل ---------- */
 .map-btn{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:0}
 .sheet{transition:background .7s,color .7s,border-color .7s}
@@ -168,6 +168,17 @@
 .mp-go{display:inline-block;margin-top:12px;background:var(--c);color:#0A1220!important;border-radius:999px;padding:7px 16px}
 @media (prefers-reduced-motion:reduce){.smap *,.sheet{transition:none!important}}
 </style></head><body>
+<!-- بصمة: إعداد المعلم سند عمر حقوي -->
+<div id="sig" role="img" aria-label="إعداد المعلم سند عمر حقوي" style="position:fixed;inset:0;z-index:9999;background:#f6efe4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;font-family:var(--f-head);color:#2b2622;transition:opacity .6s ease,visibility .6s;cursor:pointer">
+<style>#sig>*{opacity:0;animation:sigIn .7s ease forwards}#sig .sf{animation-delay:.05s}#sig .sb{animation-delay:.35s}#sig .sn{animation-delay:.5s}#sig .sl{animation-delay:.65s}@keyframes sigIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}#sig.out{opacity:0;visibility:hidden}@media(prefers-reduced-motion:reduce){#sig>*{animation:none;opacity:1}}</style>
+<div class="sf" style="width:min(52vw,220px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #b8923f,0 10px 30px rgba(60,40,20,.15)"><img src="img/portrait.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<p class="sb" style="margin:6px 0 0;font-size:15px;color:#7a6c5e">إعداد المعلم</p>
+<p class="sn" style="margin:0;font-size:26px;font-weight:700">سند عمر حقوي</p>
+<div class="sl" style="width:60px;height:1px;background:#b8923f"></div>
+</div>
+<script>(function(){var g=document.getElementById("sig"),seen=false;try{seen=sessionStorage.getItem("sigSeen")==="1";sessionStorage.setItem("sigSeen","1")}catch(e){}
+function hide(){g.classList.add("out");setTimeout(function(){g.remove()},700)}
+if(seen){g.remove();return}g.addEventListener("click",hide);setTimeout(hide,2200)})();</script>
 <title>التوزيع الذكي للمنهج</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
