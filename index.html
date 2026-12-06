@@ -948,7 +948,7 @@ slides:[
 {h:"التشطيب والزخرفة",b:`<ul><li>نعّم السطح بإسفنجة مبللة قليلاً.</li><li>زخرف الجدران بالإضافة أو الحفر أو الضغط.</li><li>اصنع غطاءً بشريحة أكبر قليلاً، وأضف له مقبضاً.</li><li>جفّف المجسم ببطء مغطى بكيس خفيف حتى لا يتشقق.</li><li>لوّنه بعد الجفاف بألوان الأكريليك.</li></ul>`},
 {h:"معايير تقويم المجسم",b:`<div class="tbl-wrap"><table class="tbl"><tr><th>المعيار</th><th>الدرجة</th></tr><tr><td>تساوي سمك الشرائح</td><td>2</td></tr><tr><td>متانة اللصق والزوايا</td><td>3</td></tr><tr><td>استقامة الجدران وتوازن المجسم</td><td>2</td></tr><tr><td>الزخرفة والإبداع</td><td>3</td></tr></table></div>`}],
 vocab:[["الشريحة الطينية","لوح من الطين متساوي السمك."],["المجسم","شكل له طول وعرض وارتفاع."],["التخديش","عمل خطوط على الطين لتقوية اللصق."],["الحبل الطيني","لفافة طين رفيعة لتقوية الزوايا."],["الدولاب","آلة دوارة لتشكيل الأواني."]],
-act:{t:"مشروع: مقلمة أو مبخرة تراثية",steps:["صمم المجسم على الورق: شكله ومقاساته.","نفذه بطريقة الشرائح الطينية.","زخرفه بوحدة زخرفية مجردة أو بنقوش السدو.","صوره من ثلاث زوايا وأرسله على منصة مدرستي."]},
+act:{t:"رسمة الأسبوع: صندوق تراثي بزخرفة السدو",img:"img/art/art-slabs-draw.webp",steps:["ارسم مستطيلاً كبيراً بالمسطرة وقلم الرصاص (جسم الصندوق).","ارسم فوقه مستطيلاً رفيعاً أعرض منه قليلاً (الغطاء)، ونصف دائرة صغيرة في وسطه (المقبض).","ارسم خطين أفقيين داخل الصندوق ليكوّنا شريطاً في المنتصف.","ارسم داخل الشريط ثلاثة مثلثات متساوية (زخرفة السدو).","لوّن الزخرفة بألوان السدو: الأحمر والأسود والأبيض.","صوّر رسمتك وأرسلها على منصة مدرستي."]},
 quiz:[["طريقة تشكيل نفرد فيها الطين ألواحاً ونجمعها:","الشرائح","الحبال","الضغط بالأصابع","الدولاب"],["قبل لصق الشرائح ننتظرها حتى تصل إلى:","الحالة الجلدية","الحالة السائلة","الحرق","الجفاف التام"],["لتقوية الزوايا من الداخل نستخدم:","حبلاً طينياً رفيعاً","الماء فقط","الغراء","شريطاً لاصقاً"],["لماذا نجفف المجسم ببطء؟","حتى لا يتشقق","ليتغير لونه","ليصبح أثقل","لا يهم ذلك"]],
 hw:"صمم على الورق مجسماً من الشرائح (بيتاً تراثياً أو صندوقاً) مع رسم الشرائح المطلوبة ومقاساتها.",
 enr:{h:"إثراء: البيوت الطينية",b:"<p>بنى أجدادنا بيوتهم من الطين بطريقة تشبه الشرائح: لِبن (طوب طيني) يُصف ويُلصق بالطين، وجدران سميكة تحفظ البرودة صيفاً والدفء شتاءً، كما في الدرعية التاريخية المسجلة في التراث العالمي.</p>"}},
@@ -1578,7 +1578,7 @@ function lessonPage(id){
   ${sec("التهيئة",`<div class="box">${esc(l.warm)}</div>`)}
   ${sec("الشرح",l.slides.map(s=>`<div class="box sb"><h4>${esc(s.h)}</h4>${s.b}</div>`).join(""))}
   ${sec("المفردات",`<div class="vocab">${l.vocab.map(v=>`<div><b>${esc(v[0])}</b>${esc(v[1])}</div>`).join("")}</div>`)}
-  ${sec("النشاط",`<div class="box"><h4>${esc(l.act.t)}</h4><ol style="margin:0;padding-inline-start:22px">${l.act.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`)}
+  ${sec("النشاط",`<div class="box"><h4>${esc(l.act.t)}</h4>${l.act.img?`<img src="${l.act.img}" alt="${esc(l.act.t)}" loading="lazy" style="display:block;width:min(100%,420px);margin:6px auto 12px;border-radius:12px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12)">`:""}<ol style="margin:0;padding-inline-start:22px">${l.act.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`)}
   ${sec("التقويم",`<div class="box">${quizHTML(l.quiz)}</div>`)}
   ${sec("الواجب",`<div class="box">${esc(l.hw)}</div>`)}
   ${sec("الإثراء",`<div class="box sb"><h4>${esc(l.enr.h)}</h4>${l.enr.b}</div>`)}</div>`+footer();
@@ -1638,7 +1638,7 @@ function buildDeck(key){
   S.push({k:"أتهيأ",h:"فكّر وشارك",b:`<p style="font-size:1.2em">${esc(l.warm)}</p>`});
   l.slides.forEach((s,i)=>S.push({k:`الشرح ${i+1}/${l.slides.length}`,h:s.h,b:`${l.img&&l.img.s&&l.img.s[i]?`<img class="simg" src="${l.img.s[i]}" alt="" onerror="this.remove()">`:""}<div class="sb">${s.b}</div>`}));
   S.push({k:"المفردات",h:"مفردات الدرس",b:`<div class="vocab">${l.vocab.map(v=>`<div><b>${esc(v[0])}</b>${esc(v[1])}</div>`).join("")}</div>`});
-  S.push({k:"النشاط",h:l.act.t,b:`<ol>${l.act.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`});
+  S.push({k:"النشاط",h:l.act.t,b:`${l.act.img?`<img src="${l.act.img}" alt="" style="display:block;max-height:46vh;margin:0 auto 10px;border-radius:12px;background:#fff">`:""}<ol>${l.act.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`});
   l.quiz.forEach((q,i)=>S.push({k:`التقويم: سؤال ${i+1} من ${l.quiz.length}`,h:"",b:`<div class="sb">${quizHTML([q]).replace('<p class="score" data-score aria-live="polite"></p>',"")}</div>`}));
   S.push({k:"الواجب",h:"الواجب المنزلي",b:`<p style="font-size:1.15em">${esc(l.hw)}</p>${BOOK[key]?`<p>وراجع في كتابك الصفحات ${BOOK[key][1]}.</p>`:""}<p style="color:var(--muted)">يُسلَّم على منصة مدرستي.</p>`});
   S.push({k:"إثراء",h:l.enr.h.replace(/^إثراء:\s*/,""),b:`<div class="sb">${l.enr.b}</div>`});
