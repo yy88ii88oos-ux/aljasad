@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!-- © سند عمر حقوي — جميع الحقوق محفوظة -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدرسة المدى لألف طالب</title>
+<meta name="claude:search" content="مخطط معماري تفاعلي لحرم مدرسة تتسع لألف طالب. يلمس الزائر أي مبنى فيُرسم طريق المشي إليه من البوابة مع دقائق المشي ومعايير المبنى. تصميم ورقي هادئ بخطوط معمارية ولمسة صفراء. يشبه لوحة عرض معماري أو دليل حرم جامعي.">
+<meta name="author" content="سند عمر حقوي">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: لوحة عرض معماري هادئة وواثقة
+   IDEA: مخطط الموقع الذي يعلّقه المعماري أمام اللجنة
+   PICTURE: مخطط الحرم نفسه، ويُرسم عليه طريق المشي من البوابة
+   COLOUR and TYPE: ورق أبيض، حبر أزرق داكن، أخضر للمزروع، أصفر للطريق؛ خط Readex Pro
+   LAYOUT: مخطط ثابت أعلى الشاشة، والتفاصيل تحته؛ جنباً إلى جنب فوق 900px */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#11161b);--ink:light-dark(#12202b,#e9ecef);--mute:light-dark(#5b6670,#9aa5ae);--plane:light-dark(#e4e3de,#232b33);--line:light-dark(#12202b,#cfd6dc);--grass:light-dark(#cfe3c4,#2c4a33);--acc:#ffc928;--card:light-dark(#fff,#182028)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:600;margin:0 0 8px;text-wrap:balance}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:0 0 16px;font-weight:600}
+.lead{color:var(--mute);max-width:60ch;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin:20px 0 0;padding:0;list-style:none}
+.stats b{display:block;font-size:clamp(26px,4vw,36px);line-height:1;font-weight:600}
+.stats span{font-size:14px;color:var(--mute)}
+.main{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+.planbox{position:sticky;top:0;z-index:2;background:var(--bg);padding-block:8px}
+svg.plan{display:block;width:100%;max-height:58vh;margin:auto}
+.z rect{fill:var(--plane);stroke:var(--line);stroke-width:1.2;transition:fill .25s}
+.z.g rect{fill:var(--grass)}
+.z{cursor:pointer;outline:none}
+.z text{font:500 14px "Readex Pro",sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.z:hover rect,.z:focus-visible rect{stroke-width:2.4}
+.z.on rect{fill:var(--acc);stroke-width:2.4}
+.z.on text{fill:#12202b}
+#path{fill:none;stroke:var(--acc);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#pathc{fill:none;stroke:var(--ink);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.gate{fill:var(--ink)}
+.hint{font-size:14px;color:var(--mute);text-align:center;margin:6px 0 0}
+.panel{background:var(--card);border:1px solid var(--plane);border-radius:14px;padding:20px}
+.panel h3{font-size:24px;margin:0 0 4px;line-height:1.2}
+.cap{color:var(--mute);margin:0 0 16px}
+.walk{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-block:1px solid var(--plane);margin-bottom:14px}
+.walk b{font-size:44px;line-height:1;font-weight:600}
+.walk span{color:var(--mute);font-size:14px}
+.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.panel li{padding-inline-start:18px;position:relative}
+.panel li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:8px;height:8px;border-radius:50%;background:var(--acc);outline:1px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips button:focus-visible,.z:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.std{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.std div{border-top:2px solid var(--ink);padding-top:12px}
+.std b{display:block;font-size:30px;line-height:1.1;font-weight:600;white-space:nowrap}
+.std p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px;border-top:1px solid var(--plane)}
+#sig{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:14px;background:#111;color:#f4f1ea;transition:opacity .35s;cursor:pointer}
+#sig img{width:104px;height:104px;border-radius:50%;object-fit:cover;filter:grayscale(1);border:1px solid #c9a24a;padding:3px}
+#sig p{margin:0;font-size:17px;letter-spacing:0}
+#sig i{display:block;width:0;height:1px;background:#c9a24a;animation:ln .8s ease forwards}
+@keyframes ln{to{width:120px}}
+#sig.out{opacity:0;pointer-events:none}
+@media(min-width:900px){.main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.planbox{position:static}svg.plan{max-height:none}.panel{position:sticky;top:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="sig" role="button" aria-label="تخطي"><img src="portrait.jpg" alt=""><i></i><p>إعداد المعلم / سند عمر حقوي</p></div>
+
+<header class="band"><div class="wrap">
+<h1>مدرسة المدى: حرم لألف طالب، وكل مبنى على بُعد دقائق من البوابة</h1>
+<p class="lead">مخطط حرم من الصف الأول إلى الثاني عشر، مصمم وفق معايير المباني التعليمية الصحية والآمنة والمستدامة. المس أي مبنى لترى طريق المشي إليه ومعاييره.</p>
+<ul class="stats">
+<li><b>40</b><span>فصلاً دراسياً</span></li>
+<li><b>25</b><span>طالباً في كل فصل</span></li>
+<li><b>30 م²</b><span>من الموقع لكل طالب</span></li>
+<li><b>11 م²</b><span>مبنية لكل طالب</span></li>
+</ul>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap main">
+<div class="planbox">
+<svg class="plan" viewBox="0 0 400 525" role="group" aria-label="مخطط الحرم">
+<g id="zones"></g>
+<path id="pathc" d=""></path><path id="path" d=""></path>
+<rect class="gate" x="180" y="506" width="40" height="8" rx="2"/>
+<text x="200" y="522" text-anchor="middle" font-size="11" fill="currentColor" style="fill:var(--mute)">البوابة</text>
+</svg>
+<p class="hint">المس مبنى في المخطط أو اختر من القائمة</p>
+</div>
+<article class="panel" aria-live="polite">
+<h3 id="pn"></h3><p class="cap" id="pc"></p>
+<div class="walk"><b id="pw">0</b><span>دقيقة مشياً من البوابة<br>بسرعة طفل (1.1 م/ث)</span></div>
+<ul id="pl"></ul>
+<div class="chips" id="chips"></div>
+</article>
+</div></section>
+
+<section class="band" style="background:var(--plane)"><div class="wrap">
+<h2>معايير تشمل الحرم كله</h2>
+<div class="std">
+<div><b>≤ 1000 ppm</b><p>ثاني أكسيد الكربون داخل الفصول، بتهوية آلية مع استرجاع الحرارة.</p></div>
+<div><b>300–500 لوكس</b><p>إضاءة على سطح المكتب، أغلبها طبيعية مع منع الوهج.</p></div>
+<div><b>≤ 35 dB</b><p>ضوضاء خلفية في الفصل، وزمن صدى أقل من 0.6 ثانية.</p></div>
+<div><b>مدخل واحد</b><p>تحكم بالدخول، وسياج، وكاميرات للمناطق المشتركة، وفصل كامل بين السيارات والمشاة.</p></div>
+<div><b>100%</b><p>إتاحة شاملة: منحدرات ومصاعد ودورات مياه مهيأة في كل طابق.</p></div>
+<div><b>40%</b><p>من الطاقة السنوية من ألواح شمسية فوق الأسطح والمظلات.</p></div>
+</div>
+<p class="note">الأرقام تقديرات تصميمية مقترحة، تُعتمد بعد دراسة الموقع والأنظمة المحلية.</p>
+</div></section>
+
+<footer>إعداد المعلم / سند عمر حقوي © 2026</footer>
+
+<script>
+{
+const Z=[
+{id:"sport",x:20,y:20,w:170,h:80,t:"الصالة والمسبح",n:"الصالة الرياضية والمسبح",c:"صالة 1200 م² ومسبح 25 م بستة مسارات",l:["مدرجات تتسع لـ300 متفرج وأرضية خشبية ممتصة للصدمات","مسبح مغلق بتنقية آلية ومنقذ في كل حصة","غرف تبديل منفصلة للبنين والبنات، ومهيأة لذوي الإعاقة"]},
+{id:"field",x:210,y:20,w:170,h:80,t:"الملعب",g:1,n:"الملعب المفتوح",c:"ملعب بعشب طبيعي 60×40 م مع مضمار",l:["مظلات تغطي 60% من المدرجات وممرات الانتظار","ري بمياه رمادية معالجة","إضاءة ليلية للأنشطة المسائية"]},
+{id:"low",x:20,y:115,w:95,h:215,t:"فصول ١–٦",n:"جناح المرحلة الابتدائية",c:"20 فصلاً × 25 طالباً، و70 م² لكل فصل",l:["الفصول في الطابق الأرضي والأول فقط لسلامة الصغار","نوافذ شمالية وجنوبية تساوي 20% من مساحة الأرضية","زاوية تعلّم خارجية لكل فصلين","دورات مياه بمقاسات الأطفال داخل الجناح"]},
+{id:"high",x:285,y:115,w:95,h:215,t:"فصول ٧–١٢",n:"جناح المرحلتين المتوسطة والثانوية",c:"20 فصلاً × 25 طالباً، مع قاعات تعلم مرنة",l:["أثاث متحرك يتحول من صفوف إلى مجموعات خلال دقيقة","قاعتان مرنتان تجمعان 3 فصول للمشاريع","شبكة لاسلكية بكثافة تخدم جهازاً لكل طالب"]},
+{id:"labs",x:130,y:115,w:140,h:60,t:"المختبرات",n:"المختبرات ومركز STEM",c:"6 مختبرات علوم، ومختبرا روبوت، وورشة تصنيع",l:["24 طالباً كحد أقصى في المختبر الواحد","خزانات شفط للأبخرة، ودُش طوارئ، وغسيل عيون","ورشة تصنيع فيها طابعات ثلاثية الأبعاد وقاطع ليزر"]},
+{id:"court",x:130,y:190,w:140,h:140,t:"الساحة",g:1,n:"الساحة الخضراء",c:"قلب الحرم: 5 م² من المساحة الخارجية لكل طالب",l:["أشجار محلية ومظلات تخفض الحرارة حتى 8 درجات","كل الأجنحة تُطل عليها لرقابة طبيعية بلا عزل","نوافير شرب كل 50 متراً"]},
+{id:"lib",x:20,y:345,w:115,h:70,t:"مركز المعرفة",n:"مركز المعرفة (المكتبة)",c:"600 م² تتسع لـ100 طالب في وقت واحد",l:["مناطق هادئة، وأخرى للتعاون، واستوديو تسجيل","20 ألف مصدر ورقي ورقمي","مفتوح بعد الدوام للأسر"]},
+{id:"hall",x:150,y:345,w:100,h:70,t:"البهو",n:"البهو والإدارة والعيادة",c:"نقطة الدخول الوحيدة، وبجوارها الإدارة والعيادة",l:["استقبال يرى كل من يدخل ويخرج","عيادة بممرضة متفرغة وغرفة عزل","مكاتب للإرشاد الطلابي بخصوصية تامة"]},
+{id:"cafe",x:265,y:345,w:115,h:70,t:"المطعم",n:"المطعم",c:"350 مقعداً تخدم الطلاب في ثلاث فترات",l:["مطبخ يطبخ في الموقع وفق اشتراطات سلامة الغذاء","قوائم واضحة لمسببات الحساسية","يتحول إلى قاعة فعاليات"]},
+{id:"drop",x:20,y:430,w:150,h:60,t:"النزول الآمن",n:"منطقة النزول الآمن",c:"مسار للحافلات والسيارات منفصل عن المشاة",l:["يتسع لـ12 حافلة و40 سيارة في الوقت نفسه","رصيف مظلل يصل مباشرة إلى البوابة","لا تعبر أي سيارة طريق الطلاب"]},
+{id:"stage",x:230,y:430,w:150,h:60,t:"المسرح",n:"المسرح متعدد الأغراض",c:"400 مقعد بمعالجة صوتية احترافية",l:["خشبة قابلة للتوسع للحفلات والتخرج","غرف تدريب للموسيقى والفنون","مدخل خارجي مستقل للفعاليات المسائية"]}
+];
+const G=[200,506],sv=document.querySelector(".plan"),zg=document.getElementById("zones"),P=document.getElementById("path"),PC=document.getElementById("pathc"),chips=document.getElementById("chips"),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+zg.innerHTML=Z.map(z=>`<g class="z${z.g?" g":""}" data-id="${z.id}" tabindex="0" role="button" aria-label="${z.n}"><rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="4"/><text x="${z.x+z.w/2}" y="${z.y+z.h/2}">${z.t}</text></g>`).join("");
+chips.innerHTML=Z.map(z=>`<button data-id="${z.id}" aria-pressed="false">${z.t}</button>`).join("");
+const route=z=>{const cx=z.x+z.w/2,b=z.y+z.h,c=z.x<=G[0]&&z.x+z.w>=G[0];if(c)return[[G[0],G[1]],[G[0],b]];const gy=Math.min(b+7,G[1]-4);return[[G[0],G[1]],[G[0],gy],[cx,gy],[cx,b]]};
+const len=p=>p.slice(1).reduce((s,q,i)=>s+Math.abs(q[0]-p[i][0])+Math.abs(q[1]-p[i][1]),0);
+let raf;
+const count=(el,to)=>{cancelAnimationFrame(raf);if(reduce){el.textContent=to;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/700);el.textContent=(to*k).toFixed(1).replace(".0","");if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+const pick=id=>{const z=Z.find(q=>q.id===id);
+document.querySelectorAll(".z").forEach(g=>g.classList.toggle("on",g.dataset.id===id));
+chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
+const r=route(z),d="M"+r.map(p=>p.join(" ")).join(" L");
+for(const p of[PC,P]){p.setAttribute("d",d);const L=p.getTotalLength();p.style.transition="none";p.style.strokeDasharray=L;p.style.strokeDashoffset=reduce?0:L;p.getBoundingClientRect();p.style.transition="stroke-dashoffset .7s ease";p.style.strokeDashoffset=0}
+const m=len(r)*0.5/1.1/60;
+document.getElementById("pn").textContent=z.n;document.getElementById("pc").textContent=z.c;
+count(document.getElementById("pw"),Math.max(.5,Math.round(m*2)/2));
+document.getElementById("pl").innerHTML=z.l.map(x=>`<li>${x}</li>`).join("")};
+zg.addEventListener("click",e=>{const g=e.target.closest(".z");if(g)pick(g.dataset.id)});
+zg.addEventListener("keydown",e=>{const g=e.target.closest(".z");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(g.dataset.id)}});
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b){pick(b.dataset.id);if(innerWidth<900)sv.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"})}});
+pick("court");
+const sig=document.getElementById("sig"),hide=()=>{sig.classList.add("out");setTimeout(()=>sig.remove(),400)};
+sig.addEventListener("click",hide);setTimeout(hide,1000);
+}
+</script>
+</body>
+</html>
